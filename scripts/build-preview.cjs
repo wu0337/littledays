@@ -20,7 +20,7 @@ html = html.replace(/function native\(action,data=\{\}\)\{.*?\}window\.ldReply=/
 if (html.includes('window.ldQueue.push({id,action,data})')) throw Error('Bridge replacement failed');
 html = html.replace('__LD_INITIAL_STATE__', 'window.previewInitialState')
   .replace('try {window.ldInit(', 'try {if(window.previewError)throw Error(window.previewError);window.ldInit(')
-  .replace('<head>', '<head><script>' + adapter.replace(/<\/script/gi, '<\\/script') + '</script>')
+  .replace('<meta charset="utf-8">', () => '<meta charset="utf-8"><script>' + adapter.replace(/<\/script/gi, '<\\/script') + '</script>')
   .replace('<title>Little Days</title>', '<title>Little Days · 电脑预览</title>')
   .replace('<body>', '<body><aside class="preview-notice">电脑预览 · 数据仅保存在当前浏览器 · 苹果系统联动不可用</aside>')
   .replace('</style>', '.preview-notice{padding:10px 16px;text-align:center;background:#e7dfc8;color:#604a36;font-size:12px}html{scrollbar-gutter:stable}</style>')

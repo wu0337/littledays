@@ -29,3 +29,8 @@
 - Added standalone browser preview generated from the existing Scriptable UI and task logic.
 - Browser local storage, JSON download, stale-tab detection and safe storage error handling; Apple integrations disabled.
 - Added preview persistence and failure-path checks. iPhone source unchanged.
+
+## Preview encoding fix
+- Keep the UTF-8 declaration before all scripts and within the first 1024 bytes.
+- Repair exact Windows-1252 mojibake matches of built-in category and demo names in browser storage, retaining a previous-state backup and preserving custom text.
+- Added encoding-order and stored-name migration regression checks.

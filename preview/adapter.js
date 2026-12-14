@@ -22,6 +22,29 @@
     lastRaw = raw;
   }
   /* SHARED_ACTIONS */
+  function repairGeneratedNames() {
+    // Only match exact mojibake of built-in values; never rewrite user text.
+    const saved = db;
+    db = fresh();
+    demo();
+    const defaults = db;
+    db = saved;
+    const garbled = text => new TextDecoder('windows-1252').decode(new TextEncoder().encode(text));
+    let changed = false;
+    for (const category of db.cats) {
+      const original = defaults.cats.find(c => c.id === category.id);
+      if (original && category.name === garbled(original.name)) {
+        category.name = original.name;
+        changed = true;
+      }
+    }
+    for (const row of [...db.tasks, ...db.history]) {
+      if (!row.demo) continue;
+      const original = defaults.tasks.find(t => row.name === garbled(t.name));
+      if (original) { row.name = original.name; changed = true; }
+    }
+    return changed;
+  }
   try {
     lastRaw = localStorage.getItem(KEY);
     db = lastRaw === null ? fresh() : validate(JSON.parse(lastRaw));
@@ -29,7 +52,8 @@
     db.settings.calendar = false;
     db.settings.reminders = false;
     db.lastSync = null;
-    if (lastRaw === null) persist();
+    const repaired = repairGeneratedNames();
+    if (lastRaw === null || repaired) persist();
     window.previewInitialState = {db: JSON.parse(JSON.stringify(db)), events: []};
   } catch (error) {
     fatal = '无法读取或保存浏览器预览数据：' + error.message;
