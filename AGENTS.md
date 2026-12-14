@@ -1,0 +1,21 @@
+# AGENTS.md — Little Days
+
+## Start here
+- Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
+- This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
+- Main: `LittleDays.js` (v1.0.2). Widget: `LittleDays-Widget.js` (v1.0). Run `node tests/smoke.cjs` before proposing a release. Node is for tests only, not needed on iPhone.
+
+## Non-negotiable behavior
+- Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
+- Keep date and reminder time distinct; progress is elapsed calendar days clamped to 0–1. Fixed future instances in the calendar are previews, not independent tasks. Preserve user data, occurrence IDs and histories.
+- UI: warm cream, natural muted colors, original pixel motifs, modern readable Chinese text, continuous bars. Lightweight micro-interactions; no XP, currency, punishment or pet economy by default.
+- Maintain button pressed/success/error states, async duplicate-action protection, delayed successful completion animation, and horizontal swipe that does not obstruct vertical scrolling. Use custom confirmation UI instead of browser confirm().
+- Preserve local database path `LittleDays/data.json`, schema version 1, existing backup behavior and migration compatibility. Never overwrite an unreadable database or silently reset it. Widget stays read-only. Avoid simultaneous writers; investigate atomic writes/concurrency explicitly before promising safety.
+- System integrations are opt-in; never touch unrelated Apple reminders or calendar events. Calendar is read-only. Only sync non-demo records tagged with matching owner + occurrence IDs in dedicated list. Do not infer completion from missing records. Do not claim real-time background sync or guaranteed notifications.
+- Keep WebView rendering independent of bridge readiness. Existing successful approach: initial JSON safely embedded, short non-callback evaluateJavaScript polling using native Timer after presentation. Do not reintroduce blocking callback or browser confirm without device evidence.
+- Interactive launch: generated `URLScheme.forRunningScript()` + ordinary Open URLs. Keep headless `args.shortcutParameter === 'sync'` behavior. Never use widget to present WebView.
+
+## Working agreement
+- First establish baseline and inspect current implementation. Make focused changes; do not rewrite/port without explicit request. Add tests for recurrence and data operations. Report actual tests versus unverified iOS behavior; ask maintainer to run device acceptance tests when needed.
+- Document relevant changes in README/CHANGELOG and keep instructions/context current when decisions change. Do not introduce external services, dependencies, credentials, telemetry, third-party copyrighted game assets, or license changes without approval.
+- Before public push, inspect staged diff for personal data, database/backups, keys, private URLs and screenshots; confirm license and repository visibility with maintainer. Never publish personal chat history. Do not claim a release, GitHub push or device test happened unless it did.

@@ -1,0 +1,67 @@
+// Little Days Widget v1.0 — standalone, read-only companion to Little Days v1.0.2
+// Set the name below to the exact name of your main Scriptable script.
+const MAIN_SCRIPT = 'Little Days';
+const family = config.widgetFamily || 'medium';
+const small = family === 'small';
+const large = family === 'large' || family === 'extraLarge';
+const maxRows = small ? 2 : large ? 7 : 3;
+const C = {paper:'#F5EEDC', ink:'#604A36', muted:'#958368', green:'#81965E', amber:'#D0AB5E', red:'#C58269', track:'#E3D8BE'};
+const w = new ListWidget();
+w.backgroundColor = new Color(C.paper);
+w.setPadding(12,14,12,14);
+w.url = 'scriptable:///run?scriptName=' + encodeURIComponent(MAIN_SCRIPT);
+w.refreshAfterDate = new Date(Date.now() + 30*60*1000);
+function text(parent,value,size,color,bold=false){
+  const t=parent.addText(String(value));
+  t.font=bold?Font.semiboldSystemFont(size):Font.systemFont(size);
+  t.textColor=new Color(color);t.lineLimit=1;t.minimumScaleFactor=0.72;return t;
+}
+function ordinal(s){const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/86400000;}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function valid(s){return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(ordinal(s));}
+function days(a,b){return ordinal(b)-ordinal(a);}
+function progress(t,today){return valid(t.start)?Math.max(0,Math.min(1,days(t.start,today)/Math.max(1,days(t.start,t.due)))):0;}
+function bar(p,color){
+  const width=small?110:250, height=5;
+  const ctx=new DrawContext();ctx.size=new Size(width,height);ctx.opaque=false;ctx.respectScreenScale=true;
+  ctx.setFillColor(new Color(C.track));ctx.fillRect(new Rect(0,0,width,height));
+  if(p>0){ctx.setFillColor(new Color(color));ctx.fillRect(new Rect(0,0,width*p,height));}
+  return ctx.getImage();
+}
+function load(){
+  const fm=FileManager.local();const dir=fm.joinPath(fm.documentsDirectory(),'LittleDays');const path=fm.joinPath(dir,'data.json');
+  if(!fm.fileExists(path))return {missing:true,tasks:[]};
+  const db=JSON.parse(fm.readString(path));if(db.version!==1||!Array.isArray(db.tasks))throw Error('数据格式不匹配');
+  return db;
+}
+function header(){
+  const row=w.addStack();row.centerAlignContent();text(row,'LITTLE DAYS',10,C.muted,true);row.addSpacer();
+  const art=new DrawContext();art.size=new Size(20,20);art.opaque=false;art.respectScreenScale=true;
+  for(const [x,y,ww,hh,c] of [[8,4,3,9,C.green],[3,3,5,5,C.green],[11,1,6,5,C.green],[5,12,11,3,'#C38B5C'],[6,15,9,4,'#A87552']]){art.setFillColor(new Color(c));art.fillRect(new Rect(x,y,ww,hh));}
+  const icon=row.addImage(art.getImage());icon.imageSize=new Size(20,20);
+}
+header();w.addSpacer(2);
+try{
+  const db=load();const today=ymd(new Date());
+  const tasks=db.tasks.filter(t=>t&&valid(t.due)).sort((a,b)=>a.due.localeCompare(b.due)||String(a.time||'').localeCompare(String(b.time||''))||String(a.name).localeCompare(String(b.name)));
+  const count=tasks.filter(t=>t.due<=today).length;
+  text(w,count?'今日 '+count+' 件待完成':'今日小事',small?16:19,C.ink,true);
+  w.addSpacer(8);
+  if(db.missing||!tasks.length){
+    w.addSpacer();text(w,db.missing?'请先打开主程序':'暂时没有任务',13,C.green,true);w.addSpacer(4);text(w,'慢慢来，照顾好生活。',10,C.muted);w.addSpacer();
+  }else{
+    for(const t of tasks.slice(0,maxRows)){
+      const remaining=days(today,t.due),p=progress(t,today),color=remaining<0?C.red:remaining===0||p>=.8?C.amber:C.green;
+      const row=w.addStack();row.centerAlignContent();
+      text(row,t.name||'未命名任务',small?11:13,C.ink,true);row.addSpacer(4);
+      text(row,remaining<0?'逾'+(-remaining)+'天':remaining===0?'今日':remaining===1?'明日':remaining+'天',small?10:11,color,true);
+      w.addSpacer(3);
+      const img=w.addImage(bar(t.mode==='once'?(remaining<=0?1:0):p,color));img.imageSize=new Size(small?110:250,5);img.leftAlignImage();
+      w.addSpacer(small?6:8);
+    }
+    w.addSpacer();
+    const more=Math.max(0,tasks.length-maxRows);text(w,more?'另有 '+more+' 件 · 点击查看':'点击打开日常小事',10,C.muted);
+  }
+}catch(e){text(w,'无法读取任务数据',14,C.red,true);w.addSpacer(5);text(w,String(e),10,C.muted);w.addSpacer();text(w,'点击打开主程序',10,C.muted);}
+if(config.runsInWidget){Script.setWidget(w);}else if(small){await w.presentSmall();}else if(large){await w.presentLarge();}else{await w.presentMedium();}
+Script.complete();
