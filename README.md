@@ -76,6 +76,28 @@ Little Days 把这类任务的时间周期变成一条连续的进度条：刚�
 
 **请勿直接把主程序选作 Scriptable 小组件**，否则会出现 `Presenting a configured web view is not supported...`：主程序使用 WebView，小组件必须用 ListWidget。
 
+## 电脑浏览器预览
+
+无需安装 Scriptable，可直接打开 [preview/index.html](preview/index.html) 文件测试界面。推荐在项目目录启动本地服务：
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+然后在浏览器打开 <http://127.0.0.1:8765/preview/>。关闭服务时按 Ctrl+C。GitHub 文件预览不会直接运行 HTML，请下载项目后打开。
+
+可测试任务增删改、完成动画、鼠标左拖删除、分类、月历、日志及周期计算。首次打开为空库，可点击「加载示例任务」。数据只存于当前浏览器，与手机独立；同一地址刷新可保留，清除浏览器数据会移除任务，请通过设置导出 JSON 备份。直接打开文件时的存储行为因浏览器而异，建议始终使用上述固定地址。多个标签页同时编辑时会提示刷新，以减少旧数据覆盖。
+
+苹果日历、提醒事项、通知和桌面小组件需要在 iPhone 上测试，预览中系统联动已禁用。预览无外部依赖及网络请求。
+
+预览复用 `LittleDays.js` 的界面及任务规则。修改手机脚本或 `preview/adapter.js` 后，运行以下命令重新生成并检查：
+
+```sh
+node scripts/build-preview.cjs
+node tests/smoke.cjs
+node tests/preview.cjs
+```
+
 ## 日常使用
 
 - 在「今日」处理已到期、逾期及近期事项；在「任务」管理所有周期中的事项。

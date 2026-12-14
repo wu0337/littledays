@@ -24,3 +24,8 @@
 ## Repository publication
 - Maintainer approved public repository `wu0337/littledays` and MIT license (2026 Zane Wu).
 - Added official LICENSE and updated license documentation. Application source unchanged.
+
+## Desktop preview
+- Added standalone browser preview generated from the existing Scriptable UI and task logic.
+- Browser local storage, JSON download, stale-tab detection and safe storage error handling; Apple integrations disabled.
+- Added preview persistence and failure-path checks. iPhone source unchanged.

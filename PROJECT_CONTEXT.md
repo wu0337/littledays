@@ -53,3 +53,7 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 ## Maintenance
 
 Use git history and changelog for release decisions, keep this document updated as constraints change. Prefer small compatible changes over broad refactors. If future native app is requested, extract pure domain logic and adapters while preserving distribution and test coverage; do not prematurely migrate.
+
+## Desktop preview
+
+`preview/index.html` is a generated standalone browser preview. Rebuild with `node scripts/build-preview.cjs`; it extracts the pure helpers, demo/task actions and UI from the unchanged main script, embedding `preview/adapter.js`. Preview state uses localStorage `LittleDays.preview.v1` with a previous-state key. Apple integrations are blocked. Use a fixed local HTTP address for stable browser storage. Run `node tests/preview.cjs` alongside the existing smoke checks. No iOS runtime emulation or phone data sync.
