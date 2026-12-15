@@ -19,7 +19,9 @@ the trees behind the cottage/mailbox. Clock ticks update only celestial content,
 coordinates and the phase, without rebuilding bitmap layers.
 
 Clouds, sun/moon, wind, smoke, stars and window light are separate scene elements.
-The sky is decorative local time, not a weather report. In Settings, Animation
+The sky uses local astronomy; opt-in coarse Open-Meteo conditions control cloud cover and bounded weather layers, with Shanghai as the location fallback. In Settings, Animation
 Effects controls scene and UI animation together; system Reduce Motion also
 stops them. Hidden pages pause the scene and its clock. Disabled animations
 retain a complete static composition.
+
+Clouds use four fixed curve masters in `cloud-shapes.json`, sampled during build at 0.25 scene units into 256×128 pixel runs. Shading is clipped to each silhouette. No runtime curve rasterization or procedural silhouettes. Weather layers cap rain at 30 strokes, snow at 22 flakes, fog at 3 bands and wind at 8 streaks; all share motion and lifecycle controls.

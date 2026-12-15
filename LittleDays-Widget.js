@@ -1,4 +1,4 @@
-// Little Days Widget v1.5.1 — standalone, read-only companion to Little Days v1.8.2
+// Little Days Widget v1.6 — standalone, read-only companion to Little Days v1.9.0
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
@@ -34,6 +34,9 @@ function bar(p,color){
   if(p>0){ctx.setFillColor(widgetColor(color));ctx.fillRect(new Rect(0,0,width*p,height));}
   return ctx.getImage();
 }
+function quotaCount(t,today){return t.mode==='quota'&&t.start<=today&&t.due>=today?Math.min(t.quotaTarget,Math.max(0,t.quotaDone||0)):0;}
+function quotaFull(t,today){return t.mode==='quota'&&quotaCount(t,today)>=t.quotaTarget;}
+function dots(t,today){const art=new DrawContext();art.size=new Size(110,9);art.opaque=false;art.respectScreenScale=true;for(let i=0;i<Math.min(10,t.quotaTarget);i++){art.setFillColor(widgetColor(i<quotaCount(t,today)?C.green:C.track));art.fillEllipse(new Rect(i*10,1,6,6));}return art.getImage();}
 function load(){
   const fm=FileManager.local();const dir=fm.joinPath(fm.documentsDirectory(),'LittleDays');const path=fm.joinPath(dir,'data.json');
   if(!fm.fileExists(path))return {missing:true,tasks:[]};
@@ -60,7 +63,7 @@ function widgetTheme(preference){widgetAppearance=['light','dark'].includes(pref
 try{
   const db=load();widgetTheme(db.settings?.theme);const today=ymd(new Date());
   const tasks=db.tasks.filter(t=>t&&valid(t.due)).sort((a,b)=>a.due.localeCompare(b.due)||String(a.time||'').localeCompare(String(b.time||''))||String(a.name).localeCompare(String(b.name)));
-  const count=tasks.filter(t=>t.due<=today).length;
+  const count=tasks.filter(t=>t.mode==='quota'?t.start<=today&&!quotaFull(t,today):t.due<=today).length;
   text(w,count?'今日 '+count+' 件待完成':'今日小事',small?16:19,C.ink,true);
   w.addSpacer(8);
   if(db.missing||!tasks.length){
@@ -69,11 +72,11 @@ try{
     for(const t of tasks.slice(0,maxRows)){
       const remaining=days(today,t.due),p=progress(t,today),color=remaining<0?C.red:remaining===0||p>=.8?C.amber:C.green;
       const row=w.addStack();row.centerAlignContent();
-      if(!small&&t.id&&t.occ&&db.settings&&db.settings.owner){const checkbox=row.addImage(completionBox());checkbox.imageSize=new Size(20,20);checkbox.url=completionURL(t,db);row.addSpacer(6);}
+      if(!small&&(t.mode!=='quota'||t.start<=today)&&!quotaFull(t,today)&&t.id&&t.occ&&db.settings&&db.settings.owner){const checkbox=row.addImage(completionBox());checkbox.imageSize=new Size(20,20);checkbox.url=completionURL(t,db);row.addSpacer(6);}
       text(row,t.name||'未命名任务',small?11:13,C.ink,true);row.addSpacer(4);
-      text(row,remaining<0?'逾'+(-remaining)+'天':remaining===0?'今日':remaining===1?'明日':remaining+'天',small?10:11,color,true);
+      text(row,t.mode==='quota'?quotaCount(t,today)+'/'+t.quotaTarget+'次':remaining<0?'逾'+(-remaining)+'天':remaining===0?'今日':remaining===1?'明日':remaining+'天',small?10:11,color,true);
       w.addSpacer(3);
-      const img=w.addImage(bar(t.mode==='once'?(remaining<=0?1:0):p,color));img.imageSize=new Size(small?110:250,5);img.leftAlignImage();
+      const img=w.addImage(t.mode==='quota'?dots(t,today):bar(t.mode==='once'?(remaining<=0?1:0):p,color));img.imageSize=new Size(t.mode==='quota'?110:small?110:250,t.mode==='quota'?9:5);img.leftAlignImage();
       w.addSpacer(small?6:8);
     }
     w.addSpacer();

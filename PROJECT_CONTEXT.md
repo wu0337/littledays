@@ -8,6 +8,8 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Current baseline
 
+- v1.9 / widget1.6 / native0.9: compact Sunday-first variable-row calendar; nested scroll locking; safe-top sky/fade; fixed curved cloud masters sampled at .25 units. Quota mode optional quotaTarget 1–10 and quotaDone, fixed chosen-start anchors, reset on next period; deleting history does not undo counts. Each check-in rotates occurrence, full has no pending reminder, pending reminders use period deadline. Weather effects are bounded and obey global motion/reduced-motion/hidden lifecycle; developer clocks never enter task arithmetic.
+
 - Main v1.8.2 / native 0.8.2 refine fixed cloud edges on a 128×64 raster, retaining world-space size and four families. Masters: assets/scene/cloud-shapes.json; build-time compiler: scripts/lib/cloud-pixels.cjs. build-ui refreshes the embedded cloudPixelArt. Runtime only reuses compiled SVG paths; do not add curve sampling or random silhouettes.
 
 - Main v1.8.1 / widget v1.5.1 / native 0.8.1 supersede procedural clouds: fixed four-shape mixture only, no generated silhouettes. Cloud placement may stay seeded; real cloud density still applies. Remove hard-edged overcast strip, use sky gradient. Bottom nav has five tabs; Completed history is a virtual entry inside Categories with original deletion/sync semantics. Dark UI is night blue, including native shell and widgets; nature art keeps its colors.
@@ -37,7 +39,7 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Data contract (v1)
 
-- `tasks`: id (stable task), occ (individual cycle ID), name, cat, mode (`once|fixed|completion`), n (1–99 for repeats), unit (`day|week|month|year`), due (`YYYY-MM-DD` local), time (`HH:mm`), notes, anchor, index, start, last, demo.
+- `tasks`: id (stable task), occ (individual cycle ID), name, cat, mode (`once|fixed|completion|quota`), n (1–99 for repeats), unit (`day|week|month|year`), due (`YYYY-MM-DD` local), time (`HH:mm`), notes, anchor, index, start, last, demo.
 - `cats`: id, name, color, icon. Default categories home/work/life/health; user can add more. At least one category stays. Removing category reassigns active tasks.
 - `history`: id, taskId, occ, name, cat, done (ISO timestamp), due, next, source (`local|apple`), demo.
 - `deleted`: occurrence tombstones for sync; `settings`: calendar/reminders switches, listId, owner; `lastSync`: ISO timestamp or null; top-level version=1.

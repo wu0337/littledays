@@ -16,10 +16,12 @@ const js = fs.readFileSync(path.join(root, 'ui/interactions.js'), 'utf8').replac
 const sceneImages=Object.fromEntries([['base','countryside-base-v2.webp'],['tree','oak-concept-v2.webp']].map(([key,name])=>[key,'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/scene',name)).toString('base64')]));
 const scene = fs.readFileSync(path.join(root,'ui/scene.js'),'utf8').replace('/* SCENE_ASSETS */null',()=>JSON.stringify(sceneImages));
 if (!html.includes('/* PIXEL_THEME_START */') || !html.includes('// Shared WebView/browser UI interactions') || !html.includes('/* SCENE_MODULE_START */')) throw Error('UI source markers missing');
+const shared=source.slice(source.indexOf('// Pure date and recurrence helpers'),source.indexOf('const fm=FileManager.local()'));
+html=html.replace(/\/\/ Pure date and recurrence helpers[\s\S]*?(?=let db=null)/,()=>shared+'\n');
 html = html.replace(/\/\* PIXEL_THEME_START \*\/[\s\S]*?\/\* PIXEL_THEME_END \*\//, () => css);
 html = html.replace(/\/\/ Shared WebView\/browser UI interactions[\s\S]*?(?=document.addEventListener\('pointerdown',swipeStart\))/, () => js + '\n');
 html = html.replace(/\/\* SCENE_MODULE_START \*\/[\s\S]*?\/\* SCENE_MODULE_END \*\//, () => scene.trim());
-for(const [name,marker] of [['icons','ICON'],['pickers','PICKER'],['task-form','TASK_FORM'],['astronomy','ASTRONOMY'],['environment','ENVIRONMENT'],['theme','THEME'],['developer','DEVELOPER'],['clouds','CLOUDS']]){
+for(const [name,marker] of [['icons','ICON'],['pickers','PICKER'],['task-form','TASK_FORM'],['astronomy','ASTRONOMY'],['environment','ENVIRONMENT'],['theme','THEME'],['viewport','VIEWPORT'],['weather-scene','WEATHER_SCENE'],['developer','DEVELOPER'],['clouds','CLOUDS']]){
  const module=fs.readFileSync(path.join(root,'ui',name+'.js'),'utf8');
  const pattern=new RegExp('/\\* '+marker+'_MODULE_START \\*/[\\s\\S]*?/\\* '+marker+'_MODULE_END \\*/');
  if(!pattern.test(html))throw Error('Missing '+marker+' module');

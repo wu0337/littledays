@@ -4,7 +4,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),pat
 const source=fs.readFileSync(path.join(__dirname,'../LittleDays.js'),'utf8'),html=JSON.parse(source.split('\n').find(l=>l.startsWith('const html=')).slice(11,-1));
 let dark=false,interval=0;const nodes=new Map(),mediaChanges={},store=new Map();
 const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',hidden:true,style:{},remove(){},querySelector(){return null;},querySelectorAll(){return [];}});return nodes.get(id);};
-const document={hidden:false,documentElement:{dataset:{}},body:{dataset:{}},addEventListener(){},getElementById:node,querySelectorAll(){return [];},querySelector(){return null;}};
+const document={hidden:false,documentElement:{dataset:{}},body:{dataset:{},style:{position:'',top:'',width:'',overflow:''}},addEventListener(){},getElementById:node,querySelectorAll(){return [];},querySelector(){return null;}};
 const ctx=vm.createContext({document,window:{addEventListener(){},setInterval(){return ++interval;},clearInterval(){}},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},matchMedia(q){return {matches:q.includes('color-scheme')?dark:false,addEventListener(_,fn){mediaChanges[q]=fn;}};},setTimeout(){},clearTimeout(){},console,Event:class{}});
 for(const [,s]of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s.replace('__LD_INITIAL_STATE__','{db:fresh(),events:[]}'),ctx);
 const run=s=>vm.runInContext(s,ctx);
@@ -26,4 +26,8 @@ run("sceneDebug.enabled=false;db.settings.cloudStyle='mixed'");
 assert.equal(run("sceneCloudGlyphs(sceneState(new Date('2026-12-15T12:00+08:00')))[0]"),run("cloudDrawing('wisps',0)"));
 const fixed=run("JSON.stringify(sceneCloudGlyphs(sceneState(new Date('2026-12-15T12:00+08:00'))))");assert.equal(fixed,run("JSON.stringify(sceneCloudGlyphs(sceneState(new Date('2026-12-16T12:00+08:00'))))"));
 assert.ok(!run('sceneCloudLayer(sceneState())').includes('cloud-overcast'));
+run('closeModal()');ctx.window.scrollY=287;let restored=-1;ctx.window.scrollTo=(x,y)=>restored=y;node('modal').hidden=false;run('updatePageScrollLock()');assert.equal(document.body.style.position,'fixed');assert.equal(document.body.style.top,'-287px');node('confirmLayer').hidden=false;node('modal').hidden=true;run('updatePageScrollLock()');assert.equal(document.body.style.position,'fixed');node('confirmLayer').hidden=true;run('updatePageScrollLock()');assert.equal(document.body.style.position,'');assert.equal(restored,287);
+ctx.window.innerWidth=402;ctx.getComputedStyle=()=>({getPropertyValue:()=> '62px'});assert.ok(run('sceneViewport().top')<0);assert.ok(run('sceneViewport().height')>200);
+for(const [code,kind]of [[3,'overcast'],[61,'rain'],[71,'snow'],[95,'storm'],[45,'fog'],[1000,'wind']]){run(`sceneDebug.enabled=true;sceneDebug.weather={code:${code},cloudCover:80}`);assert.equal(run('sceneWeatherKind(weatherView())'),kind);assert.ok(run('weatherSceneHTML(sceneState())').length>0);}
+assert.ok(html.includes('body[data-motion=off] .weather-lightning'));
 assert.ok(html.includes('html[data-theme=dark]'));console.log('PASS: system/manual theme, 64-only icons, four real cloud choices, weather cloud quantity, scene simulation isolation/reset/validation/clock speed.');

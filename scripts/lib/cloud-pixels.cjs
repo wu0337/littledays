@@ -2,16 +2,20 @@
 // No randomness, external renderer, runtime curve sampling, or new bitmap asset.
 const fs=require('fs'),path=require('path');
 function polygon(source){
- const tokens=source.match(/[MmLlHhVvZz]|[-+]?(?:\d*\.)?\d+/g);let i=0,command='',x=0,y=0;const points=[];
+ const tokens=source.match(/[MmLlHhVvCcQqZz]|[-+]?(?:\d*\.)?\d+/g);let i=0,command='',x=0,y=0;const points=[];
  while(i<tokens.length){
   if(/[A-Za-z]/.test(tokens[i]))command=tokens[i++];
   if(command.toUpperCase()==='Z')break;
-  const relative=command===command.toLowerCase(),kind=command.toUpperCase();
-  if(kind==='M'||kind==='L'){let a=Number(tokens[i++]),b=Number(tokens[i++]);x=relative?x+a:a;y=relative?y+b:b;command=relative?'l':'L';}
-  else if(kind==='H'){let a=Number(tokens[i++]);x=relative?x+a:a;}
-  else if(kind==='V'){let b=Number(tokens[i++]);y=relative?y+b:b;}
-  else throw Error('Unsupported fixed cloud path command: '+command);
-  points.push([x,y]);
+  const relative=command===command.toLowerCase(),kind=command.toUpperCase(),origin=[x,y];
+  const pair=()=>{const a=Number(tokens[i++]),b=Number(tokens[i++]);return relative?[origin[0]+a,origin[1]+b]:[a,b];};
+  if(kind==='M'||kind==='L'){[x,y]=pair();points.push([x,y]);command=relative?'l':'L';}
+  else if(kind==='H'){let a=Number(tokens[i++]);x=relative?x+a:a;points.push([x,y]);}
+  else if(kind==='V'){let b=Number(tokens[i++]);y=relative?y+b:b;points.push([x,y]);}
+  else if(kind==='C'||kind==='Q'){
+   const a=pair(),b=pair(),end=kind==='C'?pair():b;
+   for(let k=1;k<=32;k++){const t=k/32,u=1-t;points.push(kind==='C'?[u*u*u*x+3*u*u*t*a[0]+3*u*t*t*b[0]+t*t*t*end[0],u*u*u*y+3*u*u*t*a[1]+3*u*t*t*b[1]+t*t*t*end[1]]:[u*u*x+2*u*t*a[0]+t*t*end[0],u*u*y+2*u*t*a[1]+t*t*end[1]]);}
+   [x,y]=end;
+  }else throw Error('Unsupported fixed cloud path command: '+command);
  }return points;
 }
 function soften(points,radius){
@@ -29,7 +33,9 @@ function compileClouds(){
  const master=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../assets/scene/cloud-shapes.json'),'utf8')),step=master.step,result={};
  for(const [key,shape]of Object.entries(master.shapes)){
   const width=64/step,height=32/step,grid=Array.from({length:height},()=>Array(width).fill(''));
-  for(const layer of shape.layers){const p=soften(polygon(layer.d),shape.radius);for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(contains(p,(x+.5)*step,(y+.5)*step))grid[y][x]=layer.fill;}
+  const layers=shape.layers.map(l=>({...l,points:(l.radius??shape.radius)>0?soften(polygon(l.d),l.radius??shape.radius):polygon(l.d)})),outlines=layers.filter(l=>l.outline);
+  const mask=Array.from({length:height},(_,y)=>Array.from({length:width},(_,x)=>outlines.some(l=>contains(l.points,(x+.5)*step,(y+.5)*step))));
+  for(const layer of layers)for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(mask[y][x]&&contains(layer.points,(x+.5)*step,(y+.5)*step))grid[y][x]=layer.fill;
   const colors={};grid.forEach((row,y)=>{for(let x=0;x<width;){let end=x+1;while(end<width&&row[end]===row[x])end++;if(row[x])colors[row[x]]=(colors[row[x]]||'')+'M'+x*step+' '+y*step+'h'+(end-x)*step+'v'+step+'H'+x*step+'Z';x=end;}});
   result[key]=Object.entries(colors).map(([fill,d])=>({fill,d}));
  }return result;

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.9.0 main / v1.6 widget — 2026-12-16
+- Sunday-first, actual 4–6-row compact calendar; larger dates, compact task rows and full-height icons.
+- Independent nested modal scrolling and background position restoration; consistent settings action text.
+- Native safe-area sky extension, soft bottom fade and fixed curved cloud masters compiled to a fine pixel grid.
+- Bounded overcast/rain/snow/storm/fog/wind layers, real wind speed, developer preview and motion/lifecycle controls.
+- Fixed anchored quota periods with 1–10 check-ins, dots, full-period retention, reset, history and scoped Apple-reminder cleanup. Shared Scriptable/native/widget domain and stale-action guards.
+- Added quota, rollover, reminder, appearance, storage and actual JavaScriptCore widget coverage. Physical-device acceptance remains pending.
+
 ## v1.8.2 main — 2026-12-15
 - Refined the four fixed cloud contours on a 128×64 source grid; small pixel steps replace oversized corner jumps while keeping the same display size, palette and weather/motion rules.
 - Readable fixed masters compile into cached compound SVG paths at development time; no runtime curve sampling or random cloud generation.

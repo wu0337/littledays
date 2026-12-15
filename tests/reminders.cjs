@@ -60,5 +60,10 @@ function row(occ,{owner='mine',completed=false,due='2026-12-15',calendar=list,ta
   assert.equal(run('db.history.length'),0);assert.equal(run('db.tasks[0].occ'),current);
   assert.ok(batchA.removed&&batchB.removed);assert.ok(!demoOnly.removed);
   assert.ok(!run('db.deleted.includes("demo-only")'));
+  run('db.tasks=[makeTask({name:"周期计数",cat:"home",mode:"quota",n:1,unit:"week",due:ymd(),time:"09:00",quotaTarget:2})];db.history=[];db.deleted=[];db.deletedDue={}');
+  await run('syncReminders()');let quotaOcc=run('db.tasks[0].occ');let quotaPending=rows.find(r=>!r.removed&&!r.isCompleted&&r.notes==='[LittleDays:mine:'+quotaOcc+']');assert.ok(quotaPending);
+  await run('handle("complete",{id:db.tasks[0].id,occ:db.tasks[0].occ})');assert.equal(run('db.tasks[0].quotaDone'),1);assert.ok(quotaPending.isCompleted);const secondOcc=run('db.tasks[0].occ');assert.notEqual(secondOcc,quotaOcc);
+  quotaPending=rows.find(r=>!r.removed&&!r.isCompleted&&r.notes==='[LittleDays:mine:'+secondOcc+']');assert.ok(quotaPending);quotaPending.isCompleted=true;quotaPending.completionDate=new Date();await run('syncReminders()');assert.equal(run('db.tasks[0].quotaDone'),2);const fullOcc=run('db.tasks[0].occ');assert.ok(!rows.some(r=>!r.removed&&!r.isCompleted&&r.notes==='[LittleDays:mine:'+fullOcc+']'));
+  await run('syncReminders()');assert.equal(run('db.tasks[0].quotaDone'),2);await run('handle("clearHistory",{})');assert.equal(run('db.tasks[0].quotaDone'),2);assert.ok(quotaPending.removed);
   console.log('PASS: real sync removes pending/completed/old records, preserves scope and next cycles, retries failures, prevents deleted completion pulls. iOS not emulated.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

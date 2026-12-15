@@ -54,8 +54,9 @@
     db.settings.reminders = false;
     db.settings.showReminders = false;
     db.lastSync = null;
+    const periodsChanged=normalizeQuotaPeriods(db);
     const repaired = repairGeneratedNames();
-    if (lastRaw === null || repaired) persist();
+    if (lastRaw === null || repaired || periodsChanged) persist();
     window.previewInitialState = {db: JSON.parse(JSON.stringify(db)), events: []};
   } catch (error) {
     fatal = '无法读取或保存浏览器预览数据：' + error.message;
@@ -84,7 +85,7 @@
       // UI must not share mutable references with the stored database.
       return JSON.parse(JSON.stringify(result));
     } catch (error) {
-      db = JSON.parse(before);
+      db = JSON.parse(lastRaw||before);
       throw error;
     } finally { busy = false; }
   };
