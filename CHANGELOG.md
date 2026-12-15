@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.8.2 main — 2026-12-15
+- Refined the four fixed cloud contours on a 128×64 source grid; small pixel steps replace oversized corner jumps while keeping the same display size, palette and weather/motion rules.
+- Readable fixed masters compile into cached compound SVG paths at development time; no runtime curve sampling or random cloud generation.
+
 ## v1.8.1 main / v1.5.1 widget — 2026-12-15
 - Replaced procedural silhouettes with a mixture of the four approved fixed cloud drawings; weather density, stable placement and motion retained.
 - Removed the hard-edged overcast rectangle that produced a flat stripe at the banner top; continuous sky grading handles overcast color.

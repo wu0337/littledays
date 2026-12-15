@@ -3,7 +3,7 @@
 ## Start here
 - Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
 - This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
-- Main: `LittleDays.js` (v1.8.1). Widget: `LittleDays-Widget.js` (v1.5.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
+- Main: `LittleDays.js` (v1.8.2). Widget: `LittleDays-Widget.js` (v1.5.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
 
 ## Non-negotiable behavior
 - Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
@@ -35,3 +35,5 @@
 - v1.8: fixed 64px icons and system/light/dark material palettes. Developer overrides are session-only illustration state: never replace global Date or use simulated time for tasks, logs, Apple sync or real weather caching. Cloud placement must stay stable and be driven by optional real cloud_cover. Run tests/appearance.cjs; preserve static layout and system Reduce Motion. Native shell/widget appearance is carried by the canonical theme preference, not scene time.
 
 - v1.8.1: use the four approved fixed cloud drawings; procedural silhouettes are deferred by maintainer. Do not restore the rectangular overcast band. Dark UI uses night blues. Completed is a virtual Categories entry, absent from bottom tabs; preserve history data, delete guards and Apple sync semantics.
+
+- v1.8.2: cloud silhouettes use readable fixed masters in assets/scene/cloud-shapes.json, compiled to half-scene-unit pixels by scripts/lib/cloud-pixels.cjs during build-ui. Preserve the small edge grid and existing on-screen size; no runtime rasterization or procedural silhouettes.

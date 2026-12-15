@@ -1,0 +1,94 @@
+{
+  "description": "Four fixed approved silhouettes; rounded corners are rasterized at half-scene-unit intervals during development. No runtime shape generation.",
+  "step": 0.5,
+  "shapes": {
+    "terrace": {
+      "radius": 3,
+      "layers": [
+        {
+          "d": "M2 24v-4h8v-5h7V9h6V6h10v3h6v6h9v4h10v5h4v4H2Z",
+          "fill": "#f3ecd9"
+        },
+        {
+          "d": "M10 20v-4h8v-6h6V7h8v4h5v7h10v4h8v2H8v-4Z",
+          "fill": "#fff8e5"
+        },
+        {
+          "d": "M2 25h18v-2h14v-4h5v5h13v-2h6v4h4v2H2Z",
+          "fill": "#ced9d5"
+        },
+        {
+          "d": "M22 26h15v-2h12v3H22Z",
+          "fill": "#b8cbd0"
+        }
+      ]
+    },
+    "ribbon": {
+      "radius": 3,
+      "layers": [
+        {
+          "d": "M1 24v-3h9v-4h11v-5h9v-3h8v3h7v6h9v3h9v6H1Z",
+          "fill": "#f3ecd9"
+        },
+        {
+          "d": "M10 21h12v-7h9v-4h6v5h7v6h11v3H10Z",
+          "fill": "#fff8e5"
+        },
+        {
+          "d": "M1 25h20v-2h15v-3h8v4h12v-2h7v5H1Z",
+          "fill": "#ced9d5"
+        },
+        {
+          "d": "M16 27h37v2H16Z",
+          "fill": "#b8cbd0"
+        }
+      ]
+    },
+    "canopy": {
+      "radius": 2.5,
+      "layers": [
+        {
+          "d": "M1 23v-7h9v-6h9V5h14v4h9v7h12v5h9v7H1Z",
+          "fill": "#ced9d5"
+        },
+        {
+          "d": "M3 17h9v-6h9V6h11v6h8v6h12v5H3Z",
+          "fill": "#fff8e5"
+        },
+        {
+          "d": "M9 18h13v-6h10v8h10v-3h10v6h10v4H1v-5h8Z",
+          "fill": "#f3ecd9"
+        },
+        {
+          "d": "M1 25h17v-3h13v3h19v-3h12v5H1Z",
+          "fill": "#ced9d5"
+        },
+        {
+          "d": "M12 28h42v2H12Z",
+          "fill": "#b8cbd0"
+        }
+      ]
+    },
+    "wisps": {
+      "radius": 1.5,
+      "layers": [
+        {
+          "d": "M2 17h10v-3h13v-3h10V8h10v3h-6v3H25v3H12v2H2Z",
+          "fill": "#fff8e5"
+        },
+        {
+          "d": "M9 19h15v-2h14v2H24v2H9Z",
+          "fill": "#ced9d5"
+        },
+        {
+          "d": "M31 25h9v-3h11v-3h8v3h-5v3H43v2H31Z",
+          "fill": "#f3ecd9"
+        },
+        {
+          "d": "M37 27h17v1H37Z",
+          "fill": "#ced9d5"
+        }
+      ]
+    }
+  }
+}

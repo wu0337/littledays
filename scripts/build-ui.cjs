@@ -2,6 +2,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
+// Rebuild fixed cloud pixel runs from their readable masters, once on the development machine.
+const cloudFile=path.join(root,'ui/clouds.js');
+fs.writeFileSync(cloudFile,fs.readFileSync(cloudFile,'utf8').replace(/const cloudPixelArt=\/\* FIXED_CLOUD_PIXELS \*\/[\s\S]*?;\n/,()=> 'const cloudPixelArt=/* FIXED_CLOUD_PIXELS */'+JSON.stringify(require('./lib/cloud-pixels.cjs').compileClouds())+';\n'));
 const file = path.join(root, 'LittleDays.js');
 let source = fs.readFileSync(file, 'utf8');
 const line = source.split('\n').find(l => l.startsWith('const html='));

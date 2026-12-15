@@ -8,6 +8,8 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Current baseline
 
+- Main v1.8.2 / native 0.8.2 refine fixed cloud edges on a 128×64 raster, retaining world-space size and four families. Masters: assets/scene/cloud-shapes.json; build-time compiler: scripts/lib/cloud-pixels.cjs. build-ui refreshes the embedded cloudPixelArt. Runtime only reuses compiled SVG paths; do not add curve sampling or random silhouettes.
+
 - Main v1.8.1 / widget v1.5.1 / native 0.8.1 supersede procedural clouds: fixed four-shape mixture only, no generated silhouettes. Cloud placement may stay seeded; real cloud density still applies. Remove hard-edged overcast strip, use sky gradient. Bottom nav has five tabs; Completed history is a virtual entry inside Categories with original deletion/sync semantics. Dark UI is night blue, including native shell and widgets; nature art keeps its colors.
 
 - Main v1.8 / widget v1.5 / native 0.8 use seeded procedural mixing of four approved stepped cloud families. Real cloud_cover affects density/light; glyph cache is bounded. Meadow is clustered with open lawn and path. Theme defaults system with manual light/dark override; native shell and widgets agree. All app icons fixed 64px (legacy preference ignored). Scene developer clock/weather overrides are session-only and must never enter domain dates, task database or weather cache. Source modules ui/theme.js, ui/developer.js, ui/clouds.js precede scene; test with appearance.cjs.
