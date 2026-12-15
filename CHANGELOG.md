@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 — main (2026-12-15)
+- Task category chips with one-row ellipsis expansion and selected-category visibility.
+- Larger date/time values in task forms.
+- Detailed original pixel cottage, clock-based sun/moon and palette, moving clouds, lit night windows, reduced-motion support. Decorative cycle only; no weather/location service.
+- Original layered completion (0.44 s) and delete (0.28 s) earcons embedded offline, shared with the native app.
+- Scene/form checks and simulator visual acceptance; Scriptable device audio remains pending.
+
 ## v1.0.2 — main (current)
 - Custom confirmation modal for demo cleanup and destructive actions.
 - iOS-inspired swipe-to-reveal delete action, confirmation and animated removal.

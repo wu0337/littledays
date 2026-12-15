@@ -3,7 +3,7 @@
 ## Start here
 - Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
 - This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
-- Main: `LittleDays.js` (v1.2.0). Widget: `LittleDays-Widget.js` (v1.2). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
+- Main: `LittleDays.js` (v1.3.0). Widget: `LittleDays-Widget.js` (v1.2). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
 
 ## Non-negotiable behavior
 - Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
@@ -12,7 +12,7 @@
 
 ## Approved interaction update (2026-12-15)
 - Maintainer approved full pixel styling including text/forms, progressive disclosure, symmetric full swipes, brief stars and 8-second delete undo. This supersedes earlier no-full-swipe guidance.
-- Edit `ui/pixel.css` / `ui/interactions.js`, run `node scripts/build-ui.cjs` then `node scripts/build-preview.cjs`. Preserve single-file offline distribution and font OFL notices.
+- Edit `ui/pixel.css` / `ui/interactions.js` / `ui/scene.js`, run `node scripts/build-ui.cjs` then `node scripts/build-preview.cjs`. Preserve single-file offline distribution and font OFL notices.
 - Run `node tests/smoke.cjs`, `node tests/preview.cjs` and `node tests/interactions.cjs`. Browser verification does not replace iPhone acceptance.
 - Maintain button pressed/success/error states, async duplicate-action protection, delayed successful completion animation, and horizontal swipe that does not obstruct vertical scrolling. Use custom confirmation UI instead of browser confirm().
 - Preserve local database path `LittleDays/data.json`, schema version 1, existing backup behavior and migration compatibility. Never overwrite an unreadable database or silently reset it. Widget stays read-only. Avoid simultaneous writers; investigate atomic writes/concurrency explicitly before promising safety.

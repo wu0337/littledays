@@ -16,8 +16,54 @@ function swipeEnd(e,cancel=false){if(!swipe||e.pointerId!==swipe.id)return;let s
 function offerUndo(record){if(document.getElementById('undo-'+record.token))return;let stack=$('undoStack');if(!stack){stack=document.createElement('div');stack.id='undoStack';stack.className='undo-stack';stack.setAttribute('aria-live','polite');document.body.appendChild(stack)}let item=document.createElement('div');item.className='undo-item';item.id='undo-'+record.token;let title=document.createElement('span');title.textContent='已删除「'+record.name+'」';let b=document.createElement('button');b.textContent='撤销';item.append(title,b);stack.appendChild(item);const timer=setTimeout(()=>item.remove(),Math.max(0,record.expires-Date.now()));b.onclick=async()=>{if(locked)return;b.disabled=true;let result=await run('restoreTask',{token:record.token},{quiet:true});if(result){clearTimeout(timer);item.remove()}else b.disabled=false}}
 function enhanceSelects(){document.querySelectorAll('select').forEach(select=>{if(select.dataset.pixelized)return;select.dataset.pixelized='true';select.hidden=true;let menu=document.createElement('details');menu.className='pixel-select';let summary=document.createElement('summary');summary.textContent=select.options[select.selectedIndex]?.textContent||'请选择';summary.setAttribute('aria-label',select.id==='filter'?'筛选分类':select.name==='cat'?'任务分类':'重复单位');let options=document.createElement('div');options.className='pixel-options';for(let option of select.options){let button=document.createElement('button');button.type='button';button.textContent=option.textContent;button.setAttribute('aria-selected',String(option.selected));button.onclick=()=>{select.value=option.value;summary.textContent=option.textContent;options.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b===button)));menu.open=false;select.dispatchEvent(new Event('change',{bubbles:true}))};options.appendChild(button)}menu.append(summary,options);select.after(menu)})}
 
-// Native feedback is used in the standalone app; Web Audio is a preview fallback.
-let feedbackContext=null;
-function prepareFeedback(){if(db?.settings.sound===false||typeof window.appFeedback==='function')return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){feedbackContext=feedbackContext||new Audio();if(feedbackContext.state==='suspended')feedbackContext.resume().catch(()=>{})}}catch(_){}}
-function playFeedback(kind){if(db?.settings.sound===false)return;if(typeof window.appFeedback==='function'){window.appFeedback(kind);return}try{prepareFeedback();const ctx=feedbackContext;if(!ctx||ctx.state!=='running')return;const at=ctx.currentTime;const tones=kind==='complete'?[[660,0,.085],[880,.065,.12]]:[[350,0,.12],[220,.045,.10]];for(const [frequency,delay,duration]of tones){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(frequency,at+delay);gain.gain.setValueAtTime(.0001,at+delay);gain.gain.exponentialRampToValueAtTime(.075,at+delay+.008);gain.gain.exponentialRampToValueAtTime(.0001,at+delay+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(at+delay);osc.stop(at+delay+duration+.01);osc.onended=()=>{osc.disconnect();gain.disconnect()}}}catch(_){}}
+// Offline original earcons shared with the native app. Unlock/decode on a user gesture.
+const feedbackAssets=/* FEEDBACK_ASSETS */null;
+let feedbackContext=null,feedbackBuffers={},feedbackDecoding=null;
+function prepareFeedback(){
+  if(db?.settings.sound===false||typeof window.appFeedback==='function')return;
+  try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+    feedbackContext=feedbackContext||new Audio();
+    if(feedbackContext.state==='suspended')feedbackContext.resume().catch(()=>{});
+    if(!feedbackDecoding)feedbackDecoding=Promise.all(Object.entries(feedbackAssets||{}).map(async([kind,base64])=>{
+      const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));feedbackBuffers[kind]=await feedbackContext.decodeAudioData(bytes.buffer);
+    })).catch(()=>{});
+  }catch(_){}
+}
+function playFeedback(kind){
+  if(db?.settings.sound===false)return;
+  if(typeof window.appFeedback==='function'){window.appFeedback(kind);return}
+  prepareFeedback();const ctx=feedbackContext;if(!ctx)return;
+  const requested=Date.now();
+  const play=()=>{if(ctx.state!=='running'||!feedbackBuffers[kind]||Date.now()-requested>450)return;
+    const sound=ctx.createBufferSource(),gain=ctx.createGain();sound.buffer=feedbackBuffers[kind];gain.gain.value=.8;
+    sound.connect(gain);gain.connect(ctx.destination);sound.onended=()=>{sound.disconnect();gain.disconnect()};sound.start();};
+  if(feedbackBuffers[kind])play();else if(feedbackDecoding)feedbackDecoding.then(play);
+}
 document.addEventListener('pointerdown',prepareFeedback,{passive:true});
+
+function taskCategoryTags(selected){
+  const categories=db.cats.slice().sort((a,b)=>Number(b.id===selected)-Number(a.id===selected));
+  return '<div class="category-tags" data-expanded="false"><input type="hidden" name="cat" value="'+esc(selected)+'"><div class="category-tag-list" role="group" aria-label="选择分类">'+categories.map(c=>'<button type="button" class="cat-chip" data-action="chooseTaskCat" data-id="'+esc(c.id)+'" aria-pressed="'+(c.id===selected)+'"><i class="chip-dot" style="background:'+c.color+'" aria-hidden="true"></i><span class="chip-name">'+esc(c.name)+'</span></button>').join('')+'</div><button type="button" class="cat-more" data-action="toggleTaskCats" aria-expanded="false" aria-label="展开全部分类" hidden>...</button></div>';
+}
+function layoutCategoryTags(){
+  if(typeof document.querySelector!=='function')return;
+  const root=document.querySelector('#taskForm .category-tags');if(!root)return;
+  const list=root.querySelector('.category-tag-list'),more=root.querySelector('.cat-more'),chips=[...list.querySelectorAll('.cat-chip')];
+  chips.forEach(chip=>chip.hidden=false);more.hidden=true;if(!chips.length)return;
+  let expanded=root.dataset.expanded==='true';
+  // First measure the full row. Only reserve ellipsis space when wrapping actually occurs.
+  const wraps=chips.some(chip=>chip.offsetTop>chips[0].offsetTop+2);
+  if(!wraps){root.dataset.expanded='false';more.setAttribute('aria-expanded','false');return;}
+  more.hidden=false;
+  if(!expanded){
+    const chosen=chips.find(chip=>chip.getAttribute('aria-pressed')==='true');
+    if(chosen&&chosen.offsetTop>chips[0].offsetTop+2)list.insertBefore(chosen,list.firstChild);
+    const ordered=[...list.querySelectorAll('.cat-chip')],top=ordered[0].offsetTop;
+    // Measure all rows before hiding any item, so later chips cannot jump into a freed row.
+    const hidden=ordered.filter(chip=>chip.offsetTop>top+2);hidden.forEach(chip=>chip.hidden=true);
+  }
+  more.textContent=expanded?'收起':'...';more.setAttribute('aria-expanded',String(expanded));more.setAttribute('aria-label',expanded?'收起分类':'展开全部分类');
+}
+function chooseTaskCategory(id){const form=$('taskForm');if(!form||!db.cats.some(c=>c.id===id))return;form.elements.namedItem('cat').value=id;form.querySelectorAll('.cat-chip').forEach(chip=>chip.setAttribute('aria-pressed',String(chip.dataset.id===id)));}
+window.addEventListener('resize',()=>{if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(layoutCategoryTags)});
+if(document.fonts?.ready)document.fonts.ready.then(layoutCategoryTags).catch(()=>{});
