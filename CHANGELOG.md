@@ -43,3 +43,10 @@
 - Independent 8-second undo records preserve task IDs/anchors and restore occurrence tombstones; expired/replayed tokens are rejected.
 - Widget reads the host-generated main launch URL after an interactive launch. Scriptable remains the host.
 - Chrome verified font comparison, custom category selection/save, right reveal/complete, full left delete and undo. Node checks cover recurrence, storage, undo and swipe boundaries. iOS remains unverified.
+
+## v1.1 refinements
+- Fixed clear pixel typography; removed weight comparison controls.
+- Increased completion stars to 20–26px with nine particles, wider spread, stronger contrast and a brief 520ms burst. Detail-sheet completion uses the button's saved screen position.
+- Added confirmed per-entry history deletion without modifying the next recurrence.
+- Deletion markers now take precedence over completion pulls/pushes. Sync cleans matching completed records even without active tasks, queries stored deleted due dates for older records and retains markers for retry. Ownership/list scope remains mandatory.
+- Added tests/reminders.cjs against the actual sync/action functions with in-memory Scriptable adapters. Phone permissions and actual EventKit behavior remain unverified.

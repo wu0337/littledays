@@ -65,3 +65,9 @@ The maintainer approved pixel styling including Chinese text/forms, compact rows
 Edit ui/pixel.css and ui/interactions.js; run scripts/build-ui.cjs then scripts/build-preview.cjs. Fusion Pixel 12px proportional zh_hans release 2026.11.10 (OFL) is embedded offline. Settings compare regular/bolder rendering for the current session. System keyboard/date pickers and fallback glyphs remain platform UI.
 
 Optional undoDeletes in schema 1 stores token/expiry/task snapshots. Restore preserves original task/occurrence IDs and anchors, removes occurrence tombstones, and falls back to a remaining category if the original category was removed. Expired tokens are rejected. Active undo prompts reappear after reload within the time window. The main script saves its generated launch URL to LittleDays/launch-url.txt; widget prioritizes it. System sync/widget routing require iPhone tests.
+
+## Follow-up decisions
+
+Maintainer chose regular/clear pixel typography; the comparison UI is removed. The full WOFF2 payload is already embedded in LittleDays.js as a data URL via @font-face. No iOS font installation or runtime download is needed for the WebView. Widget text still uses Scriptable system fonts; WebView font embedding does not automatically change ListWidget fonts.
+
+History deletion removes only that completed occurrence, recording a durable deletion tombstone and optional deletedDue lookup date in schema 1. The next cycle remains unchanged. Both pending and completed owned reminders are cleaned in the dedicated list; dated lookups supplement allCompleted's limited range. Markers remain for retry; disabled sync defers all system operations until re-enabled. Independent calendar events stay read-only. tests/reminders.cjs validates scope, old records, no-active-task cleanup, next-cycle isolation and failed-delete retry using actual sync/actions with mocks, not device APIs.
