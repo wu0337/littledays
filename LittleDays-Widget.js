@@ -1,4 +1,4 @@
-// Little Days Widget v1.5 — standalone, read-only companion to Little Days v1.8.0
+// Little Days Widget v1.5.1 — standalone, read-only companion to Little Days v1.8.1
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
@@ -7,7 +7,7 @@ const large = family === 'large' || family === 'extraLarge';
 const maxRows = small ? 2 : large ? 7 : 3;
 const SUN=["................................","...............oo...............","...............oo...............","...............oo...............","...............oo...............",".....oo........oo........oo.....",".....ooo................ooo.....","......ooo..............ooo......",".......oo....oooooo....oo.......","...........oooooooooo...........","..........oooooooooooo..........",".........oooooooooooooo.........",".........oooooooooooooo.........","........oooooooooooooooo........","........oooooooooooooooo........",".ooooo..oooooooooooooooo..ooooo.",".ooooo..oooooooooooooooo..ooooo.","........oooooooooooooooo........","........oooooooooooooooo........",".........oooooooooooooo.........",".........oooooooooooooo.........","..........oooooooooooo..........","...........oooooooooo...........",".......oo....oooooo....oo.......","......ooo..............ooo......",".....ooo................ooo.....",".....oo........oo........oo.....","...............oo...............","...............oo...............","...............oo...............","...............oo...............","................................"];
 const C = {paper:'#F5EEDC', ink:'#604A36', muted:'#958368', green:'#81965E', amber:'#D0AB5E', red:'#C58269', track:'#E3D8BE'};
-const LIGHT_COLORS={...C},DARK_COLORS={paper:'#252D2B',ink:'#EEE3C7',muted:'#B6B59E',green:'#ABC08B',amber:'#DBC081',red:'#DCA78E',track:'#4A5542'};
+const LIGHT_COLORS={...C},DARK_COLORS={paper:'#1B2538',ink:'#E6EAF3',muted:'#ABB7CB',green:'#9FBDE1',amber:'#DBC081',red:'#DCA78E',track:'#334562'};
 let widgetAppearance='system';
 function widgetColor(value){const key=Object.keys(LIGHT_COLORS).find(k=>LIGHT_COLORS[k]===value||DARK_COLORS[k]===value);return widgetAppearance==='system'&&key&&typeof Color.dynamic==='function'?Color.dynamic(new Color(LIGHT_COLORS[key]),new Color(DARK_COLORS[key])):new Color(value);}
 const w = new ListWidget();

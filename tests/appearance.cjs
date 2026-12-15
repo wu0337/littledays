@@ -21,5 +21,9 @@ run('resetSceneDebug()');assert.equal(run('sceneDebug.enabled'),false);assert.eq
 run('cloudReferences()');for(const key of ['terrace','ribbon','canopy','wisps'])assert.ok(node('modal').innerHTML.includes('data-style="'+key+'"'));
 run("db.settings.iconResolution=32;page='settings';render()");assert.equal(run('iconResolution()'),64);assert.ok(!node('app').innerHTML.includes('iconCompare'));assert.ok(node('app').innerHTML.includes('跟随系统'));assert.ok(node('app').innerHTML.includes('场景测试'));
 for(const [code,count]of [[0,0],[1,2],[2,6],[3,9],[61,9]]){run(`sceneDebug.enabled=true;sceneDebug.weather={code:${code}}`);assert.equal((run('sceneCloudLayer(sceneState())').match(/cloud-position/g)||[]).length,count);}
-assert.equal(run("generatedCloud(123,'terrace')"),run("generatedCloud(123,'terrace')"));assert.notEqual(run("generatedCloud(123,'terrace')"),run("generatedCloud(456,'terrace')"));assert.equal(run("sceneCloudSeed(sceneState(new Date('2026-12-15T06:00+08:00')))"),run("sceneCloudSeed(sceneState(new Date('2026-12-15T12:00+08:00')))"));assert.notEqual(run("sceneCloudSeed(sceneState(new Date('2026-12-15T12:00+08:00')))"),run("sceneCloudSeed(sceneState(new Date('2026-12-16T12:00+08:00')))"));run("for(let i=0;i<70;i++)generatedCloud(i,'terrace')");assert.ok(run('generatedCloudCache.size')<=64);
+assert.equal(run('typeof generatedCloud'),'undefined');
+run("sceneDebug.enabled=false;db.settings.cloudStyle='mixed'");
+assert.equal(run("sceneCloudGlyphs(sceneState(new Date('2026-12-15T12:00+08:00')))[0]"),run("cloudDrawing('wisps',0)"));
+const fixed=run("JSON.stringify(sceneCloudGlyphs(sceneState(new Date('2026-12-15T12:00+08:00'))))");assert.equal(fixed,run("JSON.stringify(sceneCloudGlyphs(sceneState(new Date('2026-12-16T12:00+08:00'))))"));
+assert.ok(!run('sceneCloudLayer(sceneState())').includes('cloud-overcast'));
 assert.ok(html.includes('html[data-theme=dark]'));console.log('PASS: system/manual theme, 64-only icons, four real cloud choices, weather cloud quantity, scene simulation isolation/reset/validation/clock speed.');

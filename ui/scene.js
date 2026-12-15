@@ -43,10 +43,9 @@ function sceneCloudLayer(s){
  const count=s.cloudAmount<8?0:s.cloudAmount<28?2:s.cloudAmount<55?4:s.cloudAmount<80?6:9;
  const slots=[[352,82,63,0,210,0],[548,121,40,2,330,92],[470,68,82,1,280,50],[244,132,55,2,370,167],[603,88,91,0,245,220],[388,122,75,1,340,10],[155,79,115,1,400,199],[525,148,67,2,310,147],[308,96,102,0,290,270]];
  const size=.8+s.cloudAmount/160,random=cloudRandom(sceneCloudSeed(s));
- const band=s.cloudAmount>75?'<path class="cloud-overcast" d="M112 56H640V102H112Z" fill="#a6b9bd" opacity="'+((s.cloudAmount-75)/150).toFixed(2)+'"/>':'';
- return band+slots.slice(0,count).map(([x,y,w,variant,duration,seed],index)=>{x=Math.round(x+(random()-.5)*24);y=Math.round(y+(random()-.5)*7);duration=Math.round(duration*(.85+random()*.3));variant=cloudStyle()==='mixed'?index:variant;const delay='-'+((s.seconds+seed)%duration).toFixed(2)+'s',width=Math.round(w*size);return '<g class="cloud-position" transform="translate('+x+' '+y+')"><g class="sky-cloud scene-wind" style="--period:'+duration+'s;--cloud-from:'+(-140-x)+'px;--cloud-to:'+(720-x)+'px;animation-delay:'+delay+'"><use href="#scene-cloud-'+variant+'" width="'+width+'" height="'+Math.round(width*.5)+'"/></g></g>';}).join('');
+ return slots.slice(0,count).map(([x,y,w,variant,duration,seed],index)=>{x=Math.round(x+(random()-.5)*24);y=Math.round(y+(random()-.5)*7);duration=Math.round(duration*(.85+random()*.3));variant=cloudStyle()==='mixed'?index:variant;const delay='-'+((s.seconds+seed)%duration).toFixed(2)+'s',width=Math.round(w*size);return '<g class="cloud-position" transform="translate('+x+' '+y+')"><g class="sky-cloud scene-wind" style="--period:'+duration+'s;--cloud-from:'+(-140-x)+'px;--cloud-to:'+(720-x)+'px;animation-delay:'+delay+'"><use href="#scene-cloud-'+variant+'" width="'+width+'" height="'+Math.round(width*.5)+'"/></g></g>';}).join('');
 }
-function sceneCloudGlyphs(s=sceneState()){const style=cloudStyle(),seed=sceneCloudSeed(s);return Array.from({length:9},(_,i)=>style==='mixed'?generatedCloud(seed+i*971,sceneCloudFamily(s,i)):cloudDrawing(style,i%3));}
+function sceneCloudGlyphs(s=sceneState()){const style=cloudStyle();return Array.from({length:9},(_,i)=>cloudDrawing(style==='mixed'?sceneCloudFamily(s,i):style,i%2));}
 function sceneHTML(now=new Date()){
   const s=sceneState(now),label={dawn:'清晨',day:'白天',dusk:'傍晚',night:'夜晚'}[s.phase];
   const r=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';

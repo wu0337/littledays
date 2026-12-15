@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.1 main / v1.5.1 widget — 2026-12-15
+- Replaced procedural silhouettes with a mixture of the four approved fixed cloud drawings; weather density, stable placement and motion retained.
+- Removed the hard-edged overcast rectangle that produced a flat stripe at the banner top; continuous sky grading handles overcast color.
+- Moved history out of bottom navigation into Categories → Completed, preserving single/bulk deletion and recurrence/reminder scope.
+- Replaced moss-green dark materials with a night-blue palette across web UI, native shell/launch surface and widgets.
+
 ## v1.8.0 main / v1.5 widget — 2026-12-15
 - Seeded procedural mixture of four approved cloud families, replacing old ellipsoid shading. Real cloud_cover controls density, sky/light visibility and shadows; bounded glyph cache and deterministic layout.
 - Unequal meadow clumps, varied scale, sparse open lawn and clear door path.
