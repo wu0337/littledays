@@ -81,7 +81,7 @@ function boot(failWrite = false) {
   const document = {
     addEventListener() {},
     querySelectorAll() { return []; },
-    body: {classList: {toggle() {}}},
+    body: {dataset:{},classList: {toggle() {}}},
     getElementById(id) {
       if (!elements.has(id)) elements.set(id, {innerHTML: '', textContent: '', hidden: true});
       return elements.get(id);
@@ -96,5 +96,6 @@ function boot(failWrite = false) {
   assert.equal(elements.get('bootStatus')?.textContent || '', '');
   assert.match(html, /电脑预览 · 数据仅保存在当前浏览器/);
   assert.match(html, /id="appleRem" type="checkbox" disabled/);
+  const motionResult=await window.previewRequest('preferences',{key:'animations',enabled:false});window.ldInit(motionResult);assert.equal(document.body.dataset.motion,'off');assert.equal(boot().previewInitialState.db.settings.animations,false);
   console.log('PASS: preview syntax, CRUD persistence, completion guards, demo isolation, storage failure and tab conflicts.');
 })().catch(e => {console.error(e); process.exitCode = 1;});

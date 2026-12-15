@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.0 — 2026-12-15
+- New generated bitmap landscape retains the accepted meadow/cottage style, adds a mailbox and clearer blue sky; separate tree art uses simplified canopy masses.
+- Independent cloud/celestial, tree wind, reused flower/grass, smoke, stars and window-light layers. Sources are embedded offline, cached and instanced; clock updates avoid rebuilding images.
+- Persistent Animation Effects setting controls scene and UI animation, with reduced-motion and hidden-page behavior. Static mode preserves all placement transforms.
+- Motion/lifecycle, sprite reuse/cache, in-place clock update and preference-persistence checks; simulator visually verified the scene and disabled toggle.
+
 ## v1.5.0 main / v1.4 widget — 2026-12-15
 - Full-width 640px pixel landscape with the cottage on the right, an open left lawn and readable day/night title overlay.
 - Scriptable medium/large widgets link square checkboxes to the main writer, with database/task/occurrence guards. Small stays a single open target. Stale-page saves are refused; no transactional cross-process locking is claimed.
