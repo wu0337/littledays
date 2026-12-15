@@ -8,6 +8,8 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Current baseline
 
+- Main v1.7 / native 0.7 add compact astronomical day/night scene, actual lunar phases, cloud variants/smoke and simplified shadows. Shanghai default; one-shot location is explicit. Opt-in Open-Meteo weather sends one-decimal coordinates, caches 30 minutes and does not block task UI. Independent showReminders switch displays other incomplete Apple reminders read-only; never import/mutate foreign rows. Weather and foreign rows do not enter the task schema. See docs/ASTRONOMY.md for calculation scope and provider terms.
+
 - Main v1.6.0 supersedes the vector banner with a layered bitmap scene: accepted meadow/cottage style, bluer sky, mailbox and simplified separate tree. `assets/scene` contains selected WebP files and exact built-in image_gen prompts. Motion preference defaults on, honors system Reduce Motion, and controls scene plus UI animation; background pauses. Do not bake reusable wind elements into future backgrounds or rebuild images on each clock tick.
 
 - Main v1.5.0 / Scriptable widget v1.4 use a full-width 640px cottage/lawn banner. Scriptable medium/large completion links launch the main writer with owner/task/occurrence guards; small opens the main app. Native 0.5 widgets use app-process AppIntents with identical generated recurrence rules and optimistic stale-save rejection. Only the native App writes its private database. The widget extension reads the App Group snapshot and sends action identities. Reading other Apple reminders is feasible but display/import is deferred.

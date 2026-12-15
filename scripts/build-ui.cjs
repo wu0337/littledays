@@ -16,7 +16,7 @@ if (!html.includes('/* PIXEL_THEME_START */') || !html.includes('// Shared WebVi
 html = html.replace(/\/\* PIXEL_THEME_START \*\/[\s\S]*?\/\* PIXEL_THEME_END \*\//, () => css);
 html = html.replace(/\/\/ Shared WebView\/browser UI interactions[\s\S]*?(?=document.addEventListener\('pointerdown',swipeStart\))/, () => js + '\n');
 html = html.replace(/\/\* SCENE_MODULE_START \*\/[\s\S]*?\/\* SCENE_MODULE_END \*\//, () => scene.trim());
-for(const [name,marker] of [['icons','ICON'],['pickers','PICKER'],['task-form','TASK_FORM']]){
+for(const [name,marker] of [['icons','ICON'],['pickers','PICKER'],['task-form','TASK_FORM'],['astronomy','ASTRONOMY'],['environment','ENVIRONMENT']]){
  const module=fs.readFileSync(path.join(root,'ui',name+'.js'),'utf8');
  const pattern=new RegExp('/\\* '+marker+'_MODULE_START \\*/[\\s\\S]*?/\\* '+marker+'_MODULE_END \\*/');
  if(!pattern.test(html))throw Error('Missing '+marker+' module');

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.0 — 2026-12-15
+- Compact landscape framing; cached volumetric cloud variants, one-way drift and intermittent smoke.
+- Local orbital calculations for actual solar/lunar altitude, phase, visibility, twilight and stars; lightweight directional facade/cast shading.
+- Shanghai default, explicit one-shot location/manual coordinates, opt-in coarse-location Open-Meteo weather with asynchronous cache and attribution. No background tracking or weather dependency for task use.
+- Independent read-only display of other incomplete Apple reminders in Today/calendar; no import, foreign writes or dedicated-list creation. Existing scoped synchronization remains separate.
+- Astronomy references, network/privacy/usage limits and numerical/cache/render tests. Shared UI synchronized to native 0.7 / Scriptable / preview; physical-device acceptance pending.
+
 ## v1.6.0 — 2026-12-15
 - New generated bitmap landscape retains the accepted meadow/cottage style, adds a mailbox and clearer blue sky; separate tree art uses simplified canopy masses.
 - Independent cloud/celestial, tree wind, reused flower/grass, smoke, stars and window-light layers. Sources are embedded offline, cached and instanced; clock updates avoid rebuilding images.

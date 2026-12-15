@@ -21,6 +21,7 @@
     localStorage.setItem(KEY, raw);
     lastRaw = raw;
   }
+  async function currentSceneLocation(){if(!navigator.geolocation)throw Error('当前浏览器不支持定位');return new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(p=>resolve({name:'当前位置',latitude:p.coords.latitude,longitude:p.coords.longitude}),()=>reject(Error('定位未获授权或暂不可用，请手动填写城市坐标')),{enableHighAccuracy:false,timeout:12000,maximumAge:300000}));}
   /* SHARED_ACTIONS */
   function repairGeneratedNames() {
     // Only match exact mojibake of built-in values; never rewrite user text.
@@ -51,6 +52,7 @@
     // Apple integrations never run in the preview.
     db.settings.calendar = false;
     db.settings.reminders = false;
+    db.settings.showReminders = false;
     db.lastSync = null;
     const repaired = repairGeneratedNames();
     if (lastRaw === null || repaired) persist();
@@ -67,7 +69,7 @@
     const before = JSON.stringify(db);
     try {
       if (['settings', 'sync'].includes(action)) throw Error('电脑预览不支持苹果系统联动，请在 iPhone Scriptable 中测试。');
-      if (action === 'events') return {ok: true, events: []};
+      if (action === 'events') return {ok: true, events: [], externalReminders: []};
       if (action === 'backup') {
         const blob = new Blob([JSON.stringify(db, null, 2)], {type: 'application/json'});
         const url = URL.createObjectURL(blob);
