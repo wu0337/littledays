@@ -1,4 +1,4 @@
-// Little Days Widget v1.0 — standalone, read-only companion to Little Days v1.0.2
+// Little Days Widget v1.1 — standalone, read-only companion to Little Days v1.1.0
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
@@ -10,6 +10,8 @@ const w = new ListWidget();
 w.backgroundColor = new Color(C.paper);
 w.setPadding(12,14,12,14);
 w.url = 'scriptable:///run?scriptName=' + encodeURIComponent(MAIN_SCRIPT);
+// Main script saves its verified host-generated URL after an interactive launch.
+try { const launchFM=FileManager.local(); const launchPath=launchFM.joinPath(launchFM.joinPath(launchFM.documentsDirectory(),'LittleDays'),'launch-url.txt'); if(launchFM.fileExists(launchPath)){const url=launchFM.readString(launchPath).trim();if(/^scriptable:\/\//.test(url))w.url=url;} } catch(e) { console.log('Widget launch URL: '+String(e)); }
 w.refreshAfterDate = new Date(Date.now() + 30*60*1000);
 function text(parent,value,size,color,bold=false){
   const t=parent.addText(String(value));

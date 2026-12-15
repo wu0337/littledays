@@ -34,3 +34,12 @@
 - Keep the UTF-8 declaration before all scripts and within the first 1024 bytes.
 - Repair exact Windows-1252 mojibake matches of built-in category and demo names in browser storage, retaining a previous-state backup and preserving custom text.
 - Added encoding-order and stored-name migration regression checks.
+
+## v1.1.0 — desktop verified; iPhone acceptance pending
+- Unified pixel UI with offline Fusion Pixel Chinese font (OFL), custom selectors, and clear/bolder session font choices.
+- Compact task rows with progressive detail/edit sheets.
+- Right-complete/left-delete gestures: distance-linked button growth, reveal, release past threshold to commit, retreat/cancel to abort.
+- Brief pixel star burst after successful completion and reduced-motion support.
+- Independent 8-second undo records preserve task IDs/anchors and restore occurrence tombstones; expired/replayed tokens are rejected.
+- Widget reads the host-generated main launch URL after an interactive launch. Scriptable remains the host.
+- Chrome verified font comparison, custom category selection/save, right reveal/complete, full left delete and undo. Node checks cover recurrence, storage, undo and swipe boundaries. iOS remains unverified.

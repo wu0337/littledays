@@ -57,3 +57,11 @@ Use git history and changelog for release decisions, keep this document updated 
 ## Desktop preview
 
 `preview/index.html` is a generated standalone browser preview. Rebuild with `node scripts/build-preview.cjs`; it extracts the pure helpers, demo/task actions and UI from the unchanged main script, embedding `preview/adapter.js`. Preview state uses localStorage `LittleDays.preview.v1` with a previous-state key. Apple integrations are blocked. Use a fixed local HTTP address for stable browser storage. Run `node tests/preview.cjs` alongside the existing smoke checks. No iOS runtime emulation or phone data sync.
+
+## Approved v1.1 direction (2026-12-15)
+
+The maintainer approved pixel styling including Chinese text/forms, compact rows/detail sheets, symmetric full swipes, brief stars and 8-second delete undo, superseding previous single-direction/reveal-only guidance. Current main v1.1.0 and widget v1.1 are desktop-verified candidates; phone acceptance is pending.
+
+Edit ui/pixel.css and ui/interactions.js; run scripts/build-ui.cjs then scripts/build-preview.cjs. Fusion Pixel 12px proportional zh_hans release 2026.11.10 (OFL) is embedded offline. Settings compare regular/bolder rendering for the current session. System keyboard/date pickers and fallback glyphs remain platform UI.
+
+Optional undoDeletes in schema 1 stores token/expiry/task snapshots. Restore preserves original task/occurrence IDs and anchors, removes occurrence tombstones, and falls back to a remaining category if the original category was removed. Expired tokens are rejected. Active undo prompts reappear after reload within the time window. The main script saves its generated launch URL to LittleDays/launch-url.txt; widget prioritizes it. System sync/widget routing require iPhone tests.

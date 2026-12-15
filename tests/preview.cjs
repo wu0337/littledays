@@ -80,6 +80,8 @@ function boot(failWrite = false) {
   const elements = new Map();
   const document = {
     addEventListener() {},
+    querySelectorAll() { return []; },
+    body: {classList: {toggle() {}}},
     getElementById(id) {
       if (!elements.has(id)) elements.set(id, {innerHTML: '', textContent: '', hidden: true});
       return elements.get(id);
