@@ -3,7 +3,7 @@
 ## Start here
 - Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
 - This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
-- Main: `LittleDays.js` (v1.4.0). Widget: `LittleDays-Widget.js` (v1.3). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
+- Main: `LittleDays.js` (v1.5.0). Widget: `LittleDays-Widget.js` (v1.4). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
 
 ## Non-negotiable behavior
 - Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
@@ -27,3 +27,4 @@
 - Follow-up: clear pixel typography is final; no weight comparison controls. History deletion must preserve the next cycle and clean only matching owned reminder occurrences. Run node tests/reminders.cjs after changing system sync; its mocks do not verify iOS.
 
 - Shared raster icons, custom pickers and task forms live in ui/icons.js, ui/pickers.js and ui/task-form.js; refresh all via build-ui. Run tests/render.cjs and tests/list-recovery.cjs for their relevant changes. Recover stale reminder IDs only from matching owner markers; never adopt by title alone. Explicit confirmed repair may create a replacement when none can be recovered.
+- Scriptable widget completion links must validate owner + task + occurrence in the main writer. Keep the companion read-only and small-widget single-target limitation explicit. Run tests/scriptable-widget-actions.cjs after changing launch routes or stale-page persistence checks; do not claim FileManager provides a transaction lock.

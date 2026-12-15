@@ -21,8 +21,9 @@ Applied decisions:
 - Draw original icons on real 32/64 source grids, not by enlarging old 8px icons.
   64px adds finer outlines, highlights and material details at the same display size.
   Navigation, category and operation controls use the same raster family.
-- The cottage has a transparent irregular silhouette on a denser 192px canvas;
-  there is no rectangular sky panel. Its cycle remains decorative local time.
+- The 1.5 cottage occupies the right side of a full-width 640px landscape;
+  the left lawn is open for future characters. Title/date have day/night
+  contrast adjustments. Its cycle remains decorative local time.
 - Enabled controls share quiet tap/navigation/selection sounds. Completion and
   deletion feedback still waits for successful persistence. No game samples or
   game artwork are included.

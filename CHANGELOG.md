@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.0 main / v1.4 widget — 2026-12-15
+- Full-width 640px pixel landscape with the cottage on the right, an open left lawn and readable day/night title overlay.
+- Scriptable medium/large widgets link square checkboxes to the main writer, with database/task/occurrence guards. Small stays a single open target. Stale-page saves are refused; no transactional cross-process locking is claimed.
+- Native app 0.5 uses app-process AppIntent completion and the generated shared recurrence helpers, with replay/deletion/namespace checks and compare-before-save protection. WidgetKit snapshots include only necessary occurrence IDs and an opaque database namespace.
+- Actual simulator small-widget checkbox removed a one-off task without opening the app; returning to the app showed matching history/count. Physical EventKit and device acceptance remain pending.
+
 ## v1.4.0 main / v1.3 widget — 2026-12-15
 - Transparent higher-density cottage with an irregular garden silhouette.
 - Compact task form, larger values within 46px slots, custom pixel date/year/month and exact-minute time pickers, collapsed optional notes.

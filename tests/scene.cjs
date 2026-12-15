@@ -13,10 +13,10 @@ assert.ok(run('sceneState(new Date(2026,11,15,12)).x < sceneState(new Date(2026,
 assert.ok(run('sceneState(new Date(2026,11,15,12)).y < sceneState(new Date(2026,11,15,7)).y'));
 assert.equal(run('sceneState(new Date(2026,11,15,0)).daylight'),false);
 const day=run('sceneHTML(new Date(2026,11,15,12))'),night=run('sceneHTML(new Date(2026,11,15,0))');
-assert.match(day,/data-phase="day"/);assert.match(night,/data-phase="night"/);assert.match(day,/scene-cloud cloud-near/);
+assert.match(day,/viewBox="0 0 640 256"/);assert.match(day,/banner-scene/);assert.match(day,/preserveAspectRatio="xMaxYMax slice"/);assert.match(day,/data-phase="day"/);assert.match(night,/data-phase="night"/);assert.match(day,/scene-cloud cloud-near/);
 assert.ok(!moduleSource.includes('geolocation'));assert.ok(!moduleSource.includes('fetch('));
 const main=fs.readFileSync(path.join(__dirname,'../LittleDays.js'),'utf8');
 const html=JSON.parse(main.split('\n').find(l=>l.startsWith('const html=')).slice(11).replace(/;$/,''));
-assert.ok(!html.includes('<select name="cat">'));assert.match(html,/category-tag-list/);assert.match(html,/schedule-fields/);
+assert.match(html,/bannerHTML\(today\)/);assert.match(html,/banner-copy/);assert.ok(!html.includes('<select name="cat">'));assert.match(html,/category-tag-list/);assert.match(html,/schedule-fields/);
 assert.ok(!html.includes('/* FEEDBACK_ASSETS */null'));assert.ok(html.includes('UklGR'));
 console.log('PASS: local-clock sky phases, solar arc, moon/night, cloud continuity hooks, offline assets and category/date form structure.');

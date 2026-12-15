@@ -1,4 +1,4 @@
-// Little Days Widget v1.3 — standalone, read-only companion to Little Days v1.4.0
+// Little Days Widget v1.4 — standalone, read-only companion to Little Days v1.5.0
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
@@ -37,6 +37,14 @@ function load(){
   const db=JSON.parse(fm.readString(path));if(db.version!==1||!Array.isArray(db.tasks))throw Error('数据格式不匹配');
   return db;
 }
+function completionURL(t,db){
+  const parameters={ld_action:'complete',ld_task:String(t.id),ld_occ:String(t.occ),ld_owner:String(db.settings.owner)};
+  return w.url+(w.url.includes('?')?'&':'?')+Object.entries(parameters).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
+}
+function completionBox(){
+  const art=new DrawContext();art.size=new Size(20,20);art.opaque=false;art.respectScreenScale=true;
+  art.setFillColor(new Color(C.green));art.fillRect(new Rect(2,2,16,2));art.fillRect(new Rect(2,16,16,2));art.fillRect(new Rect(2,4,2,12));art.fillRect(new Rect(16,4,2,12));return art.getImage();
+}
 function header(){
   const row=w.addStack();row.centerAlignContent();text(row,'LITTLE DAYS',10,C.muted,true);row.addSpacer();
   const art=new DrawContext();art.size=new Size(32,32);art.opaque=false;art.respectScreenScale=true;
@@ -57,6 +65,7 @@ try{
     for(const t of tasks.slice(0,maxRows)){
       const remaining=days(today,t.due),p=progress(t,today),color=remaining<0?C.red:remaining===0||p>=.8?C.amber:C.green;
       const row=w.addStack();row.centerAlignContent();
+      if(!small&&t.id&&t.occ&&db.settings&&db.settings.owner){const checkbox=row.addImage(completionBox());checkbox.imageSize=new Size(20,20);checkbox.url=completionURL(t,db);row.addSpacer(6);}
       text(row,t.name||'未命名任务',small?11:13,C.ink,true);row.addSpacer(4);
       text(row,remaining<0?'逾'+(-remaining)+'天':remaining===0?'今日':remaining===1?'明日':remaining+'天',small?10:11,color,true);
       w.addSpacer(3);
@@ -64,7 +73,7 @@ try{
       w.addSpacer(small?6:8);
     }
     w.addSpacer();
-    const more=Math.max(0,tasks.length-maxRows);text(w,more?'另有 '+more+' 件 · 点击查看':'点击打开日常小事',10,C.muted);
+    const more=Math.max(0,tasks.length-maxRows);text(w,more?'另有 '+more+' 件 · 点击查看':small?'点开主程序完成':'方框完成 · 将打开主程序',10,C.muted);
   }
 }catch(e){text(w,'无法读取任务数据',14,C.red,true);w.addSpacer(5);text(w,String(e),10,C.muted);w.addSpacer();text(w,'点击打开主程序',10,C.muted);}
 if(config.runsInWidget){Script.setWidget(w);}else if(small){await w.presentSmall();}else if(large){await w.presentLarge();}else{await w.presentMedium();}
