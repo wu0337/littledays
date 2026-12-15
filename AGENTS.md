@@ -3,7 +3,7 @@
 ## Start here
 - Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
 - This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
-- Main: `LittleDays.js` (v1.3.0). Widget: `LittleDays-Widget.js` (v1.2). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
+- Main: `LittleDays.js` (v1.4.0). Widget: `LittleDays-Widget.js` (v1.3). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
 
 ## Non-negotiable behavior
 - Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
@@ -25,3 +25,5 @@
 - Document relevant changes in README/CHANGELOG and keep instructions/context current when decisions change. Do not introduce external services, dependencies, credentials, telemetry, third-party copyrighted game assets, or license changes without approval.
 - Before public push, inspect staged diff for personal data, database/backups, keys, private URLs and screenshots; confirm license and repository visibility with maintainer. Never publish personal chat history. Do not claim a release, GitHub push or device test happened unless it did.
 - Follow-up: clear pixel typography is final; no weight comparison controls. History deletion must preserve the next cycle and clean only matching owned reminder occurrences. Run node tests/reminders.cjs after changing system sync; its mocks do not verify iOS.
+
+- Shared raster icons, custom pickers and task forms live in ui/icons.js, ui/pickers.js and ui/task-form.js; refresh all via build-ui. Run tests/render.cjs and tests/list-recovery.cjs for their relevant changes. Recover stale reminder IDs only from matching owner markers; never adopt by title alone. Explicit confirmed repair may create a replacement when none can be recovered.

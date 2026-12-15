@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.4.0 main / v1.3 widget — 2026-12-15
+- Transparent higher-density cottage with an irregular garden silhouette.
+- Compact task form, larger values within 46px slots, custom pixel date/year/month and exact-minute time pickers, collapsed optional notes.
+- Original raster icon families at 32 and 64px; persistent setting and side-by-side comparison page. Widgets use the new 32px sun.
+- Quiet tap/navigation/selection sounds on enabled controls, with persisted completion/deletion feedback retained.
+- Recover missing reminder-list identifiers using owned markers. Confirmed repair can rebuild a genuinely missing list; ambiguous matches and foreign/read-only lists are protected.
+- Added real-render, icon family and stale-list recovery regression checks. Native bridge covers explicit repair and icon preference persistence; native policy/storage/widget tests pass. Physical-account acceptance remains pending.
+
 ## v1.3.0 — main (2026-12-15)
 - Task category chips with one-row ellipsis expansion and selected-category visibility.
 - Larger date/time values in task forms.

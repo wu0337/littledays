@@ -1,0 +1,14 @@
+/* TASK_FORM_MODULE_START */
+// Form design: cream paper, timber rules, compact value slots, one primary action.
+// Same visual grammar as the game-menu references; no copied game assets.
+function taskEditor(t){
+  editing=t||null;
+  const v=t||{name:'',cat:filter==='all'?db.cats[0].id:filter,due:page==='calendar'?selected:ymd(),time:'09:00',mode:'completion',n:1,unit:'week',notes:''};
+  modal('<div class="sheethead"><h2>'+(t?'编辑任务':'添加一件小事')+'</h2><button type="button" class="close" data-action="close" aria-label="关闭">'+pixelSVG('close')+'</button></div><form id="taskForm" class="task-form">'+
+    '<section class="form-block"><label class="field" for="taskName">任务名称</label><input id="taskName" name="name" required maxlength="150" placeholder="例如：给植物浇水" value="'+esc(v.name)+'"><label class="field">分类</label>'+taskCategoryTags(v.cat)+'</section>'+
+    '<section class="form-block">'+scheduleFields(v,!!t)+'</section>'+
+    '<section class="form-block"><label class="field">重复方式</label><div class="modes compact-modes">'+[['once','不重复'],['fixed','固定周期'],['completion','完成后重复']].map(([k,name])=>'<label class="mode"><input type="radio" name="mode" value="'+k+'" '+(v.mode===k?'checked':'')+'><span>'+name+'</span></label>').join('')+'</div><p class="mode-explanation" id="modeExplanation"></p><div id="repeatFields" '+(v.mode==='once'?'hidden':'')+'><div class="repeat-row"><span>每隔</span><input aria-label="重复间隔" name="n" type="number" min="1" max="99" value="'+v.n+'"><select aria-label="重复单位" name="unit">'+Object.entries(UNITS).map(([k,n])=>'<option value="'+k+'" '+(v.unit===k?'selected':'')+'>'+n+'</option>').join('')+'</select></div><div class="hint" id="repeatPreview"></div></div></section>'+
+    '<details class="form-notes" '+(v.notes?'open':'')+'><summary>备注 <span class="muted">可选</span></summary><textarea name="notes" aria-label="任务备注" maxlength="3000">'+esc(v.notes)+'</textarea></details><div class="actions task-form-actions">'+(t?'<button type="button" class="danger" data-action="delete" data-id="'+esc(t.id)+'">删除</button>':'')+'<button class="primary" type="submit">保存任务</button></div></form>');
+  preview();
+}
+/* TASK_FORM_MODULE_END */

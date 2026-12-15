@@ -8,6 +8,8 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Current baseline
 
+- Main v1.4.0 / widget v1.3 supersede the previous UI. Transparent 192px cottage, raster 32/64 icons, custom pixel schedule pickers and compact task form are maintained in ui/*.js. New control sounds are embedded. Lost reminder-list IDs recover by owner markers; explicit confirmed repair may create a replacement, while ambiguous ownership blocks writes. No automatic name-only adoption. Do not erase local data to recover sync.
+
 - Latest shared UI is main v1.3.0: clear Chinese pixel font, category chips with overflow expansion, enlarged schedule fields, original layered offline audio and a local-clock animated cottage. Edit scene in ui/scene.js; build-ui embeds CSS, scene, font and WAVs. Weather/location/dog are not included. Earlier baseline statements below describe history.
 
 - Main v1.0.2 and companion widget v1.0 are copied unchanged from the existing delivered files (source names shortened for the repository).

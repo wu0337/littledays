@@ -1,11 +1,11 @@
-// Little Days Widget v1.2 — standalone, read-only companion to Little Days v1.2.0
+// Little Days Widget v1.3 — standalone, read-only companion to Little Days v1.4.0
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
 const small = family === 'small';
 const large = family === 'large' || family === 'extraLarge';
 const maxRows = small ? 2 : large ? 7 : 3;
-const SUN=['...oo...','.o.oo.o.','..oooo..','oooooooo','oooooooo','..oooo..','.o.oo.o.','...oo...'];
+const SUN=["................................","...............oo...............","...............oo...............","...............oo...............","...............oo...............",".....oo........oo........oo.....",".....ooo................ooo.....","......ooo..............ooo......",".......oo....oooooo....oo.......","...........oooooooooo...........","..........oooooooooooo..........",".........oooooooooooooo.........",".........oooooooooooooo.........","........oooooooooooooooo........","........oooooooooooooooo........",".ooooo..oooooooooooooooo..ooooo.",".ooooo..oooooooooooooooo..ooooo.","........oooooooooooooooo........","........oooooooooooooooo........",".........oooooooooooooo.........",".........oooooooooooooo.........","..........oooooooooooo..........","...........oooooooooo...........",".......oo....oooooo....oo.......","......ooo..............ooo......",".....ooo................ooo.....",".....oo........oo........oo.....","...............oo...............","...............oo...............","...............oo...............","...............oo...............","................................"];
 const C = {paper:'#F5EEDC', ink:'#604A36', muted:'#958368', green:'#81965E', amber:'#D0AB5E', red:'#C58269', track:'#E3D8BE'};
 const w = new ListWidget();
 w.backgroundColor = new Color(C.paper);
@@ -39,9 +39,9 @@ function load(){
 }
 function header(){
   const row=w.addStack();row.centerAlignContent();text(row,'LITTLE DAYS',10,C.muted,true);row.addSpacer();
-  const art=new DrawContext();art.size=new Size(16,16);art.opaque=false;art.respectScreenScale=true;
+  const art=new DrawContext();art.size=new Size(32,32);art.opaque=false;art.respectScreenScale=true;
   art.setFillColor(new Color(C.amber));
-  for(let y=0;y<SUN.length;y++)for(let x=0;x<SUN[y].length;x++)if(SUN[y][x]==='o')art.fillRect(new Rect(x*2,y*2,2,2));
+  for(let y=0;y<SUN.length;y++)for(let x=0;x<SUN[y].length;x++)if(SUN[y][x]==='o')art.fillRect(new Rect(x,y,1,1));
   const icon=row.addImage(art.getImage());icon.imageSize=new Size(16,16);
 }
 header();w.addSpacer(2);

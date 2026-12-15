@@ -1,0 +1,22 @@
+// Execute the real renderer with task data to catch cross-module reference errors.
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+const main=fs.readFileSync(path.join(__dirname,'../LittleDays.js'),'utf8');
+const html=JSON.parse(main.split('\n').find(l=>l.startsWith('const html=')).slice(11).replace(/;$/,''));
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',hidden:true,style:{},remove(){},querySelector(){return {focus(){}};},querySelectorAll(){return [];}});return nodes.get(id);};
+const ctx=vm.createContext({window:{addEventListener(){}},document:{addEventListener(){},getElementById:node,querySelectorAll(){return [];},querySelector(){return null;}},setTimeout(){},clearTimeout(){},console,Event:class{},FormData:class{*[Symbol.iterator](){yield* Object.entries({due:'2026-12-15',time:'09:00',mode:'completion',n:'1',unit:'week'});}}});
+scripts.forEach(s=>vm.runInContext(s.replace('__LD_INITIAL_STATE__','{db:fresh(),events:[]}'),ctx));
+const run=s=>vm.runInContext(s,ctx);
+run("db.tasks=[makeTask({name:'test task',cat:'home',mode:'completion',n:1,unit:'week',due:ymd(),time:'09:00',notes:''})];render()");
+assert.ok(node('app').innerHTML.includes('test task'));assert.ok(!node('bootStatus').textContent);
+for(const page of ['today','all','calendar','cats','log','settings'])run(`page='${page}';render()`);
+run('taskEditor(db.tasks[0])');assert.ok(node('modal').innerHTML.includes('pickDate'));assert.ok(node('modal').innerHTML.includes('pickTime'));assert.ok(!node('modal').innerHTML.includes('type="date"'));assert.ok(!node('modal').innerHTML.includes('type="time"'));
+assert.equal(run("pickerMonthDays('2024-02-01').filter(d=>d.startsWith('2024-02')).length"),29);
+assert.equal(run("pickerTimeValue(23,59)"),'23:59');assert.equal(run("pickerTimeValue(0,0)"),'00:00');
+assert.equal(run("displayTaskDate('2026-12-15')"),'2026.12.15');
+run("db.settings.iconResolution=64;page='today';render()");assert.ok(node('app').innerHTML.includes('data-resolution="64"'));
+const fields={due:{value:'2026-12-15',dispatchEvent(){}},time:{value:'09:00',dispatchEvent(){}}};node('taskForm').elements={namedItem:key=>fields[key]};const timeText={textContent:''};node('taskTimeButton').querySelector=()=>timeText;
+run("picker={kind:'time',value:'09:00',h:23,m:59,minutePage:30,view:'minutes'};drawPixelPicker()");assert.ok(node('pickerLayer').innerHTML.includes('data-value="59"'));assert.ok(!node('pickerLayer').innerHTML.includes('data-picker="time" aria-label="0"'));
+ctx.pickerEvent={stopPropagation(){},target:{closest(){return {dataset:{picker:'confirm'}};}}};run('pickerClick(pickerEvent)');assert.equal(fields.time.value,'23:59');assert.equal(timeText.textContent,'23:59');
+run("picker={kind:'date',value:'2027-01-01',month:'2027-01-01',view:'days'};closePixelPicker()");assert.equal(fields.due.value,'2026-12-15');
+console.log('PASS: real task/all-page renderer, form modules, custom date/time controls, leap days and resolution switching.');

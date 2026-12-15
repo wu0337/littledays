@@ -1,41 +1,38 @@
 /* SCENE_MODULE_START */
-// Decorative local-clock cycle, deliberately not an astronomical or live-weather report.
+// Transparent, irregular silhouette; decorative local-clock cycle, no live-weather claim.
 function sceneState(now=new Date()){
-  const hour=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
-  const daylight=hour>=6&&hour<18;
-  const phase=!daylight?'night':hour<8?'dawn':hour>=16?'dusk':'day';
-  const progress=daylight?(hour-6)/12:((hour-18+24)%24)/12;
-  return {phase,daylight,x:Math.round(10+100*progress),y:Math.round(43-31*Math.sin(Math.PI*progress)),seconds:now.getTime()/1000};
+  const hour=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600,daylight=hour>=6&&hour<18;
+  const phase=!daylight?'night':hour<8?'dawn':hour>=16?'dusk':'day',progress=daylight?(hour-6)/12:((hour-18+24)%24)/12;
+  return {phase,daylight,x:Math.round(10+156*progress),y:Math.round(43-32*Math.sin(Math.PI*progress)),seconds:now.getTime()/1000};
 }
 function sceneHTML(now=new Date()){
   const s=sceneState(now),label={dawn:'清晨',day:'白天',dusk:'傍晚',night:'夜晚'}[s.phase];
-  let stars='';for(const [x,y] of [[9,13],[29,6],[47,20],[71,7],[93,22],[118,9]])stars+='<rect x="'+x+'" y="'+y+'" width="2" height="2" fill="#e9dfbd"/>';
-  let shingles='';for(const [y,start,count]of [[51,29,7],[47,36,5],[43,43,3],[39,49,1]])for(let col=0;col<count;col++)shingles+='<rect x="'+(start+col*8)+'" y="'+y+'" width="5" height="1" fill="var(--tile-light)"/>';
-  let grass='';for(const [x,y]of [[5,87],[17,77],[31,91],[101,85],[119,77],[111,93]])grass+='<path d="M'+x+' '+y+'v-3m-2 2h4" stroke="var(--grass-light)" stroke-width="1"/>';
-  return '<svg class="scene living-scene" data-phase="'+s.phase+'" viewBox="0 0 128 96" role="img" aria-label="'+label+'的像素小屋，云缓慢移动" shape-rendering="crispEdges">'+
-  '<defs><clipPath id="scene-frame"><path d="M3 0h122v3h3v90h-3v3H3v-3H0V3h3Z"/></clipPath></defs><g clip-path="url(#scene-frame)">'+
-  '<rect width="128" height="96" fill="var(--sky)"/><rect y="40" width="128" height="22" fill="var(--haze)"/>'+
-  '<g class="scene-stars">'+stars+'</g><g class="celestial" transform="translate('+s.x+' '+s.y+')">'+
-  (s.daylight?'<path d="M3 0h6v2h3v8H9v2H3v-2H0V2h3Z" fill="#e9ba59"/><rect x="3" y="3" width="6" height="6" fill="#f5d581"/>':'<path d="M3 0h7v2H7v3H5v5h5v2H3v-2H1V2h2Z" fill="#eee4bd"/><rect x="2" y="4" width="2" height="4" fill="#d3d4b6"/>')+'</g>'+
-  '<g class="scene-cloud cloud-far" style="animation-delay:-'+(s.seconds%110).toFixed(2)+'s"><path d="M0 29h5v-3h9v3h7v3h5v4H0Z" fill="var(--cloud)"/><rect x="3" y="35" width="20" height="2" fill="var(--cloud-shadow)"/></g>'+
-  '<g class="scene-cloud cloud-near" style="animation-delay:-'+(s.seconds%76).toFixed(2)+'s"><path d="M0 15h6v-4h8V8h10v4h7v4h7v5H0Z" fill="var(--cloud)"/><rect x="5" y="20" width="30" height="2" fill="var(--cloud-shadow)"/></g>'+
-  '<path d="M0 58h7v-4h13v-3h12v5h13v-5h17v4h17v-7h15v5h18v4h16v13H0Z" fill="var(--hill-far)"/>'+
-  '<path d="M0 67h12v-6h20v3h12v-4h14v6h20v-7h19v4h21v3h10v30H0Z" fill="var(--grass)"/>'+
-  '<path d="M0 72h26v2H0Zm91-3h37v2H91Z" fill="var(--grass-light)"/>'+
-  '<rect x="104" y="51" width="4" height="23" fill="#806244"/><rect x="102" y="57" width="2" height="4" fill="#806244"/>'+
-  '<path d="M99 32h12v4h6v15h-5v7H99v-4h-7V40h7Z" fill="var(--tree-dark)"/><path d="M99 33h10v4h5v9h-12v4h-8v-9h5Z" fill="var(--tree-light)"/>'+
-  '<rect x="76" y="68" width="18" height="3" fill="var(--fence-shadow)"/><path d="M79 60v13m7-13v13m7-13v13" stroke="var(--fence)" stroke-width="3"/><rect x="77" y="64" width="19" height="2" fill="var(--fence)"/>'+
-  '<rect x="25" y="75" width="58" height="4" fill="var(--ground-shadow)"/><rect x="30" y="52" width="48" height="24" fill="var(--wall)"/>'+
-  '<rect x="30" y="52" width="3" height="24" fill="var(--timber)"/><rect x="75" y="52" width="3" height="24" fill="var(--timber)"/><rect x="30" y="69" width="48" height="2" fill="var(--wall-shadow)"/>'+
-  '<path d="M24 54v-4h7v-4h7v-4h7v-4h16v4h7v4h7v4h8v4Z" fill="var(--roof)"/>'+shingles+
-  '<path d="M23 54h61v3H23Z" fill="var(--timber)"/><rect x="67" y="31" width="7" height="13" fill="var(--chimney)"/><rect x="66" y="30" width="9" height="3" fill="var(--timber)"/>'+
-  '<rect x="35" y="59" width="11" height="10" fill="var(--timber)"/><rect x="36" y="60" width="9" height="8" fill="var(--window)"/><path d="M40 60v8m-4-4h9" stroke="var(--window-bar)" stroke-width="1"/>'+
-  '<rect x="63" y="59" width="10" height="10" fill="var(--timber)"/><rect x="64" y="60" width="8" height="8" fill="var(--window)"/><path d="M68 60v8m-4-4h8" stroke="var(--window-bar)" stroke-width="1"/>'+
-  '<rect x="49" y="59" width="11" height="17" fill="var(--timber)"/><rect x="51" y="61" width="7" height="14" fill="var(--door)"/><rect x="56" y="68" width="1" height="2" fill="#d8b96d"/>'+
-  '<rect x="47" y="76" width="15" height="3" fill="#b5a382"/><path d="M50 80h10v3h-4v3h7v3h5v7H48v-5h-6v-4h6Z" fill="var(--path)"/><path d="M49 82h6m-9 6h8m1 5h8" stroke="var(--path-shadow)" stroke-width="1"/>'+
-  '<rect x="18" y="67" width="7" height="7" fill="#ac7851"/><rect x="17" y="66" width="9" height="2" fill="#c79160"/><path d="M21 66V55m-4 5h8" stroke="var(--tree-light)" stroke-width="2"/><rect x="19" y="53" width="5" height="4" fill="var(--flower)"/>'+
-  '<rect x="82" y="79" width="11" height="4" fill="var(--ground-shadow)"/><path d="M84 79v-4m4 4v-6m3 6v-4" stroke="var(--grass-light)" stroke-width="1"/><path d="M83 74h3v2h-3Zm4-3h3v3h-3Zm3 3h3v2h-3Z" fill="var(--flower)"/>'+grass+
-  '<g class="scene-lamp"><rect x="60" y="61" width="2" height="4" fill="#f8d783"/></g><path d="M0 94h128v2H0Z" fill="var(--ground-shadow)"/></g></svg>';
+  const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+  let detail='',stars='';
+  for(const [x,y]of [[13,14],[43,5],[69,28],[108,8],[147,31],[180,12]])stars+=rect(x,y,1,3,'#b7b49e')+rect(x-1,y+1,3,1,'#b7b49e');
+  // Fine staggered roof shingles, timber grain and stonework on a 192px canvas.
+  for(let y=66;y<87;y+=4){let inset=Math.floor((87-y)/4)*6;for(let x=43+inset;x<137-inset;x+=8)detail+=rect(x,y,6,1,'var(--tile-light)');}
+  for(let y=91;y<121;y+=5)detail+=rect(46,y,88,1,'var(--wall-shadow)');
+  for(const x of [47,87,131]){detail+=rect(x,88,3,35,'var(--timber)');for(let y=92;y<122;y+=7)detail+=rect(x+1,y,1,3,'var(--tile-light)');}
+  let windows='';for(const x of [55,107])windows+=rect(x,94,19,18,'var(--timber)')+rect(x+2,96,15,13,'var(--window)')+rect(x+9,96,1,13,'var(--window-bar)')+rect(x+2,102,15,1,'var(--window-bar)')+rect(x-1,112,21,2,'var(--timber)')+rect(x+3,97,3,1,'#e0d3ad');
+  let garden='';for(const [x,y]of [[16,120],[29,126],[42,131],[143,124],[159,117],[172,126],[129,133]])garden+=rect(x,y-3,1,4,'var(--tree-light)')+rect(x-2,y-2,5,1,'var(--grass-light)');
+  for(const [x,y]of [[24,116],[29,110],[146,121],[151,117],[157,123]])garden+=rect(x,y,1,7,'var(--tree-light)')+rect(x-1,y-1,3,3,'var(--flower)')+rect(x,y,1,1,'#f4d38a');
+  return '<svg class="scene living-scene" data-phase="'+s.phase+'" viewBox="0 0 192 140" role="img" aria-label="'+label+'的像素小屋，云缓慢移动" shape-rendering="crispEdges">'+
+    '<g class="scene-stars">'+stars+'</g><g class="celestial" transform="translate('+s.x+' '+s.y+')">'+(s.daylight?'<path d="M5 0h6v2h3v3h2v6h-2v3h-3v2H5v-2H2v-3H0V5h2V2h3Z" fill="#dfac52"/>'+rect(4,4,8,8,'#f0cc77')+rect(5,4,5,1,'#f9df9f'):'<path d="M5 0h7v2H8v3H6v6h3v3h5v2H5v-2H2v-3H0V5h2V2h3Z" fill="#d9cd9e"/>'+rect(3,5,1,5,'#ede2ba'))+'</g>'+
+    '<g class="scene-cloud cloud-far" style="animation-delay:-'+(s.seconds%110).toFixed(2)+'s"><path d="M0 31h7v-4h11v-3h9v4h9v5h7v4H0Z" fill="var(--cloud)"/>'+rect(5,36,32,1,'var(--cloud-shadow)')+'</g>'+
+    '<g class="scene-cloud cloud-near" style="animation-delay:-'+(s.seconds%76).toFixed(2)+'s"><path d="M0 16h8v-5h10V7h12v4h8v4h9v5H0Z" fill="var(--cloud)"/>'+rect(6,19,34,1,'var(--cloud-shadow)')+'</g>'+
+    '<path d="M12 118h7v-5h16v-7h17v-4h83v4h18v5h17v7h12v7h-9v5h-23v4h-31v3H66v-3H39v-3H22v-5H12Z" fill="var(--grass)"/>'+
+    '<path d="M23 127h18v3h25v3h53v-3h31v-2h19v3h-17v4h-31v3H65v-3H39v-2H23Z" fill="var(--ground-shadow)"/>'+
+    rect(160,69,4,44,'var(--timber)')+'<path d="M160 88h-6V77h3v8h3Z" fill="var(--timber)"/>'+
+    '<path d="M151 42h15v4h9v7h7v17h-6v9h-10v4h-17v-5h-10v-8h-6V55h7v-7h11Z" fill="var(--tree-dark)"/><path d="M151 43h13v5h9v8h5v8h-12v8h-14v-3h-13V56h6v-7h6Z" fill="var(--tree-light)"/>'+rect(147,51,7,1,'var(--grass-light)')+rect(164,59,6,1,'var(--grass-light)')+
+    rect(135,106,20,2,'var(--fence-shadow)')+rect(135,100,20,2,'var(--fence)')+[136,144,152].map(x=>rect(x,96,2,17,'var(--fence)')).join('')+
+    rect(41,121,99,4,'var(--ground-shadow)')+rect(46,86,88,36,'var(--wall)')+
+    '<path d="M37 86v-4h7v-4h7v-4h7v-4h7v-4h7v-4h34v4h7v4h7v4h7v4h7v4h7v4Z" fill="var(--roof)"/>'+detail+rect(36,86,106,3,'var(--timber)')+
+    rect(117,51,10,20,'var(--chimney)')+rect(115,49,14,3,'var(--timber)')+rect(119,54,6,1,'var(--tile-light)')+rect(118,59,4,1,'var(--timber)')+rect(122,65,4,1,'var(--timber)')+windows+
+    rect(79,95,20,28,'var(--timber)')+rect(82,98,14,24,'var(--door)')+rect(84,100,10,8,'var(--wall-shadow)')+rect(94,111,1,2,'#e4c781')+rect(81,123,18,3,'#b2a084')+
+    '<path d="M83 127h15v3h-4v3h8v3h4v4H76v-4h-6v-3h11Z" fill="var(--path)"/>'+rect(79,132,7,1,'var(--path-shadow)')+rect(91,136,8,1,'var(--path-shadow)')+
+    rect(20,121,14,4,'var(--ground-shadow)')+rect(20,115,12,7,'#ad7952')+rect(19,114,14,2,'#c69466')+garden+
+    '<g class="scene-lamp">'+rect(100,99,2,5,'#f4cd78')+rect(99,99,4,1,'var(--timber)')+'</g></svg>';
 }
 let sceneClock=null;
 function refreshPixelScene(){if(typeof document.querySelectorAll!=='function')return;document.querySelectorAll('.living-scene').forEach(el=>{el.outerHTML=sceneHTML()});}
