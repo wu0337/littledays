@@ -71,3 +71,13 @@ Optional undoDeletes in schema 1 stores token/expiry/task snapshots. Restore pre
 Maintainer chose regular/clear pixel typography; the comparison UI is removed. The full WOFF2 payload is already embedded in LittleDays.js as a data URL via @font-face. No iOS font installation or runtime download is needed for the WebView. Widget text still uses Scriptable system fonts; WebView font embedding does not automatically change ListWidget fonts.
 
 History deletion removes only that completed occurrence, recording a durable deletion tombstone and optional deletedDue lookup date in schema 1. The next cycle remains unchanged. Both pending and completed owned reminders are cleaned in the dedicated list; dated lookups supplement allCompleted's limited range. Markers remain for retry; disabled sync defers all system operations until re-enabled. Independent calendar events stay read-only. tests/reminders.cjs validates scope, old records, no-active-task cleanup, next-cycle isolation and failed-delete retry using actual sync/actions with mocks, not device APIs.
+
+## Native widget / polish follow-up
+
+Default independent app scheme now embeds WidgetKit (small/medium/large) using an atomic minimal App Group snapshot with the app as sole writer. The user has installed the previous app successfully. Preserve their selected signing Team and main bundle ID on updates. Current Apple capability table marks App Groups available for free Apple Developer accounts; do not repeat outdated universal restrictions. Actual profile refresh may still be required.
+
+Shared UI now includes bulk history clear, optional successful-action sound feedback, symmetric sun bitmap, SVG control icons and calendar pressed state. Native audio is original synthesized WAV played with ambient mode; browser/Scriptable uses a Web Audio fallback. Bulk history clear must mark non-demo occurrences for scoped system deletion without modifying current tasks/anchors.
+
+## Scriptable distribution sync
+
+Main v1.2.0 / widget v1.2 include the latest shared UI, bulk history clear and gesture-unlocked Web Audio completion/delete feedback. No sound downloads or new dependencies. Scriptable widget retains read-only ListWidget and system-font text; its symmetric sun and date validation were updated. It does not read the independent app's App Group or use that app's native font/audio APIs. Install by replacing the existing two scripts, preserving their names/data directory and launching main once for launch-url.txt. Six Node suites passed; physical Scriptable audio/gesture/widget acceptance is still pending.

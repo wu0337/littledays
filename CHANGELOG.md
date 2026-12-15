@@ -50,3 +50,14 @@
 - Added confirmed per-entry history deletion without modifying the next recurrence.
 - Deletion markers now take precedence over completion pulls/pushes. Sync cleans matching completed records even without active tasks, queries stored deleted due dates for older records and retains markers for retry. Ownership/list scope remains mandatory.
 - Added tests/reminders.cjs against the actual sync/action functions with in-memory Scriptable adapters. Phone permissions and actual EventKit behavior remain unverified.
+
+## 0.2 app follow-up / shared UI
+- Bulk history clear with explicit confirmation, deletion markers and next-cycle preservation.
+- Optional short completion/delete sounds; native app uses ambient audio and original synthesized WAV files.
+- Symmetric 8x8 sun, centered SVG add/close/calendar arrows, custom selector arrow alignment and explicit month-button pressed feedback.
+- Independent iOS project now embeds a read-only WidgetKit extension backed by minimal atomic App Group snapshots, with pixel font and app deep link. iPhone provisioning and refresh behavior still require device acceptance.
+
+## v1.2.0 main / v1.2 Scriptable widget
+- Synchronized accepted app refinements into the paste-and-run Scriptable distribution: bulk completed-history clear, sound toggle/Web Audio feedback, centered vector controls, calendar pressed state and symmetric sun.
+- Widget header now uses the same symmetric sun; strict local date validation rejects impossible calendar dates. Widget remains a read-only ListWidget using system fonts and the main script's generated launch URL.
+- Existing schema 1 data, task anchors, histories and deletion/undo behavior preserved. Scriptable audio and widget behavior need device acceptance; Node checks do not emulate Scriptable APIs.

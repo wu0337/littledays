@@ -1,10 +1,11 @@
-// Little Days Widget v1.1 — standalone, read-only companion to Little Days v1.1.0
+// Little Days Widget v1.2 — standalone, read-only companion to Little Days v1.2.0
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
 const small = family === 'small';
 const large = family === 'large' || family === 'extraLarge';
 const maxRows = small ? 2 : large ? 7 : 3;
+const SUN=['...oo...','.o.oo.o.','..oooo..','oooooooo','oooooooo','..oooo..','.o.oo.o.','...oo...'];
 const C = {paper:'#F5EEDC', ink:'#604A36', muted:'#958368', green:'#81965E', amber:'#D0AB5E', red:'#C58269', track:'#E3D8BE'};
 const w = new ListWidget();
 w.backgroundColor = new Color(C.paper);
@@ -20,7 +21,7 @@ function text(parent,value,size,color,bold=false){
 }
 function ordinal(s){const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/86400000;}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function valid(s){return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(ordinal(s));}
+function valid(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<'1900-01-01'||s>'2200-12-31')return false;const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d,12))===s;}
 function days(a,b){return ordinal(b)-ordinal(a);}
 function progress(t,today){return valid(t.start)?Math.max(0,Math.min(1,days(t.start,today)/Math.max(1,days(t.start,t.due)))):0;}
 function bar(p,color){
@@ -38,9 +39,10 @@ function load(){
 }
 function header(){
   const row=w.addStack();row.centerAlignContent();text(row,'LITTLE DAYS',10,C.muted,true);row.addSpacer();
-  const art=new DrawContext();art.size=new Size(20,20);art.opaque=false;art.respectScreenScale=true;
-  for(const [x,y,ww,hh,c] of [[8,4,3,9,C.green],[3,3,5,5,C.green],[11,1,6,5,C.green],[5,12,11,3,'#C38B5C'],[6,15,9,4,'#A87552']]){art.setFillColor(new Color(c));art.fillRect(new Rect(x,y,ww,hh));}
-  const icon=row.addImage(art.getImage());icon.imageSize=new Size(20,20);
+  const art=new DrawContext();art.size=new Size(16,16);art.opaque=false;art.respectScreenScale=true;
+  art.setFillColor(new Color(C.amber));
+  for(let y=0;y<SUN.length;y++)for(let x=0;x<SUN[y].length;x++)if(SUN[y][x]==='o')art.fillRect(new Rect(x*2,y*2,2,2));
+  const icon=row.addImage(art.getImage());icon.imageSize=new Size(16,16);
 }
 header();w.addSpacer(2);
 try{

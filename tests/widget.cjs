@@ -1,0 +1,18 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(path.join(__dirname,'../LittleDays-Widget.js'),'utf8');
+const ctx=vm.createContext({});
+vm.runInContext(source.slice(source.indexOf('function ordinal('),source.indexOf('function bar(')),ctx);
+const run=s=>vm.runInContext(s,ctx);
+assert.equal(run("valid('2026-02-31')"),false);
+assert.equal(run("valid('2024-02-29')"),true);
+assert.equal(run("valid('2026-02-29')"),false);
+assert.equal(run("days('2026-12-31','2027-01-01')"),1);
+assert.equal(run("progress({start:'2026-12-01',due:'2026-12-11'},'2026-12-06')"),.5);
+assert.equal(run("progress({start:'2026-12-01',due:'2026-12-11'},'2026-11-01')"),0);
+assert.equal(run("progress({start:'2026-12-01',due:'2026-12-11'},'2026-12-31')"),1);
+const sun=vm.runInNewContext(source.split('\n').find(l=>l.startsWith('const SUN='))+'\nSUN');
+for(const row of sun)assert.equal(row,[...row].reverse().join(''));
+assert.equal(JSON.stringify(Array.from(sun)),JSON.stringify(Array.from(sun).reverse()));
+assert.ok(!source.includes('writeString('));assert.ok(!source.includes('new WebView('));
+assert.match(source,/launch-url\.txt/);
+console.log('PASS: Scriptable widget strict dates, progress, symmetric sun and read-only distribution.');

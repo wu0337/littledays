@@ -53,5 +53,12 @@ function row(occ,{owner='mine',completed=false,due='2026-12-15',calendar=list,ta
   // Retry remains safe and scoped.
   await run('syncReminders()');
   assert.ok(!foreign.removed&&!untagged.removed&&!elsewhere.removed);
+  run('db.tasks=[makeTask({name:"保留任务",cat:"home",mode:"fixed",n:1,unit:"week",due:"2026-12-15",time:"09:00"})];db.history=[{id:"one",occ:"batch-a",name:"甲",due:"2026-12-15",demo:false},{id:"two",occ:"batch-b",name:"乙",due:"2020-01-31",demo:false},{id:"demo",occ:"demo-only",name:"示例",due:"2026-12-15",demo:true}]');
+  const batchA=row('batch-a',{completed:true}),batchB=row('batch-b',{completed:true,due:'2020-01-31'}),demoOnly=row('demo-only');
+  const current=run('db.tasks[0].occ');
+  await run('handle("clearHistory",{})');
+  assert.equal(run('db.history.length'),0);assert.equal(run('db.tasks[0].occ'),current);
+  assert.ok(batchA.removed&&batchB.removed);assert.ok(!demoOnly.removed);
+  assert.ok(!run('db.deleted.includes("demo-only")'));
   console.log('PASS: real sync removes pending/completed/old records, preserves scope and next cycles, retries failures, prevents deleted completion pulls. iOS not emulated.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
