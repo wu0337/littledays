@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
 const read=n=>fs.readFileSync(path.join(__dirname,'../ui',n+'.js'),'utf8');
-let requests=[],response={temperature_2m:12,weather_code:3},fail=false,resolvePending;
+let requests=[],response={temperature_2m:12,weather_code:3,cloud_cover:87},fail=false,resolvePending;
 const saved=new Map(),state={settings:{weather:false}},document={hidden:false,addEventListener(){},querySelectorAll(){return [];}};
 const ctx=vm.createContext({db:state,document,window:{},Date,AbortController,setTimeout,clearTimeout,localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},fetch:async url=>{requests.push(url);if(fail)throw Error('network');if(resolvePending===true)await new Promise(r=>resolvePending=r);return {ok:true,json:async()=>({current:response})};}});
 vm.runInContext(read('astronomy')+read('environment')+'\nfunction refreshPixelScene(){}',ctx);const run=s=>vm.runInContext(s,ctx);
@@ -12,7 +12,7 @@ vm.runInContext(read('astronomy')+read('environment')+'\nfunction refreshPixelSc
  assert.ok(Math.abs(crossing('06',true)-Date.parse('2026-12-15T06:45+08:00'))<120000);
  assert.ok(Math.abs(crossing('16',false)-Date.parse('2026-12-15T16:53+08:00'))<120000);
  await run('ensureSceneWeather()');assert.equal(requests.length,0);
- state.settings.weather=true;await run('ensureSceneWeather()');assert.equal(requests.length,1);assert.match(requests[0],/latitude=31.2&longitude=121.5/);assert.ok(!requests[0].includes('owner'));assert.equal(run('weatherView().temperature'),12);
+ state.settings.weather=true;await run('ensureSceneWeather()');assert.equal(requests.length,1);assert.match(requests[0],/latitude=31.2&longitude=121.5/);assert.ok(!requests[0].includes('owner'));assert.equal(run('weatherView().temperature'),12);assert.equal(run('weatherView().cloudCover'),87);
  await run('ensureSceneWeather()');assert.equal(requests.length,1);
  run('sceneWeather.at=0;sceneWeather.value=null');await run('ensureSceneWeather()');assert.equal(requests.length,1);assert.equal(run('weatherView().code'),3);
  state.settings.weather=false;assert.equal(run('weatherView()'),null);await run('ensureSceneWeather(true)');assert.equal(requests.length,1);

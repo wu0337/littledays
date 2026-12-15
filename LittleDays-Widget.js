@@ -1,4 +1,4 @@
-// Little Days Widget v1.4 — standalone, read-only companion to Little Days v1.6.0
+// Little Days Widget v1.5 — standalone, read-only companion to Little Days v1.8.0
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
@@ -7,8 +7,11 @@ const large = family === 'large' || family === 'extraLarge';
 const maxRows = small ? 2 : large ? 7 : 3;
 const SUN=["................................","...............oo...............","...............oo...............","...............oo...............","...............oo...............",".....oo........oo........oo.....",".....ooo................ooo.....","......ooo..............ooo......",".......oo....oooooo....oo.......","...........oooooooooo...........","..........oooooooooooo..........",".........oooooooooooooo.........",".........oooooooooooooo.........","........oooooooooooooooo........","........oooooooooooooooo........",".ooooo..oooooooooooooooo..ooooo.",".ooooo..oooooooooooooooo..ooooo.","........oooooooooooooooo........","........oooooooooooooooo........",".........oooooooooooooo.........",".........oooooooooooooo.........","..........oooooooooooo..........","...........oooooooooo...........",".......oo....oooooo....oo.......","......ooo..............ooo......",".....ooo................ooo.....",".....oo........oo........oo.....","...............oo...............","...............oo...............","...............oo...............","...............oo...............","................................"];
 const C = {paper:'#F5EEDC', ink:'#604A36', muted:'#958368', green:'#81965E', amber:'#D0AB5E', red:'#C58269', track:'#E3D8BE'};
+const LIGHT_COLORS={...C},DARK_COLORS={paper:'#252D2B',ink:'#EEE3C7',muted:'#B6B59E',green:'#ABC08B',amber:'#DBC081',red:'#DCA78E',track:'#4A5542'};
+let widgetAppearance='system';
+function widgetColor(value){const key=Object.keys(LIGHT_COLORS).find(k=>LIGHT_COLORS[k]===value||DARK_COLORS[k]===value);return widgetAppearance==='system'&&key&&typeof Color.dynamic==='function'?Color.dynamic(new Color(LIGHT_COLORS[key]),new Color(DARK_COLORS[key])):new Color(value);}
 const w = new ListWidget();
-w.backgroundColor = new Color(C.paper);
+w.backgroundColor = widgetColor(C.paper);
 w.setPadding(12,14,12,14);
 w.url = 'scriptable:///run?scriptName=' + encodeURIComponent(MAIN_SCRIPT);
 // Main script saves its verified host-generated URL after an interactive launch.
@@ -17,7 +20,7 @@ w.refreshAfterDate = new Date(Date.now() + 30*60*1000);
 function text(parent,value,size,color,bold=false){
   const t=parent.addText(String(value));
   t.font=bold?Font.semiboldSystemFont(size):Font.systemFont(size);
-  t.textColor=new Color(color);t.lineLimit=1;t.minimumScaleFactor=0.72;return t;
+  t.textColor=widgetColor(color);t.lineLimit=1;t.minimumScaleFactor=0.72;return t;
 }
 function ordinal(s){const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/86400000;}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -27,8 +30,8 @@ function progress(t,today){return valid(t.start)?Math.max(0,Math.min(1,days(t.st
 function bar(p,color){
   const width=small?110:250, height=5;
   const ctx=new DrawContext();ctx.size=new Size(width,height);ctx.opaque=false;ctx.respectScreenScale=true;
-  ctx.setFillColor(new Color(C.track));ctx.fillRect(new Rect(0,0,width,height));
-  if(p>0){ctx.setFillColor(new Color(color));ctx.fillRect(new Rect(0,0,width*p,height));}
+  ctx.setFillColor(widgetColor(C.track));ctx.fillRect(new Rect(0,0,width,height));
+  if(p>0){ctx.setFillColor(widgetColor(color));ctx.fillRect(new Rect(0,0,width*p,height));}
   return ctx.getImage();
 }
 function load(){
@@ -43,18 +46,19 @@ function completionURL(t,db){
 }
 function completionBox(){
   const art=new DrawContext();art.size=new Size(20,20);art.opaque=false;art.respectScreenScale=true;
-  art.setFillColor(new Color(C.green));art.fillRect(new Rect(2,2,16,2));art.fillRect(new Rect(2,16,16,2));art.fillRect(new Rect(2,4,2,12));art.fillRect(new Rect(16,4,2,12));return art.getImage();
+  art.setFillColor(widgetColor(C.green));art.fillRect(new Rect(2,2,16,2));art.fillRect(new Rect(2,16,16,2));art.fillRect(new Rect(2,4,2,12));art.fillRect(new Rect(16,4,2,12));return art.getImage();
 }
 function header(){
   const row=w.addStack();row.centerAlignContent();text(row,'LITTLE DAYS',10,C.muted,true);row.addSpacer();
   const art=new DrawContext();art.size=new Size(32,32);art.opaque=false;art.respectScreenScale=true;
-  art.setFillColor(new Color(C.amber));
+  art.setFillColor(widgetColor(C.amber));
   for(let y=0;y<SUN.length;y++)for(let x=0;x<SUN[y].length;x++)if(SUN[y][x]==='o')art.fillRect(new Rect(x,y,1,1));
   const icon=row.addImage(art.getImage());icon.imageSize=new Size(16,16);
 }
-header();w.addSpacer(2);
+let hasHeader=false;
+function widgetTheme(preference){widgetAppearance=['light','dark'].includes(preference)?preference:'system';const dark=preference==='dark'||preference!=='light'&&typeof Device!=='undefined'&&Device.isUsingDarkAppearance();if(dark)Object.assign(C,DARK_COLORS);w.backgroundColor=widgetColor(C.paper);header();w.addSpacer(2);hasHeader=true;}
 try{
-  const db=load();const today=ymd(new Date());
+  const db=load();widgetTheme(db.settings?.theme);const today=ymd(new Date());
   const tasks=db.tasks.filter(t=>t&&valid(t.due)).sort((a,b)=>a.due.localeCompare(b.due)||String(a.time||'').localeCompare(String(b.time||''))||String(a.name).localeCompare(String(b.name)));
   const count=tasks.filter(t=>t.due<=today).length;
   text(w,count?'今日 '+count+' 件待完成':'今日小事',small?16:19,C.ink,true);
@@ -75,6 +79,6 @@ try{
     w.addSpacer();
     const more=Math.max(0,tasks.length-maxRows);text(w,more?'另有 '+more+' 件 · 点击查看':small?'点开主程序完成':'方框完成 · 将打开主程序',10,C.muted);
   }
-}catch(e){text(w,'无法读取任务数据',14,C.red,true);w.addSpacer(5);text(w,String(e),10,C.muted);w.addSpacer();text(w,'点击打开主程序',10,C.muted);}
+}catch(e){if(!hasHeader)widgetTheme();text(w,'无法读取任务数据',14,C.red,true);w.addSpacer(5);text(w,String(e),10,C.muted);w.addSpacer();text(w,'点击打开主程序',10,C.muted);}
 if(config.runsInWidget){Script.setWidget(w);}else if(small){await w.presentSmall();}else if(large){await w.presentLarge();}else{await w.presentMedium();}
 Script.complete();

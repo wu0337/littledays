@@ -1,0 +1,25 @@
+// Real renderer: themes and scene-only simulation must never change task-domain time/data.
+process.env.TZ='Asia/Shanghai';
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+const source=fs.readFileSync(path.join(__dirname,'../LittleDays.js'),'utf8'),html=JSON.parse(source.split('\n').find(l=>l.startsWith('const html=')).slice(11,-1));
+let dark=false,interval=0;const nodes=new Map(),mediaChanges={},store=new Map();
+const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',hidden:true,style:{},remove(){},querySelector(){return null;},querySelectorAll(){return [];}});return nodes.get(id);};
+const document={hidden:false,documentElement:{dataset:{}},body:{dataset:{}},addEventListener(){},getElementById:node,querySelectorAll(){return [];},querySelector(){return null;}};
+const ctx=vm.createContext({document,window:{addEventListener(){},setInterval(){return ++interval;},clearInterval(){}},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},matchMedia(q){return {matches:q.includes('color-scheme')?dark:false,addEventListener(_,fn){mediaChanges[q]=fn;}};},setTimeout(){},clearTimeout(){},console,Event:class{}});
+for(const [,s]of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s.replace('__LD_INITIAL_STATE__','{db:fresh(),events:[]}'),ctx);
+const run=s=>vm.runInContext(s,ctx);
+assert.equal(run('themePreference()'),'system');assert.equal(document.documentElement.dataset.theme,'light');dark=true;mediaChanges['(prefers-color-scheme: dark)']();assert.equal(document.documentElement.dataset.theme,'dark');
+run("db.settings.theme='light';render()");assert.equal(document.documentElement.dataset.theme,'light');mediaChanges['(prefers-color-scheme: dark)']();assert.equal(document.documentElement.dataset.theme,'light');
+run("db.settings.theme='dark';render()");assert.equal(store.get('LittleDays.theme.v1'),'dark');assert.equal(document.documentElement.dataset.theme,'dark');
+run("db.tasks=[makeTask({name:'keep real due',cat:'home',due:ymd(),time:'09:00',mode:'completion',n:1,unit:'week'})]");
+const before=run('JSON.stringify(db)'),today=run('ymd()');run("applySceneDebug({day:'2026-06-01',time:'12:00',code:'3',cloudCover:'100',speed:'0'})");
+assert.equal(run('JSON.stringify(db)'),before);assert.equal(run('ymd()'),today);assert.equal(run('sceneNow().getFullYear()'),2026);assert.equal(run('sceneNow().getMonth()'),5);assert.equal(run('sceneState().cloudAmount'),100);assert.equal((run('sceneCloudLayer(sceneState())').match(/cloud-position/g)||[]).length,9);assert.ok(node('app').innerHTML.includes('退出预览'));
+run("applySceneDebug({day:'2026-06-01',time:'12:00',code:'0',cloudCover:'0',speed:'360'})");assert.equal(run('sceneState().cloudAmount'),0);assert.ok(!run('sceneCloudLayer(sceneState())').includes('cloud-position'));assert.equal(run('sceneClockPeriod'),1000);
+assert.throws(()=>run("applySceneDebug({day:'2026-02-31',time:'12:00',code:'0',cloudCover:0,speed:0})"),/日期/);
+run("applySceneDebug({day:'2026-06-01',time:'12:00',code:'real',speed:'1'})");assert.equal(run('debugWeather()'),null);
+run('resetSceneDebug()');assert.equal(run('sceneDebug.enabled'),false);assert.equal(run('sceneClockPeriod'),60000);assert.equal(run('JSON.stringify(db)'),before);
+run('cloudReferences()');for(const key of ['terrace','ribbon','canopy','wisps'])assert.ok(node('modal').innerHTML.includes('data-style="'+key+'"'));
+run("db.settings.iconResolution=32;page='settings';render()");assert.equal(run('iconResolution()'),64);assert.ok(!node('app').innerHTML.includes('iconCompare'));assert.ok(node('app').innerHTML.includes('跟随系统'));assert.ok(node('app').innerHTML.includes('场景测试'));
+for(const [code,count]of [[0,0],[1,2],[2,6],[3,9],[61,9]]){run(`sceneDebug.enabled=true;sceneDebug.weather={code:${code}}`);assert.equal((run('sceneCloudLayer(sceneState())').match(/cloud-position/g)||[]).length,count);}
+assert.equal(run("generatedCloud(123,'terrace')"),run("generatedCloud(123,'terrace')"));assert.notEqual(run("generatedCloud(123,'terrace')"),run("generatedCloud(456,'terrace')"));assert.equal(run("sceneCloudSeed(sceneState(new Date('2026-12-15T06:00+08:00')))"),run("sceneCloudSeed(sceneState(new Date('2026-12-15T12:00+08:00')))"));assert.notEqual(run("sceneCloudSeed(sceneState(new Date('2026-12-15T12:00+08:00')))"),run("sceneCloudSeed(sceneState(new Date('2026-12-16T12:00+08:00')))"));run("for(let i=0;i<70;i++)generatedCloud(i,'terrace')");assert.ok(run('generatedCloudCache.size')<=64);
+assert.ok(html.includes('html[data-theme=dark]'));console.log('PASS: system/manual theme, 64-only icons, four real cloud choices, weather cloud quantity, scene simulation isolation/reset/validation/clock speed.');

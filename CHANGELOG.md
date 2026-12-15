@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.8.0 main / v1.5 widget — 2026-12-15
+- Seeded procedural mixture of four approved cloud families, replacing old ellipsoid shading. Real cloud_cover controls density, sky/light visibility and shadows; bounded glyph cache and deterministic layout.
+- Unequal meadow clumps, varied scale, sparse open lawn and clear door path.
+- System-following light/dark themes with manual override across controls, sheets, native shell and widget palettes. Fixed 64px icons; removed resolution-choice UI and replaced old comparison page with a gallery.
+- Session-only developer scene time/weather/cloud-cover controls, frozen/60×/360× clocks, explicit preview banner and one-tap reset. No task-domain, history, notification or weather-cache time overrides.
+- Reference sheets generated from actual cloud paths; theme/simulation isolation, procedural stability/cache bounds and current cloud-cover response checks.
+
 ## v1.7.0 — 2026-12-15
 - Compact landscape framing; cached volumetric cloud variants, one-way drift and intermittent smoke.
 - Local orbital calculations for actual solar/lunar altitude, phase, visibility, twilight and stars; lightweight directional facade/cast shading.

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '../preview/index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-assert.equal(scripts.length, 3);
+assert.equal(scripts.length, 4);
 scripts.forEach(script => new vm.Script(script));
 assert.ok(html.indexOf('<meta charset="utf-8">') < 1024);
 assert.ok(html.indexOf('<meta charset="utf-8">') < html.indexOf('<script>'));

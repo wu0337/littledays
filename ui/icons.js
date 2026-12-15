@@ -3,8 +3,9 @@
 const iconNames=['plant','disk','cup','heart','folder','sun','box','calendar','all','cats','log','settings','plus','close','prev','next','check','trash','clock','chevron','star'];
 const iconLabels={plant:'植物',disk:'磁盘',cup:'茶杯',heart:'爱心',folder:'文件夹',sun:'太阳',box:'包裹',calendar:'日历',all:'事项',cats:'分类',log:'日志',settings:'设置',plus:'新增',close:'关闭',prev:'向左',next:'向右',check:'完成',trash:'删除',clock:'时间',chevron:'展开',star:'星星'};
 const iconCache=new Map();
-function iconResolution(){return typeof db!=='undefined'&&Number(db?.settings?.iconResolution)===64?64:32;}
-function rasterIcon(kind,n){
+function iconResolution(){return 64;}
+function rasterIcon(kind,n=64){
+  n=64;
   const a=Array.from({length:n},()=>Array(n).fill('')),q=n/32;
   const ink='#73543e',light='#f4ddb0',gold='#c79658',green='#78975a',leaf='#abc47b',shade='#a87850',blue='#7caaa8';
   function rect(x,y,w,h,c){for(let j=Math.max(0,Math.round(y*q));j<Math.min(n,Math.round((y+h)*q));j++)for(let i=Math.max(0,Math.round(x*q));i<Math.min(n,Math.round((x+w)*q));i++)a[j][i]=c;}
@@ -49,15 +50,15 @@ function rasterIcon(kind,n){
   }else if(kind==='star'){poly([[16,2],[20,11],[30,12],[23,19],[25,30],[16,25],[7,30],[9,19],[2,12],[12,11]],ink);poly([[16,6],[19,13],[26,14],[21,19],[22,26],[16,22],[10,26],[11,19],[6,14],[13,13]],gold);if(n===64)rect(15,11,1,4,light);}
   return a;
 }
-function pixelSVG(kind,n=iconResolution(),cls='raster-icon'){
+function pixelSVG(kind,n=64,cls='raster-icon'){
+  n=64;
   const key=kind+':'+n+':'+cls;if(iconCache.has(key))return iconCache.get(key);
   const grid=rasterIcon(kind,n);let shapes='';
   // Merge horizontal runs. Every coordinate stays on the actual source pixel grid.
   grid.forEach((row,y)=>{for(let x=0;x<n;){let color=row[x],end=x+1;while(end<n&&row[end]===color)end++;if(color)shapes+='<path fill="'+color+'" d="M'+x+' '+y+'h'+(end-x)+'v1H'+x+'Z"/>';x=end;}});
   const svg='<svg class="'+cls+'" data-resolution="'+n+'" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" aria-hidden="true">'+shapes+'</svg>';iconCache.set(key,svg);return svg;
 }
-const pixelArt=Object.fromEntries(iconNames.slice(0,7).map(k=>[k,rasterIcon(k,32)]));
+const pixelArt=Object.fromEntries(iconNames.slice(0,7).map(k=>[k,rasterIcon(k,64)]));
 function pixel(k){return '<span class="pixel">'+pixelSVG(k)+'</span>';}
 function navIcon(k){return pixelSVG(k==='today'?'sun':k);}
-function iconComparison(){return '<div class="icon-compare">'+[32,64].map(n=>'<section><h3>'+n+' × '+n+'</h3><div class="icon-gallery">'+iconNames.map(k=>'<div>'+pixelSVG(k,n)+'<small>'+iconLabels[k]+'</small></div>').join('')+'</div></section>').join('')+'</div>';}
 /* ICON_MODULE_END */

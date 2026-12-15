@@ -8,6 +8,8 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Current baseline
 
+- Main v1.8 / widget v1.5 / native 0.8 use seeded procedural mixing of four approved stepped cloud families. Real cloud_cover affects density/light; glyph cache is bounded. Meadow is clustered with open lawn and path. Theme defaults system with manual light/dark override; native shell and widgets agree. All app icons fixed 64px (legacy preference ignored). Scene developer clock/weather overrides are session-only and must never enter domain dates, task database or weather cache. Source modules ui/theme.js, ui/developer.js, ui/clouds.js precede scene; test with appearance.cjs.
+
 - Main v1.7 / native 0.7 add compact astronomical day/night scene, actual lunar phases, cloud variants/smoke and simplified shadows. Shanghai default; one-shot location is explicit. Opt-in Open-Meteo weather sends one-decimal coordinates, caches 30 minutes and does not block task UI. Independent showReminders switch displays other incomplete Apple reminders read-only; never import/mutate foreign rows. Weather and foreign rows do not enter the task schema. See docs/ASTRONOMY.md for calculation scope and provider terms.
 
 - Main v1.6.0 supersedes the vector banner with a layered bitmap scene: accepted meadow/cottage style, bluer sky, mailbox and simplified separate tree. `assets/scene` contains selected WebP files and exact built-in image_gen prompts. Motion preference defaults on, honors system Reduce Motion, and controls scene plus UI animation; background pauses. Do not bake reusable wind elements into future backgrounds or rebuild images on each clock tick.

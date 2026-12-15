@@ -1,0 +1,7 @@
+// Deterministic comparison sheet generated from the exact in-app drawing paths.
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const root=path.resolve(__dirname,'..'),ctx=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'ui/clouds.js'),'utf8'),ctx);
+const styles=vm.runInContext('cloudStyles',ctx);let body='';
+styles.forEach(([key,letter,name,note],i)=>{const x=40+(i%2)*600,y=140+Math.floor(i/2)*360;const glyph=vm.runInContext(`cloudDrawing('${key}')`,ctx),small=vm.runInContext(`cloudDrawing('${key}',1)`,ctx);body+=`<g transform="translate(${x} ${y})"><rect width="560" height="320" fill="#fff9e9"/><rect width="560" height="200" fill="#83b7d2"/><g transform="translate(54 28) scale(4)">${glyph}</g><g transform="translate(361 99) scale(2.3)">${small}</g><text x="20" y="245" font-size="29" fill="#604a36">${letter} · ${name}</text><text x="20" y="284" font-size="20" fill="#83745b">${note}</text></g>`;});
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" shape-rendering="crispEdges"><rect width="1240" height="900" fill="#f5eedc"/><text x="40" y="65" fill="#604a36" font-size="38">云的四种画法</text><text x="40" y="105" fill="#83745b" font-size="20">相同像素、配色和显示比例 · 与 App 内绘制一致</text>${body}</svg>`;
+fs.writeFileSync(path.join(root,'preview/clouds.svg'),svg);console.log('Built preview/clouds.svg from actual cloud sprites');

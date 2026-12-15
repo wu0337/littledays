@@ -73,7 +73,7 @@ if(document.fonts?.ready)document.fonts.ready.then(layoutCategoryTags).catch(()=
 let lastControlSound=0;
 function controlSoundKind(control){
   if(control.dataset.nav||['prev','next','calToday','day'].includes(control.dataset.action))return 'nav';
-  if(control.matches('summary,input[type=radio],input[type=checkbox]')||control.dataset.picker||['chooseTaskCat','toggleTaskCats','swatch','catIcon','iconResolution'].includes(control.dataset.action))return 'toggle';
+  if(control.matches('summary,input[type=radio],input[type=checkbox]')||control.dataset.picker||['chooseTaskCat','toggleTaskCats','swatch','catIcon','theme','previewCloud','chooseCloud'].includes(control.dataset.action))return 'toggle';
   return 'tap';
 }
 document.addEventListener('click',e=>{
