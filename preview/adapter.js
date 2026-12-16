@@ -1,6 +1,7 @@
 // Browser storage/bridge adapter. Embedded by scripts/build-preview.cjs.
 (() => {
   'use strict';
+  window.ldAppleAvailable=false;
   /* SHARED_HELPERS */
   const KEY = 'LittleDays.preview.v1';
   const PREVIOUS = KEY + '.previous';

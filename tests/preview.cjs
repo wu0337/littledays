@@ -95,7 +95,8 @@ function boot(failWrite = false) {
   assert.match(elements.get('app').innerHTML, /加载示例任务/);
   assert.equal(elements.get('bootStatus')?.textContent || '', '');
   assert.match(html, /电脑预览 · 数据仅保存在当前浏览器/);
-  assert.match(html, /id="appleRem" type="checkbox" disabled/);
+  vm.runInContext("page='settings';render()",uiContext);
+  assert.match(elements.get('app').innerHTML,/id="appleRem" type="checkbox" disabled/);
   const motionResult=await window.previewRequest('preferences',{key:'animations',enabled:false});window.ldInit(motionResult);assert.equal(document.body.dataset.motion,'off');assert.equal(boot().previewInitialState.db.settings.animations,false);
   console.log('PASS: preview syntax, CRUD persistence, completion guards, demo isolation, storage failure and tab conflicts.');
 })().catch(e => {console.error(e); process.exitCode = 1;});

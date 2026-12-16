@@ -15,5 +15,5 @@ for(const n of [64]){
 assert.equal(run("pixelSVG('plant',32)"),run("pixelSVG('plant',64)"));
 run('db.settings.iconResolution=64');assert.match(run("pixel('plant')"),/data-resolution="64"/);
 assert.match(html,/aria-label="上个月">'\+pixelSVG\('prev'\)/);assert.ok(!html.includes('data-action="iconCompare"'));assert.ok(!html.includes('data-action="iconResolution"'));assert.match(html,/b.classList.add\('pressed'\)/);
-assert.match(html,/data-action="clearHistory"/);assert.match(html,/id="appSound"/);assert.match(html,/data-action="repairReminders"/);
+assert.match(html,/data-action="clearHistory"/);assert.match(html,/x.id==='appSound'/);assert.match(html,/data-action="repairReminders"/);
 console.log('PASS: 64px-only raster family, centered plus, removed resolution selection/comparison and month/history/sound/recovery controls.');

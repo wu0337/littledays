@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.11.0 main — 2026-12-16
+- All-timber cottage with a single left handle, source-glass pixel lighting aligned by the same foreground transform, and near trees rendered in front of terrain at a shared ground plane.
+- Fixed six-row compact months; date selection lifts its week to the top with an agenda below and an explicit return-to-month control.
+- Five-second undo limited to the latest three notices/records; existing deletion tombstones retained.
+- Centered button scale feedback and title-adjacent settings help buttons.
+- Added undo queue/eviction, six-week/week-agenda, disclosure and glass-transform regression coverage.
+
 ## v1.10.0 main / v1.6.1 widget — 2026-12-16
 - Once default; floating top-anchored dialogs, keyboard-resized inner scroll area and save-to-mailbox feedback.
 - Shared inline category creation with draft restoration and duplicate reuse.

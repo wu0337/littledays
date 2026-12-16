@@ -31,3 +31,9 @@ Clouds use four fixed curve masters in `cloud-shapes.json`, sampled during build
 Production base is now `countryside-foreground-v3.webp` (1984×793, alpha), edited with built-in image_gen from v2 to correct the gable and single handle. SVG places the foreground at x=66 in the 640-unit world so the cottage/mailbox end up slightly left of their old position, with right margin. A discrete alpha transfer discards only partially transparent edge matte; no coarse geometric house mask. Window glass coordinates and smoke are aligned to the new asset. Retained v2 is a historical source.
 
 Cloud masters supersede the curve experiment: explicit integer pixel contours and shaded clusters on 64×32, radius zero. The compiler simply fills these authored pixels. Sustained precipitation has a connected cloud ceiling and grey sky; weather code sets a sensible coverage minimum when raw cloud cover disagrees.
+
+## v1.11 all-timber foreground and glass lighting
+
+Production foreground is `countryside-foreground-v4.webp` (1983×793, real alpha), corrected with image_gen for horizontal timber walls and one left door handle. Source positions are unchanged. Lossless WebP conversion preserves opaque pixels. `window-panes.json` stores the opaque blue-glass runs read from three bounded source windows; all 2,846 pixels are transformed using the source width/height and shared scenePlate used by the image itself, rather than estimated rectangles. No per-frame image processing.
+
+Far trees render before the foreground plate; the two near trees render afterwards. Their aspect ratios and ground positions account for SVG symbol fitting so their roots sit on the cottage lawn instead of disappearing behind distant hills.

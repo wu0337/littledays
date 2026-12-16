@@ -3,7 +3,7 @@
 ## Start here
 - Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
 - This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
-- Main: `LittleDays.js` (v1.10.0). Widget: `LittleDays-Widget.js` (v1.6.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
+- Main: `LittleDays.js` (v1.11.0). Widget: `LittleDays-Widget.js` (v1.6.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
 
 ## Non-negotiable behavior
 - Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
@@ -11,7 +11,7 @@
 - UI: warm cream, natural muted colors, original pixel motifs, maintainer-approved Chinese pixel text with readable fallback, continuous bars. Lightweight micro-interactions; no XP, currency, punishment or pet economy by default.
 
 ## Approved interaction update (2026-12-15)
-- Maintainer approved full pixel styling including text/forms, progressive disclosure, symmetric full swipes, brief stars and 8-second delete undo. This supersedes earlier no-full-swipe guidance.
+- Maintainer approved full pixel styling including text/forms, progressive disclosure, symmetric full swipes, brief stars and 5-second delete undo (latest three only). This supersedes earlier no-full-swipe guidance.
 - Edit `ui/pixel.css` / `ui/interactions.js` / `ui/scene.js`, run `node scripts/build-ui.cjs` then `node scripts/build-preview.cjs`. Preserve single-file offline distribution and font OFL notices.
 - Run `node tests/smoke.cjs`, `node tests/preview.cjs` and `node tests/interactions.cjs`. Browser verification does not replace iPhone acceptance.
 - Maintain button pressed/success/error states, async duplicate-action protection, delayed successful completion animation, and horizontal swipe that does not obstruct vertical scrolling. Use custom confirmation UI instead of browser confirm().
@@ -41,3 +41,5 @@
 - v1.9: quota mode uses selected-start fixed anchors and optional quotaTarget/quotaDone; reset at next period, retain full task, rotate occurrence on each check-in. Do not derive counters from history. Run quota.cjs/reminders.cjs and regenerate native domain after changes. Cloud masters use fixed curves sampled only during build at .25 units; retain tiny edge pixels.
 
 - v1.10: actual shared task row functions live in ui/interactions.js; build-ui replaces the embedded block. Quota dots must be rendered there and partial completion must preserve the row. Full quota canonical records remain, but list/widget rows hide until reset. Run task-form.cjs/task-row.cjs/render.cjs after changes. Cloud masters are now explicit integer-grid pixel artwork, no rounding; foreground-v3 uses real alpha, never restore the rough house mask.
+
+- v1.11: ui/calendar.js owns the fixed six-row month / selected-week agenda; ui/settings.js owns disclosed explanations. Rebuild both modules. Undo latest-three eviction must preserve tombstones; run undo-stack.cjs/interactions.cjs. Foreground-v4 and window-panes.json are paired; derive light scale from source dimensions and the shared scenePlate, never estimated world-space rectangles.

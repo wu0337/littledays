@@ -5,7 +5,8 @@ const document={hidden:false,body:{dataset:{}},addEventListener(){},querySelecto
 const context=vm.createContext({db:{settings:{animations:true}},document,window:{setInterval(){return ++intervalCount;},clearInterval(id){cleared.push(id);}},matchMedia(){return {matches:reduce,addEventListener(){}};}});
 const moduleSource=fs.readFileSync(path.join(__dirname,'../ui/scene.js'),'utf8');
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../ui/astronomy.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../ui/environment.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../ui/developer.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../ui/clouds.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../ui/weather-scene.js'),'utf8'),context);
-vm.runInContext(moduleSource.replace('/* SCENE_ASSETS */null',JSON.stringify({base:'base.webp',tree:'tree.webp'})),context);
+const panes=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/scene/window-panes.json'),'utf8'));
+vm.runInContext(moduleSource.replace('/* SCENE_ASSETS */null',JSON.stringify({base:'base.webp',tree:'tree.webp'})).replace('/* WINDOW_PIXELS */null',JSON.stringify(panes)),context);
 const run=s=>vm.runInContext(s,context);
 for(const [hour,phase]of [[5,'night'],[7,'dawn'],[12,'day'],[17,'dusk'],[18,'night']])assert.equal(run(`sceneState(new Date(2026,11,15,${hour})).phase`),phase);
 assert.ok(run('sceneState(new Date(2026,11,15,7)).x < sceneState(new Date(2026,11,15,12)).x'));
@@ -26,5 +27,10 @@ vm.runInContext(moduleSource.replace('/* SCENE_ASSETS */null',JSON.stringify({ba
 vm.runInContext("sceneAssetURL('tree');sceneAssetURL('tree');sceneAssetURL('base');sceneAssetURL('base')",cached);assert.equal(decodes,2);
 assert.ok(!moduleSource.includes('geolocation'));assert.ok(!moduleSource.includes('fetch('));
 const main=fs.readFileSync(path.join(__dirname,'../LittleDays.js'),'utf8');const html=JSON.parse(main.split('\n').find(l=>l.startsWith('const html=')).slice(11).replace(/;$/,''));
-assert.ok(html.includes('data:image/webp;base64,'));assert.ok(!html.includes('/* SCENE_ASSETS */null'));assert.ok(html.includes('id="appAnimations"'));assert.ok(!html.includes('<select name="cat">'));
+assert.ok(html.includes('data:image/webp;base64,'));assert.ok(!html.includes('/* SCENE_ASSETS */null'));assert.ok(html.includes('/* SETTINGS_MODULE_START */'));assert.ok(!html.includes('<select name="cat">'));
 console.log('PASS: layered assets and sprite reuse, sky phases/arc, persistent-motion policy, reduced motion, paused lifecycle and static accessibility.');
+
+assert.equal(panes.source,'countryside-foreground-v4.webp');assert.ok(panes.pixelCount>2000);assert.equal(panes.regions.length,3);assert.ok(night.includes(panes.path));
+assert.ok(day.indexOf('landscape-plate')<day.indexOf('foreground-trees'));assert.ok(day.indexOf('distant-trees')<day.indexOf('landscape-plate'));
+run('scenePlate.x=73;scenePlate.width=620');const aligned=run('sceneHTML()');assert.match(aligned,/class="landscape-plate"[^>]*x="73"[^>]*width="620"/);assert.ok(run('sceneWindowLightHTML()').includes('translate(73 0) scale('+620/panes.width+' '));run('scenePlate.x=66;scenePlate.width=640');
+console.log('PASS: glass light pixels and foreground use one image transform; near trees render in front of the terrain.');
