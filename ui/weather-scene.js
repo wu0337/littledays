@@ -10,5 +10,10 @@ function weatherSceneHTML(s){
  if(kind==='storm')out+='<rect style="animation-delay:-'+(s.seconds%13).toFixed(2)+'s" class="weather-flash scene-wind" x="0" y="-300" width="640" height="556" fill="#fff3d7"/><path style="animation-delay:-'+(s.seconds%13).toFixed(2)+'s" class="weather-lightning scene-wind" d="M466 68l-9 19h8l-5 16 18-23h-9l7-12Z" fill="#f5e8b6"/>';
  return out;
 }
-function sceneViewport(){const root=typeof document!=='undefined'?document.documentElement:null,safe=typeof getComputedStyle==='function'&&root?Math.max(0,parseFloat(getComputedStyle(root).getPropertyValue('--scene-safe-top'))||0):0,width=Math.min(620,typeof window!=='undefined'&&window.innerWidth||528),extra=Math.round(safe*528/width);return {top:56-extra,height:200+extra};}
+function sceneViewport(){
+ const root=typeof document!=='undefined'?document.documentElement:null,style=typeof getComputedStyle==='function'&&root?getComputedStyle(root):null;
+ const safe=Math.max(0,parseFloat(style?.getPropertyValue('--scene-safe-top'))||0),base=Math.max(1,parseFloat(style?.getPropertyValue('--scene-base-height'))||144);
+ const width=Math.min(620,root?.clientWidth||(typeof window!=='undefined'&&window.innerWidth)||528),height=(base+safe)*528/width;
+ return {top:256-height,height};
+}
 /* WEATHER_SCENE_MODULE_END */

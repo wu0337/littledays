@@ -27,7 +27,7 @@ assert.equal(run("sceneCloudGlyphs(sceneState(new Date('2026-12-15T12:00+08:00')
 const fixed=run("JSON.stringify(sceneCloudGlyphs(sceneState(new Date('2026-12-15T12:00+08:00'))))");assert.equal(fixed,run("JSON.stringify(sceneCloudGlyphs(sceneState(new Date('2026-12-16T12:00+08:00'))))"));
 assert.ok(!run('sceneCloudLayer(sceneState())').includes('cloud-overcast'));
 run('closeModal()');ctx.window.scrollY=287;let restored=-1;ctx.window.scrollTo=(x,y)=>restored=y;node('modal').hidden=false;run('updatePageScrollLock()');assert.equal(document.body.style.position,'fixed');assert.equal(document.body.style.top,'-287px');node('confirmLayer').hidden=false;node('modal').hidden=true;run('updatePageScrollLock()');assert.equal(document.body.style.position,'fixed');node('confirmLayer').hidden=true;run('updatePageScrollLock()');assert.equal(document.body.style.position,'');assert.equal(restored,287);
-ctx.window.innerWidth=402;ctx.getComputedStyle=()=>({getPropertyValue:()=> '62px'});assert.ok(run('sceneViewport().top')<0);assert.ok(run('sceneViewport().height')>200);
+ctx.window.innerWidth=402;ctx.getComputedStyle=()=>({getPropertyValue:key=>key==='--scene-base-height'?'144px':'62px'});assert.ok(run('sceneViewport().top')<0);assert.ok(run('sceneViewport().height')>200);
 for(const [code,kind]of [[3,'overcast'],[61,'rain'],[71,'snow'],[95,'storm'],[45,'fog'],[1000,'wind']]){run(`sceneDebug.enabled=true;sceneDebug.weather={code:${code},cloudCover:80}`);assert.equal(run('sceneWeatherKind(weatherView())'),kind);assert.ok(run('weatherSceneHTML(sceneState())').length>0);}
 assert.ok(html.includes('body[data-motion=off] .weather-lightning'));
 assert.ok(html.includes('html[data-theme=dark]'));console.log('PASS: system/manual theme, 64-only icons, four real cloud choices, weather cloud quantity, scene simulation isolation/reset/validation/clock speed.');
@@ -36,3 +36,6 @@ for(const code of [61,63,65,71,95]){run(`sceneDebug.enabled=true;sceneDebug.weat
 run("sceneDebug.weather={code:0,cloudCover:0}");assert.ok(!run('sceneCloudLayer(sceneState())').includes('cloud-ceiling'));
 const masters=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/scene/cloud-shapes.json'),'utf8'));assert.equal(masters.step,1);for(const shape of Object.values(masters.shapes)){assert.equal(shape.radius,0);for(const layer of shape.layers)assert.ok(!/[CcQq]/.test(layer.d));}
 console.log('PASS: precipitation forces connected cloud ceiling, clear sky stays open, no coarse house mask, fixed pixel masters have no curves/fillets.');
+
+for(const width of [320,375,402,620])for(const safe of [0,62]){document.documentElement.clientWidth=width;ctx.getComputedStyle=()=>({getPropertyValue:key=>key==='--scene-base-height'?'144px':safe+'px'});const viewport=run('sceneViewport()');assert.ok(Math.abs(528/viewport.height-width/(144+safe))<1e-9);assert.equal(viewport.top+viewport.height,256);}
+console.log('PASS: banner viewBox matches viewport aspect ratio at phone/desktop widths without slice cropping.');

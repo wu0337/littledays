@@ -1,0 +1,18 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict');
+const source=fs.readFileSync(path.join(__dirname,'../LittleDays.js'),'utf8');let renders=0,raf=[],timers=[];
+const style={setProperty(k,v){this[k]=String(v);}},agenda={hidden:true,inert:false,innerHTML:''};
+const classList=()=>({values:new Set(),toggle(k,on){on?this.values.add(k):this.values.delete(k);}});
+const rows=Array.from({length:6},(_,i)=>({dataset:{week:String(i)},inert:false,setAttribute(k,v){this[k]=v;}}));
+let buttons=[];
+const root={isConnected:true,dataset:{view:'month'},style,getBoundingClientRect:()=>({top:230,height:402}),querySelectorAll:sel=>sel.includes('calendar-week-row')?rows:buttons,querySelector:sel=>sel==='.calendar-agenda'?agenda:sel==='.calendar'?{getBoundingClientRect:()=>({height:154})}:sel==='.calendar-month-viewport'?{getBoundingClientRect:()=>({height:40})}:{scrollHeight:250}};
+const ctx=vm.createContext({document:{querySelector:sel=>sel==='.calendar-workspace'?root:sel==='.nav'?{getBoundingClientRect:()=>({top:820})}:null},window:{addEventListener(){},requestAnimationFrame(fn){raf.push(fn);}},$:()=>({hidden:true}),render(){renders++;},setTimeout(fn){timers.push(fn);},reducedMotion:()=>false,esc:String,pixelSVG:()=>'',short:s=>s,externalSection:()=>'',listHTML:tasks=>tasks.map(t=>t.name).join(',')});
+vm.runInContext(source.slice(0,source.indexOf('const fm=FileManager.local()')),ctx);
+vm.runInContext("let calendarExpanded=false,month='2026-12-01',selected='2026-12-01',page='calendar',events=[],externalReminders=[],db={settings:{},tasks:[{id:'t',name:'本日任务',mode:'once',due:'2026-12-16',time:'09:00'}]};function cat(){return {color:'#123'}}",ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../ui/calendar.js'),'utf8'),ctx);const run=s=>vm.runInContext(s,ctx);
+buttons=Array.from(run('monthCells(month)'),day=>({dataset:{date:day},classList:classList(),setAttribute(k,v){this[k]=v;}}));const originals=buttons.slice();
+run("selectCalendarDay('2026-12-16')");assert.equal(root.dataset.view,'month');assert.equal(agenda.hidden,false);assert.ok(agenda.innerHTML.includes('本日任务'));assert.equal(raf.length,1);raf.shift()();
+assert.equal(root.dataset.view,'week');assert.equal(root.style.height,'580px');assert.equal(root.style['--week-index'],'2');assert.equal(rows.filter(r=>r.inert).length,5);assert.equal(buttons.filter(b=>b.classList.values.has('sel')).length,1);assert.equal(renders,0);assert.ok(buttons.every((b,i)=>b===originals[i]));
+run("selectCalendarDay('2026-12-17')");raf.shift()();assert.ok(!agenda.innerHTML.includes('本日任务'));assert.equal(renders,0);assert.ok(buttons.every((b,i)=>b===originals[i]));
+run('returnCalendarMonth()');assert.equal(root.dataset.view,'month');assert.equal(root.style.height,'402px');assert.equal(agenda.inert,true);assert.equal(rows.filter(r=>r.inert).length,0);timers.shift()();assert.equal(agenda.hidden,true);
+assert.equal(run('calendarMonthLabel()'),'12月');assert.equal(run("calendarMonthHeight(document.querySelector('.calendar-workspace'))"),368);
+console.log('PASS: retained month rows slide to the chosen week without rendering, agenda fills to navigation, and return reverses the same frame.');

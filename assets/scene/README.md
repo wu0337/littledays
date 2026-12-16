@@ -37,3 +37,7 @@ Cloud masters supersede the curve experiment: explicit integer pixel contours an
 Production foreground is `countryside-foreground-v4.webp` (1983×793, real alpha), corrected with image_gen for horizontal timber walls and one left door handle. Source positions are unchanged. Lossless WebP conversion preserves opaque pixels. `window-panes.json` stores the opaque blue-glass runs read from three bounded source windows; all 2,846 pixels are transformed using the source width/height and shared scenePlate used by the image itself, rather than estimated rectangles. No per-frame image processing.
 
 Far trees render before the foreground plate; the two near trees render afterwards. Their aspect ratios and ground positions account for SVG symbol fitting so their roots sit on the cottage lawn instead of disappearing behind distant hills.
+
+## v1.12 composition
+
+Production foreground-v5 changes the chimney to timber; glass runs are recalculated from its 1983×793 source (2,767 pixels). The `scene-countryside` group shifts the plate, attached lighting/smoke/mail and vegetation left by 32 world units together. Left near-tree is 64×72 versus right 94×104, with roots on the same plane. `sceneViewport()` derives the viewBox height from actual CSS Banner base/safe height and available width; matching-aspect `meet` prevents extra cropping.

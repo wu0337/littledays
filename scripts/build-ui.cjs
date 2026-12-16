@@ -13,7 +13,7 @@ const font = fs.readFileSync(path.join(root, 'assets/fonts/fusion-pixel-12px-zh_
 const css = fs.readFileSync(path.join(root, 'ui/pixel.css'), 'utf8').trim().replace('__PIXEL_FONT__', 'data:font/woff2;base64,' + font);
 const sounds = Object.fromEntries(['complete','delete','tap','nav','toggle'].map(kind=>[kind,fs.readFileSync(path.join(root,'assets/sounds',kind+'.wav')).toString('base64')]));
 const js = fs.readFileSync(path.join(root, 'ui/interactions.js'), 'utf8').replace('/* FEEDBACK_ASSETS */null',()=>JSON.stringify(sounds));
-const sceneImages=Object.fromEntries([['base','countryside-foreground-v4.webp'],['tree','oak-concept-v2.webp']].map(([key,name])=>[key,'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/scene',name)).toString('base64')]));
+const sceneImages=Object.fromEntries([['base','countryside-foreground-v5.webp'],['tree','oak-concept-v2.webp']].map(([key,name])=>[key,'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/scene',name)).toString('base64')]));
 const scene = fs.readFileSync(path.join(root,'ui/scene.js'),'utf8').replace('/* SCENE_ASSETS */null',()=>JSON.stringify(sceneImages)).replace('/* WINDOW_PIXELS */null',()=>JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'assets/scene/window-panes.json'),'utf8'))));
 if (!html.includes('/* PIXEL_THEME_START */') || !html.includes('// Shared WebView/browser UI interactions') || !html.includes('/* SCENE_MODULE_START */')) throw Error('UI source markers missing');
 const shared=source.slice(source.indexOf('// Pure date and recurrence helpers'),source.indexOf('const fm=FileManager.local()'));

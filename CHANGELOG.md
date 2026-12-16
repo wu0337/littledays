@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.12.0 main — 2026-12-16
+- Month-labelled return control; retained six-week grid slides continuously to the selected row while the same agenda frame fills the available screen above navigation. Events and tasks scroll inside the frame.
+- Wooden chimney, smaller left near-tree, and grouped left shift of cottage/light/smoke/mailbox.
+- ViewBox matches actual Banner width, height and safe area; removed right-anchored slice cropping.
+- Retained-node motion and aspect-ratio regression tests. Native 0.12 built and installed; simulator verified month/week/return, contained tasks and day/night scene, then restored real time.
+
 ## v1.11.0 main — 2026-12-16
 - All-timber cottage with a single left handle, source-glass pixel lighting aligned by the same foreground transform, and near trees rendered in front of terrain at a shared ground plane.
 - Fixed six-row compact months; date selection lifts its week to the top with an agenda below and an explicit return-to-month control.

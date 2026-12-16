@@ -27,13 +27,13 @@ console.log('PASS: real task/all-page renderer, form modules, custom date/time c
 run("taskEditor()");assert.match(node('modal').innerHTML,/name="mode" value="once" checked/);assert.ok(node('modal').innerHTML.includes('data-action="addTaskCat"'));
 run("db.tasks=[makeTask({name:'quota-render',cat:'home',mode:'quota',n:1,unit:'week',due:ymd(),time:'09:00',quotaTarget:3})];page='all';render()");
 let quotaRow=run('taskHTML(db.tasks[0])');assert.equal((quotaRow.match(/<i class=/g)||[]).length,3);assert.ok(!quotaRow.includes('class="progress"'));
-run("page='calendar';calendarExpanded=false;render()");assert.ok(!node('app').innerHTML.includes('calendar-agenda'));assert.ok(!node('app').innerHTML.includes('class="summary"'));
+run("page='calendar';calendarExpanded=false;render()");assert.match(node('app').innerHTML,/class="calendar-agenda" hidden/);assert.ok(!node('app').innerHTML.includes('class="summary"'));
 run("selected=ymd();calendarExpanded=true;render()");assert.ok(node('app').innerHTML.includes('calendar-agenda'));assert.ok(node('app').innerHTML.includes('swipe-complete'));assert.ok(!run('listHTML(db.tasks,true)').includes('swipe-row forecast'));
 run("db.tasks[0].quotaDone=3;page='all';render()");assert.ok(!node('app').innerHTML.includes('quota-render'));assert.equal(run('db.tasks.length'),1);
 console.log('PASS: once default, shared category entry, quota dots without bars, completed-period hiding and collapsed/interactive calendar.');
 
 run("page='calendar';calendarExpanded=false;render()");assert.equal((node('app').innerHTML.match(/data-action="day"/g)||[]).length,42);
-run("selected='2026-12-16';calendarExpanded=true;render()");const weekScreen=node('app').innerHTML;assert.equal((weekScreen.match(/data-action="day"/g)||[]).length,7);assert.match(weekScreen,/data-action="calendarMonth"/);assert.equal(run("calendarWeekDays('2026-12-16').join(',')"),'2026-12-13,2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19');
+run("selected='2026-12-16';calendarExpanded=true;render()");const weekScreen=node('app').innerHTML;assert.equal((weekScreen.match(/data-action="day"/g)||[]).length,42);assert.equal((weekScreen.match(/inert aria-hidden="true"/g)||[]).length,5);assert.match(weekScreen,/data-action="calendarMonth"/);assert.equal(run("calendarWeekDays('2026-12-16').join(',')"),'2026-12-13,2026-12-14,2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19');
 run("page='settings';render()");const settings=node('app').innerHTML;assert.ok(settings.includes('id="appAnimations"'));assert.ok(settings.includes('id="appSound"'));assert.equal((settings.match(/data-action="settingHelp"/g)||[]).length,10);assert.ok(!settings.includes('不会持续后台运行'));assert.ok(!settings.includes('约每 30 分钟缓存'));assert.ok(settings.includes('立即同步'));
 run("openSettingsHelp('reminders')");assert.ok(node('modal').innerHTML.includes('不会持续后台运行'));assert.ok(node('modal').innerHTML.includes('联动苹果提醒事项'));
 console.log('PASS: six-week month, selected-week agenda/back control and settings help disclosure.');

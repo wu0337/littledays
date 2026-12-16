@@ -25,7 +25,7 @@ function settingsHTML(){
  settingsToggle('sound','appSound',db.settings.sound!==false)+
  '<div class="setting">'+settingsTitle('scene')+'<button class="secondary full" data-action="cloudReferences">云的画法参考</button></div>'+
  '<div class="setting">'+settingsTitle('developer')+'<button class="secondary full" data-action="developer">打开场景测试</button></div>'+
- '<div class="setting">'+settingsTitle('data')+'<button class="secondary full" data-action="demo">加载示例任务</button><button class="secondary full" style="margin-top:8px" data-action="clearDemo">清除示例任务及日志</button><button class="secondary full" style="margin-top:8px" data-action="backup">导出 JSON 备份</button></div></div><p class="app-version">Little Days v1.11.0 · Scriptable Edition</p>';
+ '<div class="setting">'+settingsTitle('data')+'<button class="secondary full" data-action="demo">加载示例任务</button><button class="secondary full" style="margin-top:8px" data-action="clearDemo">清除示例任务及日志</button><button class="secondary full" style="margin-top:8px" data-action="backup">导出 JSON 备份</button></div></div><p class="app-version">Little Days v1.12.0 · Scriptable Edition</p>';
 }
 function openSettingsHelp(key){const help=settingsHelp[key];if(!help)return;modal('<div class="sheethead"><h2>'+esc(help.title)+'</h2><button class="close" data-action="close" aria-label="关闭">'+pixelSVG('close')+'</button></div><p class="setting-help-content">'+esc(help.text)+'</p>');}
 /* SETTINGS_MODULE_END */

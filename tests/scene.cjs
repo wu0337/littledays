@@ -13,7 +13,7 @@ assert.ok(run('sceneState(new Date(2026,11,15,7)).x < sceneState(new Date(2026,1
 assert.ok(run('sceneState(new Date(2026,11,15,12)).x < sceneState(new Date(2026,11,15,17)).x'));
 assert.ok(run('sceneState(new Date(2026,11,15,12)).y < sceneState(new Date(2026,11,15,7)).y'));
 const day=run('sceneHTML(new Date(2026,11,15,12))'),night=run('sceneHTML(new Date(2026,11,15,0))');
-assert.match(day,/viewBox="112 56 528 200"/);assert.match(day,/preserveAspectRatio="xMaxYMax slice"/);assert.match(day,/data-phase="day"/);assert.match(night,/data-phase="night"/);
+assert.match(day,/viewBox="112 112 528 144"/);assert.match(day,/preserveAspectRatio="xMidYMax meet"/);assert.match(day,/data-phase="day"/);assert.match(night,/data-phase="night"/);
 assert.equal((day.match(/href="tree.webp"/g)||[]).length,1);assert.equal((day.match(/href="#scene-oak"/g)||[]).length,4);assert.equal((day.match(/class="grass-sway scene-wind"/g)||[]).length,15);assert.match(day,/scene-cloud/);assert.match(day,/chimney-smoke/);assert.match(night,/night-window-light/);
 run('applyMotionPreference()');assert.equal(document.body.dataset.motion,'on');assert.equal(intervalCount,1);run('applyMotionPreference()');assert.equal(intervalCount,1);
 run('db.settings.animations=false;applyMotionPreference()');assert.equal(document.body.dataset.motion,'off');assert.deepEqual(cleared,[1]);assert.match(run('sceneHTML()'),/静态场景/);
@@ -30,7 +30,7 @@ const main=fs.readFileSync(path.join(__dirname,'../LittleDays.js'),'utf8');const
 assert.ok(html.includes('data:image/webp;base64,'));assert.ok(!html.includes('/* SCENE_ASSETS */null'));assert.ok(html.includes('/* SETTINGS_MODULE_START */'));assert.ok(!html.includes('<select name="cat">'));
 console.log('PASS: layered assets and sprite reuse, sky phases/arc, persistent-motion policy, reduced motion, paused lifecycle and static accessibility.');
 
-assert.equal(panes.source,'countryside-foreground-v4.webp');assert.ok(panes.pixelCount>2000);assert.equal(panes.regions.length,3);assert.ok(night.includes(panes.path));
+assert.equal(panes.source,'countryside-foreground-v5.webp');assert.ok(panes.pixelCount>2000);assert.equal(panes.regions.length,3);assert.ok(night.includes(panes.path));
 assert.ok(day.indexOf('landscape-plate')<day.indexOf('foreground-trees'));assert.ok(day.indexOf('distant-trees')<day.indexOf('landscape-plate'));
 run('scenePlate.x=73;scenePlate.width=620');const aligned=run('sceneHTML()');assert.match(aligned,/class="landscape-plate"[^>]*x="73"[^>]*width="620"/);assert.ok(run('sceneWindowLightHTML()').includes('translate(73 0) scale('+620/panes.width+' '));run('scenePlate.x=66;scenePlate.width=640');
 console.log('PASS: glass light pixels and foreground use one image transform; near trees render in front of the terrain.');

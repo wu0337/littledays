@@ -3,7 +3,7 @@
 ## Start here
 - Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
 - This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
-- Main: `LittleDays.js` (v1.11.0). Widget: `LittleDays-Widget.js` (v1.6.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
+- Main: `LittleDays.js` (v1.12.0). Widget: `LittleDays-Widget.js` (v1.6.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
 
 ## Non-negotiable behavior
 - Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
@@ -43,3 +43,5 @@
 - v1.10: actual shared task row functions live in ui/interactions.js; build-ui replaces the embedded block. Quota dots must be rendered there and partial completion must preserve the row. Full quota canonical records remain, but list/widget rows hide until reset. Run task-form.cjs/task-row.cjs/render.cjs after changes. Cloud masters are now explicit integer-grid pixel artwork, no rounding; foreground-v3 uses real alpha, never restore the rough house mask.
 
 - v1.11: ui/calendar.js owns the fixed six-row month / selected-week agenda; ui/settings.js owns disclosed explanations. Rebuild both modules. Undo latest-three eviction must preserve tombstones; run undo-stack.cjs/interactions.cjs. Foreground-v4 and window-panes.json are paired; derive light scale from source dimensions and the shared scenePlate, never estimated world-space rectangles.
+
+- v1.12: preserve calendar date nodes during opening/closing; animate viewport height/row translation and outer frame together. Task/event scrolling stays inside the agenda. Run calendar-motion.cjs. Keep aspect-matched sceneViewport and meet rendering; do not restore right-anchored slice. Foreground-v5/window-panes.json are paired, and countryside translation must include all attached effects.
