@@ -31,3 +31,8 @@ ctx.window.innerWidth=402;ctx.getComputedStyle=()=>({getPropertyValue:()=> '62px
 for(const [code,kind]of [[3,'overcast'],[61,'rain'],[71,'snow'],[95,'storm'],[45,'fog'],[1000,'wind']]){run(`sceneDebug.enabled=true;sceneDebug.weather={code:${code},cloudCover:80}`);assert.equal(run('sceneWeatherKind(weatherView())'),kind);assert.ok(run('weatherSceneHTML(sceneState())').length>0);}
 assert.ok(html.includes('body[data-motion=off] .weather-lightning'));
 assert.ok(html.includes('html[data-theme=dark]'));console.log('PASS: system/manual theme, 64-only icons, four real cloud choices, weather cloud quantity, scene simulation isolation/reset/validation/clock speed.');
+
+for(const code of [61,63,65,71,95]){run(`sceneDebug.enabled=true;sceneDebug.weather={code:${code},cloudCover:0}`);assert.ok(run('sceneState().cloudAmount')>=94);assert.ok(run('sceneCloudLayer(sceneState())').includes('cloud-ceiling'));assert.ok(!run('sceneHTML()').includes('scene-tree-depth'));}
+run("sceneDebug.weather={code:0,cloudCover:0}");assert.ok(!run('sceneCloudLayer(sceneState())').includes('cloud-ceiling'));
+const masters=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/scene/cloud-shapes.json'),'utf8'));assert.equal(masters.step,1);for(const shape of Object.values(masters.shapes)){assert.equal(shape.radius,0);for(const layer of shape.layers)assert.ok(!/[CcQq]/.test(layer.d));}
+console.log('PASS: precipitation forces connected cloud ceiling, clear sky stays open, no coarse house mask, fixed pixel masters have no curves/fillets.');

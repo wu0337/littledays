@@ -8,4 +8,12 @@ function updatePageScrollLock(){
 }
 if(typeof MutationObserver==='function')new MutationObserver(updatePageScrollLock).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
 window.appSetSafeArea=function(top){if(!Number.isFinite(top)||top<0||top>140)return false;document.documentElement.style.setProperty('--scene-safe-top',top+'px');if(typeof refreshPixelScene==='function')refreshPixelScene();return true;};
+// Keep the dialog's top fixed. Keyboard only reduces its independently scrolling body.
+function updateDialogViewport(){
+ const height=window.visualViewport?.height||window.innerHeight;
+ if(height&&document.documentElement?.style?.setProperty)document.documentElement.style.setProperty('--visible-height',height+'px');
+}
+window.visualViewport?.addEventListener('resize',updateDialogViewport);
+window.addEventListener('resize',updateDialogViewport);
+updateDialogViewport();
 /* VIEWPORT_MODULE_END */

@@ -44,7 +44,7 @@ const request = context.window.previewRequest;
   const decision = ui.match(/function swipeDecision\(x,width\)\{[^\n]+/)[0];
   vm.runInContext(decision,context);
   assert.equal(vm.runInContext('swipeDecision(80,360).armed',context),false);
-  assert.equal(vm.runInContext('swipeDecision(200,360).armed',context),true);
+  assert.equal(vm.runInContext('swipeDecision(91,360).armed',context),true);
   assert.equal(vm.runInContext('swipeDecision(-200,360).side',context),'left');
   assert.equal(vm.runInContext('swipeDecision(20,360).open',context),false);
   console.log('PASS: undo exact task/anchor restoration, tombstones, timeout, replay, multiple deletes/category fallback, swipe thresholds.');

@@ -1,101 +1,96 @@
 {
-  "description": "Four fixed hand-shaped curved profiles rasterized offline at a fine scene pixel pitch. No random or runtime silhouette generation.",
-  "step": 0.25,
+  "description": "Four fixed hand-authored 64x32 pixel drawings. Integer pixel contours and stepped volume shading; no rounded-corner substitution, curves or procedural silhouettes.",
+  "step": 1,
   "shapes": {
     "terrace": {
-      "radius": 3,
+      "radius": 0,
       "layers": [
         {
-          "d": "M2 25 C1 22 5 19 10 20 C10 16 13 13 18 14 C18 9 23 6 29 7 C35 6 39 11 38 16 C44 14 49 18 49 21 C55 20 61 23 62 26 Q63 28 59 28 H5 Q1 28 2 25 Z",
+          "d": "M2 24h3v-2h3v-2h3v-4h2v-2h3v-1h5v1h3v2h2v-5h2V8h3V7h6v1h3v2h2v3h1v6h3v-2h3v-1h4v1h3v2h2v3h3v2h1v3H2Z",
           "fill": "#f3ecd9",
-          "radius": 0,
           "outline": true
         },
         {
-          "d": "M10 20v-4h8v-6h6V7h8v4h5v7h10v4h8v2H8v-4Z",
+          "d": "M12 20v-4h3v-1h5v1h2v4H12Z",
           "fill": "#fff8e5"
         },
         {
-          "d": "M2 25h18v-2h14v-4h5v5h13v-2h6v4h4v2H2Z",
+          "d": "M27 18v-6h3v-2h3V9h4v1h2v2h2v6h-4v2h-7v-2Z",
+          "fill": "#fff8e5"
+        },
+        {
+          "d": "M2 24h9v-1h7v-1h4v1h8v-2h3v-3h2v3h4v2h9v-1h5v2h9v3H2Z",
           "fill": "#ced9d5"
         },
         {
-          "d": "M22 26h15v-2h12v3H22Z",
+          "d": "M10 26h17v-1h8v-1h5v1h13v2H10Z",
           "fill": "#b8cbd0"
         }
       ]
     },
     "ribbon": {
-      "radius": 3,
+      "radius": 0,
       "layers": [
         {
-          "d": "M1 25 C1 23 5 21 11 21 C13 18 18 16 23 18 C23 13 28 10 34 10 C40 10 44 15 43 20 C48 18 53 20 55 23 C60 22 63 24 63 26 Q63 28 58 28 H6 Q1 28 1 25 Z",
+          "d": "M1 25h4v-1h6v-2h3v-1h5v-2h5v-3h2v-2h3v-1h5v1h4v2h2v3h2v2h4v-1h4v1h3v2h5v1h4v3H1Z",
           "fill": "#f3ecd9",
-          "radius": 0,
           "outline": true
         },
         {
-          "d": "M10 21h12v-7h9v-4h6v5h7v6h11v3H10Z",
+          "d": "M14 22v-1h8v-2h4v-3h3v-1h5v1h3v3h2v3H14Z",
           "fill": "#fff8e5"
         },
         {
-          "d": "M1 25h20v-2h15v-3h8v4h12v-2h7v5H1Z",
+          "d": "M1 25h15v-1h8v-1h7v1h7v-2h3v2h8v1h13v2H1Z",
           "fill": "#ced9d5"
         },
         {
-          "d": "M16 27h37v2H16Z",
+          "d": "M17 26h22v-1h6v2H17Z",
           "fill": "#b8cbd0"
         }
       ]
     },
     "canopy": {
-      "radius": 2.5,
+      "radius": 0,
       "layers": [
         {
-          "d": "M2 25 C0 21 5 15 11 16 C10 11 15 7 21 8 C23 3 31 3 35 8 C41 7 46 12 44 17 C50 15 56 19 55 23 C60 22 64 25 61 28 H6 Q2 28 2 25 Z",
-          "fill": "#ced9d5",
-          "radius": 0,
+          "d": "M2 24v-3h1v-2h2v-2h3v-1h4v-4h2v-2h3V9h4V7h2V5h3V4h5v1h3v2h2v3h4v1h3v2h2v4h4v1h3v2h2v3h5v1h2v3H2Z",
+          "fill": "#f3ecd9",
           "outline": true
         },
         {
-          "d": "M3 17h9v-6h9V6h11v6h8v6h12v5H3Z",
+          "d": "M8 19v-2h6v-4h3v-2h5V8h3V6h6v1h2v3h1v5h-3v2h-5v-2h-3v4H8Z",
           "fill": "#fff8e5"
         },
         {
-          "d": "M9 18h13v-6h10v8h10v-3h10v6h10v4H1v-5h8Z",
-          "fill": "#f3ecd9"
-        },
-        {
-          "d": "M1 25h17v-3h13v3h19v-3h12v5H1Z",
+          "d": "M2 24h6v-2h5v-1h6v2h7v-2h4v-3h2v-3h2v4h4v2h6v-2h3v3h7v2h7v3H2Z",
           "fill": "#ced9d5"
         },
         {
-          "d": "M12 28h42v2H12Z",
+          "d": "M8 26h10v-1h10v-2h3v2h8v-1h6v2h9v1H8Z",
           "fill": "#b8cbd0"
         }
       ]
     },
     "wisps": {
-      "radius": 1.5,
+      "radius": 0,
       "layers": [
         {
-          "d": "M2 17 C10 16 15 14 24 14 C31 13 36 8 44 9 C44 11 38 14 31 15 C22 17 12 19 2 19 Z",
+          "d": "M2 18h5v-1h8v-1h7v-1h6v-2h5v-1h5v-1h7v1h-3v1h-5v2h-6v1h-7v1h-8v1H9v1H2Z",
           "fill": "#fff8e5",
-          "radius": 0,
           "outline": true
         },
         {
-          "d": "M9 19h15v-2h14v2H24v2H9Z",
+          "d": "M9 18h9v-1h9v-1h6v1h-6v1h-9v1H9Z",
           "fill": "#ced9d5"
         },
         {
-          "d": "M31 25 C40 25 48 20 58 20 C58 22 51 26 44 27 H32 Z",
+          "d": "M32 25h6v-1h5v-1h5v-1h6v-1h6v1h-3v2h-5v1h-5v1h-8v1h-7Z",
           "fill": "#f3ecd9",
-          "radius": 0,
           "outline": true
         },
         {
-          "d": "M37 27h17v1H37Z",
+          "d": "M38 26h10v-1h7v1h-7v1H38Z",
           "fill": "#ced9d5"
         }
       ]

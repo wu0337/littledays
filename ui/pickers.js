@@ -12,7 +12,7 @@ function openPixelPicker(kind){
   let layer=$('pickerLayer');if(!layer){layer=document.createElement('div');layer.id='pickerLayer';layer.className='shade picker-shade';document.body.appendChild(layer);layer.addEventListener('click',pickerClick);layer.addEventListener('keydown',pickerKeydown);}
   $('modal').inert=true;drawPixelPicker();
 }
-function closePixelPicker(){const layer=$('pickerLayer');if(layer)layer.remove();$('modal').inert=false;picker=null;pickerReturnFocus?.focus?.();}
+function closePixelPicker(){const layer=$('pickerLayer');if(layer)layer.remove();$('modal').inert=false;picker=null;pickerReturnFocus?.focus?.({preventScroll:true});}
 function pickerKeydown(e){
   if(e.key==='Escape'){e.preventDefault();closePixelPicker();return;}
   if(e.key==='Tab'){const nodes=[...$('pickerLayer').querySelectorAll('button:not(:disabled)')],first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}

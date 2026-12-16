@@ -1,4 +1,4 @@
-// Little Days Widget v1.6 — standalone, read-only companion to Little Days v1.9.0
+// Little Days Widget v1.6.1 — standalone, read-only companion to Little Days v1.10.0
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
@@ -62,7 +62,7 @@ let hasHeader=false;
 function widgetTheme(preference){widgetAppearance=['light','dark'].includes(preference)?preference:'system';const dark=preference==='dark'||preference!=='light'&&typeof Device!=='undefined'&&Device.isUsingDarkAppearance();if(dark)Object.assign(C,DARK_COLORS);w.backgroundColor=widgetColor(C.paper);header();w.addSpacer(2);hasHeader=true;}
 try{
   const db=load();widgetTheme(db.settings?.theme);const today=ymd(new Date());
-  const tasks=db.tasks.filter(t=>t&&valid(t.due)).sort((a,b)=>a.due.localeCompare(b.due)||String(a.time||'').localeCompare(String(b.time||''))||String(a.name).localeCompare(String(b.name)));
+  const tasks=db.tasks.filter(t=>t&&valid(t.due)&&!quotaFull(t,today)).sort((a,b)=>a.due.localeCompare(b.due)||String(a.time||'').localeCompare(String(b.time||''))||String(a.name).localeCompare(String(b.name)));
   const count=tasks.filter(t=>t.mode==='quota'?t.start<=today&&!quotaFull(t,today):t.due<=today).length;
   text(w,count?'今日 '+count+' 件待完成':'今日小事',small?16:19,C.ink,true);
   w.addSpacer(8);

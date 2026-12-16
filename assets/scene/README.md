@@ -25,3 +25,9 @@ stops them. Hidden pages pause the scene and its clock. Disabled animations
 retain a complete static composition.
 
 Clouds use four fixed curve masters in `cloud-shapes.json`, sampled during build at 0.25 scene units into 256×128 pixel runs. Shading is clipped to each silhouette. No runtime curve rasterization or procedural silhouettes. Weather layers cap rain at 30 strokes, snow at 22 flakes, fog at 3 bands and wind at 8 streaks; all share motion and lifecycle controls.
+
+## v1.10 foreground and pixel masters
+
+Production base is now `countryside-foreground-v3.webp` (1984×793, alpha), edited with built-in image_gen from v2 to correct the gable and single handle. SVG places the foreground at x=66 in the 640-unit world so the cottage/mailbox end up slightly left of their old position, with right margin. A discrete alpha transfer discards only partially transparent edge matte; no coarse geometric house mask. Window glass coordinates and smoke are aligned to the new asset. Retained v2 is a historical source.
+
+Cloud masters supersede the curve experiment: explicit integer pixel contours and shaded clusters on 64×32, radius zero. The compiler simply fills these authored pixels. Sustained precipitation has a connected cloud ceiling and grey sky; weather code sets a sensible coverage minimum when raw cloud cover disagrees.

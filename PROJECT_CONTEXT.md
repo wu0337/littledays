@@ -8,6 +8,8 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Current baseline
 
+- v1.10 supersedes full quota visibility: retain canonical task but hide full-period rows/widgets until next reset. Partial check-ins update existing dots/row without render. Once default; floating top-anchored dialogs, keyboard-only scroll-height resizing, inline shared categories preserve draft. Calendar collapsed until date selection; current instances swipe, forecasts stay read-only. Pixel clouds authored at integer 64x32, no fillets. Foreground-v3 transparent sky replaces rough cottage exclusion mask; fixed pane coordinates and mailbox feedback.
+
 - v1.9 / widget1.6 / native0.9: compact Sunday-first variable-row calendar; nested scroll locking; safe-top sky/fade; fixed curved cloud masters sampled at .25 units. Quota mode optional quotaTarget 1–10 and quotaDone, fixed chosen-start anchors, reset on next period; deleting history does not undo counts. Each check-in rotates occurrence, full has no pending reminder, pending reminders use period deadline. Weather effects are bounded and obey global motion/reduced-motion/hidden lifecycle; developer clocks never enter task arithmetic.
 
 - Main v1.8.2 / native 0.8.2 refine fixed cloud edges on a 128×64 raster, retaining world-space size and four families. Masters: assets/scene/cloud-shapes.json; build-time compiler: scripts/lib/cloud-pixels.cjs. build-ui refreshes the embedded cloudPixelArt. Runtime only reuses compiled SVG paths; do not add curve sampling or random silhouettes.

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.10.0 main / v1.6.1 widget — 2026-12-16
+- Once default; floating top-anchored dialogs, keyboard-resized inner scroll area and save-to-mailbox feedback.
+- Shared inline category creation with draft restoration and duplicate reuse.
+- Quarter-width swipe threshold, quota dots updated in place, hide full quotas until next period, widget filtering.
+- Initially collapsed month agenda, compact expansion and current-task gestures.
+- Authored 64×32 pixel cloud contours/shading, weather-consistent cloud ceilings and grey precipitation sky.
+- Corrected cottage foreground with transparent sky, coherent gable/single handle, inset composition and glass-aligned lights; removed coarse house mask.
+- Behavioral renderer, partial-row completion and category-draft regression coverage.
+
 ## v1.9.0 main / v1.6 widget — 2026-12-16
 - Sunday-first, actual 4–6-row compact calendar; larger dates, compact task rows and full-height icons.
 - Independent nested modal scrolling and background position restoration; consistent settings action text.

@@ -23,3 +23,11 @@ run("db.settings.showReminders=true;externalReminders=[{title:'<external>',due:y
 run("page='cats';render()");let categoryScreen=node('app').innerHTML;assert.ok(categoryScreen.includes('completed-category'));assert.ok(categoryScreen.includes('data-nav="log"'));const navigation=categoryScreen.slice(categoryScreen.indexOf('<nav'));assert.ok(!navigation.includes('data-nav="log"'));assert.equal((navigation.match(/data-nav=/g)||[]).length,5);assert.equal(run('db.cats.length'),4);
 run("page='log';render()");assert.ok(node('app').innerHTML.includes('<h2>已完成</h2>'));assert.ok(node('app').innerHTML.includes('返回分类'));assert.ok(node('app').innerHTML.includes('class="active" data-nav="cats"'));assert.ok(node('app').innerHTML.includes('data-action="clearHistory"'));
 console.log('PASS: real task/all-page renderer, form modules, custom date/time controls, leap days and resolution switching.');
+
+run("taskEditor()");assert.match(node('modal').innerHTML,/name="mode" value="once" checked/);assert.ok(node('modal').innerHTML.includes('data-action="addTaskCat"'));
+run("db.tasks=[makeTask({name:'quota-render',cat:'home',mode:'quota',n:1,unit:'week',due:ymd(),time:'09:00',quotaTarget:3})];page='all';render()");
+let quotaRow=run('taskHTML(db.tasks[0])');assert.equal((quotaRow.match(/<i class=/g)||[]).length,3);assert.ok(!quotaRow.includes('class="progress"'));
+run("page='calendar';calendarExpanded=false;render()");assert.ok(!node('app').innerHTML.includes('calendar-agenda'));assert.ok(!node('app').innerHTML.includes('class="summary"'));
+run("selected=ymd();calendarExpanded=true;render()");assert.ok(node('app').innerHTML.includes('calendar-agenda'));assert.ok(node('app').innerHTML.includes('swipe-complete'));assert.ok(!run('listHTML(db.tasks,true)').includes('swipe-row forecast'));
+run("db.tasks[0].quotaDone=3;page='all';render()");assert.ok(!node('app').innerHTML.includes('quota-render'));assert.equal(run('db.tasks.length'),1);
+console.log('PASS: once default, shared category entry, quota dots without bars, completed-period hiding and collapsed/interactive calendar.');
