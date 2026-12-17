@@ -5,7 +5,7 @@ let picker=null,pickerReturnFocus=null;
 function pickerMonthDays(month){return monthCells(month);}
 function pickerTimeValue(h,m){return pad(Math.max(0,Math.min(23,h)))+':'+pad(Math.max(0,Math.min(59,m)));}
 function openPixelPicker(kind){
-  const form=$('taskForm');if(!form)return;
+  const form=$('taskForm');if(!form)return;document.activeElement?.blur?.();
   const value=form.elements.namedItem(kind==='date'?'due':'time').value;
   pickerReturnFocus=document.activeElement;
   picker=kind==='date'?{kind,value,month:value.slice(0,7)+'-01',view:'days'}:{kind,value,h:Number(value.slice(0,2)),m:Number(value.slice(3)),minutePage:Math.floor(Number(value.slice(3))/30)*30,view:'hours'};

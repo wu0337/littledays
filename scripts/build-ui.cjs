@@ -10,7 +10,7 @@ let source = fs.readFileSync(file, 'utf8');
 const line = source.split('\n').find(l => l.startsWith('const html='));
 let html = JSON.parse(line.slice(11).replace(/;$/, ''));
 const font = fs.readFileSync(path.join(root, 'assets/fonts/fusion-pixel-12px-zh_hans.woff2')).toString('base64');
-const css = fs.readFileSync(path.join(root, 'ui/pixel.css'), 'utf8').trim().replace('__PIXEL_FONT__', 'data:font/woff2;base64,' + font);
+const css = fs.readFileSync(path.join(root, 'ui/pixel.css'), 'utf8').trim().replace('/* PIXEL_THEME_END */',()=>fs.readFileSync(path.join(root,'ui/workspace.css'),'utf8')+'\n/* PIXEL_THEME_END */').replace('__PIXEL_FONT__', 'data:font/woff2;base64,' + font);
 const sounds = Object.fromEntries(['complete','delete','tap','nav','toggle'].map(kind=>[kind,fs.readFileSync(path.join(root,'assets/sounds',kind+'.wav')).toString('base64')]));
 const js = fs.readFileSync(path.join(root, 'ui/interactions.js'), 'utf8').replace('/* FEEDBACK_ASSETS */null',()=>JSON.stringify(sounds));
 const sceneImages=Object.fromEntries([['base','countryside-foreground-v5.webp'],['tree','oak-concept-v2.webp']].map(([key,name])=>[key,'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/scene',name)).toString('base64')]));
@@ -21,7 +21,7 @@ html=html.replace(/\/\/ Pure date and recurrence helpers[\s\S]*?(?=let db=null)/
 html = html.replace(/\/\* PIXEL_THEME_START \*\/[\s\S]*?\/\* PIXEL_THEME_END \*\//, () => css);
 html = html.replace(/\/\/ Shared WebView\/browser UI interactions[\s\S]*?(?=document.addEventListener\('pointerdown',swipeStart\))/, () => js + '\n');
 html = html.replace(/\/\* SCENE_MODULE_START \*\/[\s\S]*?\/\* SCENE_MODULE_END \*\//, () => scene.trim());
-for(const [name,marker] of [['icons','ICON'],['pickers','PICKER'],['task-form','TASK_FORM'],['astronomy','ASTRONOMY'],['environment','ENVIRONMENT'],['theme','THEME'],['viewport','VIEWPORT'],['weather-scene','WEATHER_SCENE'],['developer','DEVELOPER'],['clouds','CLOUDS'],['calendar','CALENDAR'],['settings','SETTINGS']]){
+for(const [name,marker] of [['icons','ICON'],['pickers','PICKER'],['task-form','TASK_FORM'],['astronomy','ASTRONOMY'],['environment','ENVIRONMENT'],['theme','THEME'],['viewport','VIEWPORT'],['weather-scene','WEATHER_SCENE'],['developer','DEVELOPER'],['clouds','CLOUDS'],['calendar','CALENDAR'],['settings','SETTINGS'],['workspace','WORKSPACE']]){
  const module=fs.readFileSync(path.join(root,'ui',name+'.js'),'utf8');
  const pattern=new RegExp('/\\* '+marker+'_MODULE_START \\*/[\\s\\S]*?/\\* '+marker+'_MODULE_END \\*/');
  if(!pattern.test(html))throw Error('Missing '+marker+' module');

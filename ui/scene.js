@@ -106,9 +106,10 @@ function refreshPixelScene(){
  });
 }
 function startSceneClock(){
+ const visible=typeof page==='undefined'||page==='today'||sceneDebug.enabled;
  const period=sceneDebug.enabled&&sceneDebug.speed>1?1000:60000;
- if(!sceneMotionAllowed()||document.hidden||sceneClockPeriod!==period){if(sceneClock!==null&&typeof window.clearInterval==='function')window.clearInterval(sceneClock);sceneClock=null;sceneClockPeriod=period;}
- if(!sceneMotionAllowed()||document.hidden||sceneClock!==null||typeof window.setInterval!=='function')return;
+ if(!visible||!sceneMotionAllowed()||document.hidden||sceneClockPeriod!==period){if(sceneClock!==null&&typeof window.clearInterval==='function')window.clearInterval(sceneClock);sceneClock=null;sceneClockPeriod=period;}
+ if(!visible||!sceneMotionAllowed()||document.hidden||sceneClock!==null||typeof window.setInterval!=='function')return;
  sceneClock=window.setInterval(()=>{refreshPixelScene();updateWeatherCaption();ensureSceneWeather();document.querySelectorAll('.scene-debug-bar>button:first-child').forEach(n=>{n.textContent=sceneDebugLabel();});},period);
 }
 function applyMotionPreference(){

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.13.0 main — 2026-12-17
+- Four destinations: actionable Today, upcoming Calendar, searchable/filterable task Library, grouped Settings. Categories and Completed move under Library.
+- Large task/category composers with persistent Cancel/Save, keyboard-aware independent scrolling, collapsed optional fields, validation and dirty-draft protection. Inline category creation retains drafts and reuses duplicates.
+- Preserve navigation state and Chinese search composition; partial quota check-ins update their existing row. Scene clock pauses outside Today unless explicit developer preview is active.
+- Shared Node regression suites and native bridge pass; native 0.13.0 build 15 compiles. Automated tests do not verify software-keyboard geometry or visual/gesture acceptance; desktop interaction tooling unavailable this session.
+
 ## v1.12.0 main — 2026-12-16
 - Month-labelled return control; retained six-week grid slides continuously to the selected row while the same agenda frame fills the available screen above navigation. Events and tasks scroll inside the frame.
 - Wooden chimney, smaller left near-tree, and grouped left shift of cottage/light/smoke/mailbox.

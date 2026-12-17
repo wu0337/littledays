@@ -15,17 +15,11 @@ function settingsInfoButton(key){return '<button class="setting-info" data-actio
 function settingsTitle(key,id){return '<div class="setting-title">'+(id?'<label for="'+id+'">':'<strong>')+settingsHelp[key].title+(id?'</label>':'</strong>')+settingsInfoButton(key)+'</div>';}
 function settingsToggle(key,id,on,body=''){const unavailable=window.ldAppleAvailable===false&&['appleCal','appleRem','appleShowRem'].includes(id);return '<div class="setting"><div class="setting-head">'+settingsTitle(key,id)+'<input id="'+id+'" type="checkbox" '+(unavailable?'disabled ':'')+(on?'checked':'')+'></div>'+body+'</div>';}
 function settingsHTML(){
- return '<div class="section"><h2>设置</h2><button class="secondary mini" data-action="developer">场景测试</button></div><div class="panel">'+
- '<div class="setting">'+settingsTitle('appearance')+themeChoices()+'</div>'+
- settingsToggle('animation','appAnimations',db.settings.animations!==false)+
- settingsToggle('weather','sceneWeather',db.settings.weather,'<button class="secondary full" data-action="environment">日夜位置 · '+esc(scenePlace().name)+'</button>')+
- settingsToggle('showReminders','appleShowRem',db.settings.showReminders)+
- settingsToggle('calendar','appleCal',db.settings.calendar)+
- settingsToggle('reminders','appleRem',db.settings.reminders,'<button class="secondary full" data-action="sync">立即同步</button><button class="secondary full repair-list" data-action="repairReminders">修复提醒列表</button><div class="sync-status">'+(db.lastSync?'上次同步 '+esc(new Date(db.lastSync).toLocaleString()):'尚未同步')+'</div>')+
- settingsToggle('sound','appSound',db.settings.sound!==false)+
- '<div class="setting">'+settingsTitle('scene')+'<button class="secondary full" data-action="cloudReferences">云的画法参考</button></div>'+
- '<div class="setting">'+settingsTitle('developer')+'<button class="secondary full" data-action="developer">打开场景测试</button></div>'+
- '<div class="setting">'+settingsTitle('data')+'<button class="secondary full" data-action="demo">加载示例任务</button><button class="secondary full" style="margin-top:8px" data-action="clearDemo">清除示例任务及日志</button><button class="secondary full" style="margin-top:8px" data-action="backup">导出 JSON 备份</button></div></div><p class="app-version">Little Days v1.12.0 · Scriptable Edition</p>';
+ const appearance='<div class="setting">'+settingsTitle('appearance')+themeChoices()+'</div>';
+ const sync=db.settings.reminders?'<button class="secondary full" data-action="sync">'+(db.systemSyncPending?'重试同步':'立即同步')+'</button><button class="secondary full repair-list" data-action="repairReminders">修复提醒列表</button><div class="sync-status">'+(db.systemSyncPending?'有更改等待同步':db.lastSync?'上次同步 '+esc(new Date(db.lastSync).toLocaleString()):'尚未同步')+'</div>':'';
+ return '<section class="settings-group"><h2>界面与反馈</h2><div class="panel">'+appearance+settingsToggle('animation','appAnimations',db.settings.animations!==false)+settingsToggle('sound','appSound',db.settings.sound!==false)+'</div></section>'+
+ '<section class="settings-group"><h2>系统连接</h2><div class="panel">'+settingsToggle('calendar','appleCal',db.settings.calendar)+settingsToggle('showReminders','appleShowRem',db.settings.showReminders)+settingsToggle('reminders','appleRem',db.settings.reminders,sync)+settingsToggle('weather','sceneWeather',db.settings.weather,'<button class="secondary full" data-action="environment">日夜位置 · '+esc(scenePlace().name)+'</button>')+'</div></section>'+
+ '<section class="settings-group"><h2>数据与工具</h2><div class="panel"><div class="setting">'+settingsTitle('data')+'<button class="secondary full" data-action="backup">导出 JSON 备份</button><button class="secondary full" style="margin-top:8px" data-action="demo">加载示例任务</button><button class="secondary full" style="margin-top:8px" data-action="clearDemo">清除示例任务及日志</button></div><details class="advanced-settings"><summary>开发者与场景</summary><div class="setting">'+settingsTitle('developer')+'<button class="secondary full" data-action="developer">打开场景测试</button></div><div class="setting">'+settingsTitle('scene')+'<button class="secondary full" data-action="cloudReferences">云的画法参考</button></div></details></div></section><p class="app-version">Little Days v1.13.0 · Scriptable Edition</p>';
 }
 function openSettingsHelp(key){const help=settingsHelp[key];if(!help)return;modal('<div class="sheethead"><h2>'+esc(help.title)+'</h2><button class="close" data-action="close" aria-label="关闭">'+pixelSVG('close')+'</button></div><p class="setting-help-content">'+esc(help.text)+'</p>');}
 /* SETTINGS_MODULE_END */
