@@ -15,25 +15,37 @@ function taskEditor(t,draft=null){
 function validateTaskName(v){if(String(v.name||'').trim())return true;const input=$('taskName'),error=$('taskNameError');if(error)error.hidden=false;input?.setAttribute?.('aria-invalid','true');input?.focus?.({preventScroll:true});return false;}
 async function submitTask(v){
  if(!validateTaskName(v))return;v.id=editing?.id||null;const button=document.querySelector('.composer-save');if(button){button.disabled=true;button.textContent='保存中';button.setAttribute('aria-busy','true');}
- try{const saved=await run('saveTask',v,{close:true,quiet:true});if(saved)mailboxSaved();}
+ const origin=captureTaskDelivery(),creating=!editing;try{await run('saveTask',v,{quiet:true,beforeRender:async()=>{if(creating)await foldTaskComposer();closeModal();},afterRender:()=>{if(creating)deliverTaskEnvelope(origin);}});}
  finally{if(button?.isConnected){button.disabled=false;button.textContent='保存';button.removeAttribute('aria-busy');}}
+}
+function captureTaskDelivery(){const node=document.querySelector('.composer-sheet'),r=node?.getBoundingClientRect();return {x:r?r.left+r.width/2:window.innerWidth/2,y:r?r.top+r.height/2:window.innerHeight/2,home:page==='today'};}
+async function foldTaskComposer(){document.activeElement?.blur?.();const node=document.querySelector('.composer-sheet');if(!node||reducedMotion()||typeof node.animate!=='function')return;await node.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.94,.8)',opacity:.9,offset:.35},{transform:'scale(.24,.09)',opacity:0}],{duration:220,easing:'cubic-bezier(.4,0,.7,1)',fill:'forwards'}).finished.catch(()=>{});}
+function envelopeGlyph(){return '<svg viewBox="0 0 48 32" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h44v2h2v28h-2v2H2v-2H0V2h2Z" fill="#8c6849"/><path d="M2 2h44v28H2Z" fill="#f7e5ba"/><path d="M2 26l16-13h12l16 13v3H2Z" fill="#e6c990"/><path d="M2 2h44v3L26 21h-4L2 5Z" fill="#fff1cf"/><path d="M2 4l22 16L46 4v2L24 23 2 6Z" fill="#b08b59"/></svg>';}
+function deliverTaskEnvelope(origin){
+ if(reducedMotion()){if(origin.home)mailboxSaved();return;}
+ const target=origin.home?document.querySelector('.banner-scene .mailbox-slot'):null,r=target?.getBoundingClientRect();const x=r?r.left+r.width*.4:window.innerWidth*.55,y=r?r.top+r.height*.4:-40;
+ const letter=document.createElement('div');letter.className='task-envelope';letter.setAttribute('aria-hidden','true');letter.innerHTML=envelopeGlyph();Object.assign(letter.style,{left:(origin.x-24)+'px',top:(origin.y-16)+'px'});document.body.appendChild(letter);
+ const dx=x-origin.x,dy=y-origin.y;if(target)target.closest('svg').classList.add('mail-receiving');
+ const finish=()=>{letter.remove();if(target)mailboxSaved();};
+ if(typeof letter.animate!=='function'){finish();return;}
+ letter.animate([{transform:'translate(0,0) scale(1.5)',opacity:0},{transform:'translate(0,-12px) scale(1)',opacity:1,offset:.16},{transform:'translate('+(dx*.55)+'px,'+(dy*.7)+'px) rotate(-8deg) scale(.75)',opacity:1,offset:.65},{transform:'translate('+dx+'px,'+dy+'px) rotate(0deg) scale(.12)',opacity:r?1:0}],{duration:520,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'}).finished.then(finish,finish);
 }
 function catEditor(c){
  editing=c||null;catColor=c?c.color:PALETTE[0];catIcon=c?c.icon:'folder';
- modal('<div class="composer-header"><button type="button" class="text-action" data-action="close">取消</button><h2>'+(c?'编辑分类':'新分类')+'</h2><button class="primary composer-save" type="submit" form="catForm">保存</button></div><form id="catForm" class="task-form"><div class="composer-body"><section class="form-block"><label class="field" for="categoryName">分类名称</label><input id="categoryName" name="name" required maxlength="30" autocomplete="off" enterkeyhint="done" value="'+esc(c?c.name:'')+'" placeholder="例如：宠物、汽车、学习"></section><details class="category-appearance"><summary>分类外观 <span>颜色与图标</span></summary><label class="field">颜色</label><div class="swatches">'+PALETTE.map(x=>'<button type="button" data-action="swatch" data-color="'+x+'" aria-label="选择颜色 '+x+'" class="swatch '+(x===catColor?'sel':'')+'" style="background:'+x+'"></button>').join('')+'</div><label class="field">图标</label><div class="swatches">'+Object.keys(pixelArt).map(k=>'<button type="button" data-action="catIcon" data-icon="'+k+'" aria-label="选择'+(iconLabels[k]||k)+'图标" style="outline:'+(k===catIcon?'2px solid var(--edge)':'none')+'">'+pixel(k)+'</button>').join('')+'</div></details>'+(c?'<button type="button" class="danger composer-delete" data-action="deleteCat" data-id="'+esc(c.id)+'">删除分类</button>':'')+'</div></form>');
- if(typeof rememberEditorBaseline==='function')rememberEditorBaseline();if(!c)$('categoryName')?.focus?.({preventScroll:true});
+ modal('<div class="composer-header"><button type="button" class="text-action" data-action="close">取消</button><h2>'+(c?'编辑分类':'新分类')+'</h2><button class="primary composer-save" type="submit" form="catForm">保存</button></div><form id="catForm" class="task-form"><div class="composer-body"><section class="form-block"><label class="field" for="categoryName">分类名称</label><input id="categoryName" name="name" required maxlength="30" autocomplete="off" enterkeyhint="done" value="'+esc(c?c.name:'')+'" placeholder="例如：宠物、汽车、学习"></section><section class="category-appearance"><label class="field">颜色</label><div class="swatches">'+PALETTE.map(x=>'<button type="button" data-action="swatch" data-color="'+x+'" aria-label="选择颜色 '+x+'" class="swatch '+(x===catColor?'sel':'')+'" style="background:'+x+'"></button>').join('')+'</div><label class="field">图标</label><div class="swatches category-icon-grid">'+Object.keys(pixelArt).map(k=>'<button type="button" data-action="catIcon" data-icon="'+k+'" aria-label="选择'+(iconLabels[k]||k)+'图标" style="outline:'+(k===catIcon?'2px solid var(--edge)':'none')+'">'+pixel(k)+'</button>').join('')+'</div></section>'+(c?'<button type="button" class="danger composer-delete" data-action="deleteCat" data-id="'+esc(c.id)+'">删除分类</button>':'')+'</div></form>');
+ if(typeof rememberEditorBaseline==='function')rememberEditorBaseline();
 }
 let taskCategoryDraft=null;
 function beginTaskCategory(){
  const form=$('taskForm');if(!form)return;
- taskCategoryDraft={task:editing,baseline:typeof editorBaseline!=='undefined'?editorBaseline:null,values:Object.fromEntries(new FormData(form)),scroll:form.closest('.sheet').scrollTop,notes:!!form.querySelector('.form-notes')?.open};
+ taskCategoryDraft={task:editing,baseline:typeof editorBaseline!=='undefined'?editorBaseline:null,values:Object.fromEntries(new FormData(form)),scroll:(form.querySelector('.composer-body')||form.closest('.sheet')).scrollTop,notes:!!form.querySelector('.form-notes')?.open};
  catEditor();
 }
 function returnTaskCategory(categoryID){
  const saved=taskCategoryDraft;if(!saved)return;taskCategoryDraft=null;
  if(categoryID)saved.values.cat=categoryID;
  taskEditor(saved.task,saved.values);if(typeof editorBaseline!=='undefined'&&saved.baseline!==undefined)editorBaseline=saved.baseline;
- const form=$('taskForm');if(form){const notes=form.querySelector('.form-notes');if(notes)notes.open=saved.notes;form.closest('.sheet').scrollTop=saved.scroll;}
+ const form=$('taskForm');if(form){const notes=form.querySelector('.form-notes');if(notes)notes.open=saved.notes;(form.querySelector('.composer-body')||form.closest('.sheet')).scrollTop=saved.scroll;}
 }
 async function saveCategoryForm(v){
  const key=String(v.name||'').trim().normalize('NFKC').toLocaleLowerCase();

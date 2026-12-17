@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const wheels=['h','m'].map((key,i)=>({dataset:{wheel:key,count:i?'60':'24'},scrollTop:0,attributes:{},options:Array.from({length:i?60:24},()=>({setAttribute(k,v){this[k]=v;}})),setAttribute(k,v){this.attributes[k]=v;},querySelectorAll(){return this.options;},addEventListener(k,fn){this[k]=fn;},scrollTo({top}){this.scrollTop=top;}}));
+let saved='',closed=false;const form={elements:{namedItem:()=>({set value(v){saved=v;},dispatchEvent(){}})}},nodes={taskForm:form,taskTimeButton:{querySelector:()=>({})},modal:{}};
+const ctx=vm.createContext({document:{querySelectorAll:()=>wheels},$:id=>nodes[id],pad:n=>String(n).padStart(2,'0'),reducedMotion:()=>true,Event:class{}});
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../ui/pickers.js'),'utf8'),ctx);const run=s=>vm.runInContext(s,ctx);
+run("picker={kind:'time',h:9,m:37};initTimeWheels()");assert.equal(wheels[0].scrollTop,9*44);assert.equal(wheels[1].scrollTop,37*44);
+wheels[0].scrollTop=23*44+12;wheels[1].scrollTop=59*44;run('settleTimeWheels()');assert.equal(run('picker.h'),23);assert.equal(run('picker.m'),59);assert.equal(wheels[1].options[59]['aria-selected'],'true');
+ctx.e={target:wheels[0],key:'Home',preventDefault(){}};run('pickerKeydown(e);settleTimeWheels()');assert.equal(run('picker.h'),0);
+ctx.e.key='ArrowUp';run('pickerKeydown(e);settleTimeWheels()');assert.equal(run('picker.h'),0);
+ctx.e.target=wheels[1];ctx.e.key='End';run('pickerKeydown(e);settleTimeWheels()');assert.equal(run('picker.m'),59);
+ctx.closePixelPicker=()=>{closed=true;};ctx.e={stopPropagation(){},target:{closest:()=>({dataset:{picker:'confirm'}})}};run('pickerClick(e)');assert.equal(saved,'00:59');assert.ok(closed);
+console.log('PASS: time wheel restores any minute, clamps boundaries, supports keys and commits the scrolled value.');

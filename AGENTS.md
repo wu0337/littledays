@@ -3,7 +3,7 @@
 ## Start here
 - Read `PROJECT_CONTEXT.md`, `README.md`, `CHANGELOG.md` and the relevant source before editing. `ROADMAP.md` is optional future work, not approved requirements.
 - This is a working iPhone Scriptable project, not a React/Node app. Preserve the paste-and-run single-file distribution and Chinese UI unless the maintainer requests otherwise.
-- Main: `LittleDays.js` (v1.13.0). Widget: `LittleDays-Widget.js` (v1.6.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
+- Main: `LittleDays.js` (v1.14.0). Widget: `LittleDays-Widget.js` (v1.6.1). Run all checks before proposing a release. Node is for development only, not needed on iPhone.
 
 ## Non-negotiable behavior
 - Keep both fixed-anchor and completion-based recurrence, day/week/month/year calendar arithmetic, and one-off tasks. Fixed recurrence skips missed slots and retains its anchor. Completion recurrence uses actual local completion date. Never implement a month as 30 days or year as 365 days.
@@ -47,3 +47,5 @@
 - v1.12: preserve calendar date nodes during opening/closing; animate viewport height/row translation and outer frame together. Task/event scrolling stays inside the agenda. Run calendar-motion.cjs. Keep aspect-matched sceneViewport and meet rendering; do not restore right-anchored slice. Foreground-v5/window-panes.json are paired, and countryside translation must include all attached effects.
 
 - v1.13: approved full UX restructuring supersedes old duplicated Today/All and category bottom tab. Read PRODUCT.md / DESIGN.md. ui/workspace.js owns renderer/page roles; ui/workspace.css is appended by build-ui. Today is actionable, Library searchable, Calendar has upcoming preview, Categories/Completed live under Library. Task/category composers share dirty-draft protection and native/visualViewport keyboard sizing; run composer-flow.cjs, task-form.cjs, render.cjs and calendar-motion.cjs. Do not claim keyboard or visual acceptance from mock tests. Scene debug preview is explicit; pause scene clock on ordinary non-Today pages.
+
+- v1.14: CATEGORY_ICONS in shared helpers and categoryIconNames in icons.js must agree (32). Date/time wheels use 44px rows with scroll snap and any minute; run picker-wheel.cjs/ui-controls.cjs. Successful creation uses beforeRender to fold/close only after persistence, then afterRender to deliver. Target .mailbox-slot, never .mailbox-art (its clipped image has full-scene bounds). Mailbox uses real actionable work, independent of scene simulation; simulated time only affects meal smoke (11–14 / 17–20). demoRevision=2 guards one-time upgrade of unchanged built-in examples; preserve customizations/history and never resurrect deleted examples. Run demo-update.cjs/preview.cjs/scene.cjs; new static states must work with animations off.

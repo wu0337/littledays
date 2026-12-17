@@ -52,12 +52,15 @@ function boot(failWrite = false) {
   const reloaded = boot();
   assert.equal(reloaded.previewInitialState.db.history.length, 1);
   assert.equal(reloaded.previewInitialState.db.tasks[0].name, '<测试>');
-  await reloaded.previewRequest('demo');
+  r = await reloaded.previewRequest('demo');
+  const exercise=r.db.tasks.find(t=>t.demo&&t.name==='运动训练'),water=r.db.tasks.find(t=>t.demo&&t.name==='喝水');
+  assert.deepEqual([exercise.mode,exercise.n,exercise.unit,exercise.quotaTarget],['quota',1,'week',3]);
+  assert.deepEqual([water.mode,water.n,water.unit,water.quotaTarget],['quota',1,'day',8]);
   await assert.rejects(clean.previewRequest('demo'), /另一个页面/);
   r = await reloaded.previewRequest('clearDemo');
   assert.equal(r.db.tasks.length, 1);
   await assert.rejects(reloaded.previewRequest('sync'), /不支持/);
-  r = await reloaded.previewRequest('saveCat', {name: '测试分类', color: '#86A46C', icon: 'plant'});
+  r = await reloaded.previewRequest('saveCat', {name: '测试分类', color: '#86A46C', icon: 'camera'});
   const category = r.db.cats.find(c => c.name === '测试分类');
   r = await reloaded.previewRequest('saveTask', {...r.db.tasks[0], cat: category.id, name: '编辑后的任务'});
   assert.equal(r.db.tasks[0].name, '编辑后的任务');

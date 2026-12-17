@@ -14,8 +14,9 @@ function openPixelPicker(kind){
 }
 function closePixelPicker(){const layer=$('pickerLayer');if(layer)layer.remove();$('modal').inert=false;picker=null;pickerReturnFocus?.focus?.({preventScroll:true});}
 function pickerKeydown(e){
+  if(e.target.dataset?.wheel&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();const wheel=e.target,max=Number(wheel.dataset.count)-1;const next=e.key==='Home'?0:e.key==='End'?max:Math.max(0,Math.min(max,Math.round(wheel.scrollTop/44)+(e.key==='ArrowUp'?-1:1)));wheel.scrollTo({top:next*44,behavior:reducedMotion()?'auto':'smooth'});return;}
   if(e.key==='Escape'){e.preventDefault();closePixelPicker();return;}
-  if(e.key==='Tab'){const nodes=[...$('pickerLayer').querySelectorAll('button:not(:disabled)')],first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+  if(e.key==='Tab'){const nodes=[...$('pickerLayer').querySelectorAll('button:not(:disabled),[tabindex="0"]')],first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
 }
 function pickerButton(action,label,content,extra=''){return '<button type="button" data-picker="'+action+'" aria-label="'+label+'" '+extra+'>'+content+'</button>';}
 function drawPixelPicker(){
@@ -29,15 +30,21 @@ function drawPixelPicker(){
     else {const start=p.yearStart??Math.max(1900,year-5);body+='<div class="picker-options">'+Array.from({length:12},(_,i)=>pickerButton('year',String(start+i),start+i,'data-value="'+(start+i)+'" '+(start+i>2200?'disabled':''))).join('')+'</div>';}
     body+='<p class="picker-selection" aria-live="polite">'+displayTaskDate(p.value)+'</p>';
   }else{
-    body='<div class="picker-time-tabs">'+pickerButton('hours','选择小时',pad(p.h)+'<small>时</small>','aria-pressed="'+(p.view==='hours')+'"')+'<span>:</span>'+pickerButton('minutes','选择分钟',pad(p.m)+'<small>分</small>','aria-pressed="'+(p.view==='minutes')+'"')+'</div><p class="hint">'+(p.view==='hours'?'选择小时 · 24 小时制':'选择分钟')+'</p>'+(p.view==='minutes'?'<div class="minute-pages">'+[0,30].map(start=>pickerButton('minutePage',start===0?'00到29分':'30到59分',pad(start)+'–'+pad(start+29),'data-value="'+start+'" aria-pressed="'+((p.minutePage||0)===start)+'"')).join('')+'</div>':'')+'<div class="picker-time-grid" role="group" aria-label="'+(p.view==='hours'?'小时':'分钟')+'">'+Array.from({length:p.view==='hours'?24:30},(_,j)=>{const i=j+(p.view==='minutes'?(p.minutePage||0):0);return pickerButton('time',String(i),pad(i),'data-value="'+i+'" aria-pressed="'+(i===(p.view==='hours'?p.h:p.m))+'"');}).join('')+'</div>';
+    body='<p class="wheel-hint">上下滚动选择 · 24 小时制</p><div class="time-wheels"><div class="wheel-selection" aria-hidden="true"></div>'+timeWheelHTML('h',24,p.h,'小时')+'<span class="wheel-colon" aria-hidden="true">:</span>'+timeWheelHTML('m',60,p.m,'分钟')+'</div>';
   }
   $('pickerLayer').innerHTML='<section class="picker-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="sheethead"><h2 id="pickerTitle">'+(p.kind==='date'?'选择提醒日期':'选择提醒时间')+'</h2>'+pickerButton('cancel','取消选择',pixelSVG('close'),'class="close"')+'</div>'+body+'<div class="picker-actions">'+pickerButton('today',p.kind==='date'?'选择今天':'使用当前时间',p.kind==='date'?'今天':'现在','class="secondary"')+pickerButton('confirm','确认选择','确定','class="primary"')+'</div></section>';
+  if(p.kind==='time')initTimeWheels();
   $('pickerLayer').querySelector('[data-picker="cancel"]').focus({preventScroll:true});
 }
+function timeWheelHTML(key,count,value,label){return '<div class="time-wheel" tabindex="0" role="listbox" aria-label="'+label+'" aria-activedescendant="wheel-'+key+'-'+value+'" data-wheel="'+key+'" data-count="'+count+'">'+Array.from({length:count},(_,i)=>'<div class="wheel-option" id="wheel-'+key+'-'+i+'" role="option" aria-selected="'+(i===value)+'">'+pad(i)+'</div>').join('')+'</div><span class="wheel-unit" aria-hidden="true">'+(key==='h'?'时':'分')+'</span>';}
+function settleTimeWheel(wheel){if(!picker||picker.kind!=='time')return;const value=Math.max(0,Math.min(Number(wheel.dataset.count)-1,Math.round(wheel.scrollTop/44))),key=wheel.dataset.wheel;picker[key]=value;wheel.setAttribute('aria-activedescendant','wheel-'+key+'-'+value);wheel.querySelectorAll('[role="option"]').forEach((n,i)=>n.setAttribute('aria-selected',String(i===value)));}
+function settleTimeWheels(){document.querySelectorAll('.time-wheel').forEach(settleTimeWheel);}
+function initTimeWheels(){document.querySelectorAll('.time-wheel').forEach(wheel=>{wheel.scrollTop=picker[wheel.dataset.wheel]*44;wheel.addEventListener('scroll',()=>settleTimeWheel(wheel),{passive:true});});}
 function pickerClick(e){
   e.stopPropagation();if(e.target===$('pickerLayer')){closePixelPicker();return;}const b=e.target.closest('[data-picker]');if(!b||!picker)return;const p=picker,a=b.dataset.picker;
   if(a==='cancel'){closePixelPicker();return;}
   if(a==='confirm'){
+    if(p.kind==='time')settleTimeWheels();
     const form=$('taskForm');if(form){const field=form.elements.namedItem(p.kind==='date'?'due':'time'),value=p.kind==='date'?p.value:pickerTimeValue(p.h,p.m);field.value=value;const button=$(p.kind==='date'?'taskDueButton':'taskTimeButton');button.querySelector('span').textContent=p.kind==='date'?displayTaskDate(value):value;field.dispatchEvent(new Event('input',{bubbles:true}));}closePixelPicker();return;
   }
   if(a==='prev'||a==='next'){

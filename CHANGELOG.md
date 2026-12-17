@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.14.0 main — 2026-12-17
+- Weekly three-check-in exercise and daily eight-check-in water examples; one-time guarded upgrade of original examples, preserving real tasks/history and user customizations.
+- Backdrop dismissals retain dirty-draft protection; retained calendar weeks now fit full selected-date borders.
+- Successful creation folds the editor into a travelling envelope; Today targets the live mailbox. Independent pixel mailbox flap/flag/quest marker follow actionable work, with a short arrival response.
+- Meal-hour continuous S smoke and fine-pixel round sun; animations respect static/reduced-motion preferences.
+- Equal date/time typography, scroll-snap hour/minute wheels with keyboard controls and exact minute preservation. 32 persistent category icons shown immediately in an 8 by 4 grid.
+- Added demo-upgrade, wheel, icon whitelist and mailbox/smoke regression coverage. Native 0.14.0 build 16 shares the UI; actual visual acceptance remains pending because desktop connections fail.
+
 ## v1.13.0 main — 2026-12-17
 - Four destinations: actionable Today, upcoming Calendar, searchable/filterable task Library, grouped Settings. Categories and Completed move under Library.
 - Large task/category composers with persistent Cancel/Save, keyboard-aware independent scrolling, collapsed optional fields, validation and dirty-draft protection. Inline category creation retains drafts and reuses duplicates.

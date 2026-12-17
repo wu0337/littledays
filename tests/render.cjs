@@ -16,7 +16,7 @@ assert.equal(run("pickerTimeValue(23,59)"),'23:59');assert.equal(run("pickerTime
 assert.equal(run("displayTaskDate('2026-12-15')"),'2026.12.15');
 run("db.settings.iconResolution=64;page='today';render()");assert.ok(node('app').innerHTML.includes('data-resolution="64"'));
 const fields={due:{value:'2026-12-15',dispatchEvent(){}},time:{value:'09:00',dispatchEvent(){}}};node('taskForm').elements={namedItem:key=>fields[key]};const timeText={textContent:''};node('taskTimeButton').querySelector=()=>timeText;
-run("picker={kind:'time',value:'09:00',h:23,m:59,minutePage:30,view:'minutes'};drawPixelPicker()");assert.ok(node('pickerLayer').innerHTML.includes('data-value="59"'));assert.ok(!node('pickerLayer').innerHTML.includes('data-picker="time" aria-label="0"'));
+run("picker={kind:'time',value:'09:00',h:23,m:59,minutePage:30,view:'minutes'};drawPixelPicker()");assert.ok(node('pickerLayer').innerHTML.includes('id="wheel-m-59"'));assert.equal((node('pickerLayer').innerHTML.match(/role="option"/g)||[]).length,84);assert.ok(!node('pickerLayer').innerHTML.includes('data-picker="time" aria-label="0"'));
 ctx.pickerEvent={stopPropagation(){},target:{closest(){return {dataset:{picker:'confirm'}};}}};run('pickerClick(pickerEvent)');assert.equal(fields.time.value,'23:59');assert.equal(timeText.textContent,'23:59');
 run("picker={kind:'date',value:'2027-01-01',month:'2027-01-01',view:'days'};closePixelPicker()");assert.equal(fields.due.value,'2026-12-15');
 run("db.settings.showReminders=true;externalReminders=[{title:'<external>',due:ymd(),calendar:'other & list'},{title:'no date',due:null,calendar:'inbox'}];page='today';render()");assert.ok(node('app').innerHTML.includes('&lt;external&gt;'));assert.ok(node('app').innerHTML.includes('no date'));assert.equal(run('db.tasks.length'),1);run("db.settings.showReminders=false;render()");assert.ok(!node('app').innerHTML.includes('&lt;external&gt;'));
@@ -46,3 +46,5 @@ run('taskEditor()');assert.ok(node('modal').innerHTML.includes('form="taskForm"'
 console.log('PASS: distinct actionable Today/searchable Library, category search, upcoming calendar entries and persistent composer actions.');
 
 run('catEditor(db.cats[0])');assert.ok(node('modal').innerHTML.includes('form="catForm"'));assert.ok(node('modal').innerHTML.includes('category-appearance'));assert.ok(node('modal').innerHTML.includes('composer-body'));
+
+assert.equal((node('modal').innerHTML.match(/data-action="catIcon"/g)||[]).length,32);assert.ok(node('modal').innerHTML.includes('category-icon-grid'));assert.ok(!node('modal').innerHTML.includes('<details class="category-appearance"'));

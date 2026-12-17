@@ -17,3 +17,7 @@ run('db.settings.iconResolution=64');assert.match(run("pixel('plant')"),/data-re
 assert.match(html,/aria-label="上个月">'\+pixelSVG\('prev'\)/);assert.ok(!html.includes('data-action="iconCompare"'));assert.ok(!html.includes('data-action="iconResolution"'));assert.match(html,/b.classList.add\('pressed'\)/);
 assert.match(html,/data-action="clearHistory"/);assert.match(html,/x.id==='appSound'/);assert.match(html,/data-action="repairReminders"/);
 console.log('PASS: 64px-only raster family, centered plus, removed resolution selection/comparison and month/history/sound/recovery controls.');
+
+assert.equal(run('categoryIconNames.length'),32);assert.equal(run('new Set(categoryIconNames).size'),32);assert.equal(run('Object.keys(pixelArt).length'),32);
+const helpers=source.slice(0,source.indexOf('const fm=FileManager.local()'));const domain=vm.createContext({});vm.runInContext(helpers,domain);assert.equal(run('categoryIconNames.join()'),vm.runInContext('CATEGORY_ICONS.join()',domain));
+console.log('PASS: all 32 category icons are nonempty and share the persistence whitelist.');

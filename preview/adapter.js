@@ -57,7 +57,8 @@
     db.lastSync = null;
     const periodsChanged=normalizeQuotaPeriods(db);
     const repaired = repairGeneratedNames();
-    if (lastRaw === null || repaired || periodsChanged) persist();
+    const demosUpgraded=upgradeDemoTasks(db);
+    if (lastRaw === null || repaired || periodsChanged || demosUpgraded) persist();
     window.previewInitialState = {db: JSON.parse(JSON.stringify(db)), events: []};
   } catch (error) {
     fatal = '无法读取或保存浏览器预览数据：' + error.message;
