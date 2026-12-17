@@ -1,5 +1,10 @@
 # Changelog
 
+## Scriptable installation fix — 2026-12-17
+- Add a small pinned installer to avoid truncating the 2 MB embedded HTML line during copy/paste. Validate source length, version/header, completion tail and syntax before writing.
+- Detect existing local/iCloud script, retain its name, back up prior source and attempt restoration after a failed write; never modify task data.
+- Full v1.14.1 source parses in both Node and Apple JavaScriptCore. Physical Scriptable installation remains unverified.
+
 ## v1.14.1 main — 2026-12-17
 - Sequence mailbox receipt after envelope ingress, await the actual flap transition before impact, then recover; invalidate stale callbacks on a new letter and preserve static states.
 - Match the aperture to the arched door and move the flag closer to its front.

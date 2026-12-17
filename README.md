@@ -201,11 +201,17 @@ Little Days 把这类任务的时间周期变成一条连续的进度条：刚�
 
 ### 1. 安装主程序
 
+推荐使用 [短安装脚本 LittleDays-Installer.js](LittleDays-Installer.js)（约 3.6 KB）：
+
 1. 在 iPhone 安装 [Scriptable](https://apps.apple.com/app/scriptable/id1405459188)。
-2. 打开本仓库的 [LittleDays.js](LittleDays.js)，在 GitHub 文件页使用 Raw / Copy raw file 获取完整纯文本，不要复制带行号的预览。
-3. 在 Scriptable 新建脚本，粘贴全部代码，命名为 **`Little Days`**。
-4. 点击运行按钮，首次打开是空任务库。可从设置选择「加载示例任务」体验。
-5. 测试完成后使用「清除示例任务」；这只移除带示例标记的任务和相应日志，不会清除自己创建的任务。
+2. 打开短安装脚本的 Raw 内容，复制全部代码，在 Scriptable 新建一个「Little Days 安装器」并粘贴运行。
+3. 填写主程序名称，默认 **`Little Days`**；更新时保持原来的名称。安装器会识别已有脚本的本机／iCloud 位置，有歧义时让你选择。
+4. 安装器从固定的本仓库提交下载完整主程序，检查长度、开头／结尾和语法，通过后才保存；已有脚本备份为同目录 `.js.previous`，不改任务数据。
+5. 回到 Scriptable，点击 **`Little Days`** 运行。首次是空任务库，可加载示例任务；清除示例只影响带示例标记的任务及日志。
+
+也可以直接下载完整 [LittleDays.js](LittleDays.js) 导入 Scriptable。主程序约 2.17 MB，第 111 行内嵌了整份离线 HTML、CSS、JavaScript、字体、图像及声音，因此非常长。完整 v1.14.1 是 162 行，最后为 `Script.complete();`；第 111 行后还有 WebView 启动和桥接代码。不要复制 GitHub 截断的文件预览。如果出现 `SyntaxError: Unexpected EOF`，先用短安装器重新安装完整文件；EOF 表示解析器提前遇到文件末尾，截断字符串或缺失括号都可能触发。本机完整文件已通过 Node 与 Apple JavaScriptCore 解析，不能由此代替手机验收。
+
+短安装器仅在安装／更新时联网，主程序安装后仍内嵌离线资源。安装器固定到明确版本，不会静默跟随 main 的新代码。
 
 无需 npm、Xcode、API Key 或云服务器。当前代码依赖 Scriptable 及其 WebView 的 JavaScript 支持；已在开发者的 iPhone 上完成核心交互与启动方式测试，尚未覆盖全部 iOS / Scriptable 版本。Scriptable 必须保留在手机上。
 
