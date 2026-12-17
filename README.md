@@ -199,14 +199,14 @@ Little Days 把这类任务的时间周期变成一条连续的进度条：刚�
 
 ## 安装
 
-### 1. 安装主程序
+### 1. 一起安装主程序与小组件
 
-推荐使用 [短安装脚本 LittleDays-Installer.js](LittleDays-Installer.js)（约 3.6 KB）：
+推荐使用 [短安装脚本 LittleDays-Installer.js](LittleDays-Installer.js)（约 5.4 KB）：
 
 1. 在 iPhone 安装 [Scriptable](https://apps.apple.com/app/scriptable/id1405459188)。
 2. 打开短安装脚本的 Raw 内容，复制全部代码，在 Scriptable 新建一个「Little Days 安装器」并粘贴运行。
-3. 填写主程序名称，默认 **`Little Days`**；更新时保持原来的名称。安装器 v1.1 按自身 `module.filename` 保存到实际脚本库目录，兼容 App Group 本机脚本和 iCloud。不要将本地文档目录当成脚本库。
-4. 安装器从固定的本仓库提交下载完整主程序，检查长度、开头／结尾和语法，通过后才保存；已有脚本备份为同目录 `.js.previous`，不改任务数据。成功后点「打开主程序」直接运行；回到列表如未立即出现可下拉刷新。
+3. 安装器 v1.2 填写主程序与小组件名称，默认 **`Little Days`** / **`Little Days Widget`**；更新时保持原来的名称。两者不能同名，小组件自动关联主程序名称。安装器按自身 `module.filename` 保存到实际脚本库目录，兼容 App Group 本机脚本和 iCloud。
+4. 安装器从同一个固定仓库提交下载主程序和小组件，全部检查长度、开头／结尾和语法后才写入；已有脚本分别备份为同目录 `.js.previous`，写入失败会尝试恢复两份脚本。不改任务数据。成功后点「打开主程序」运行一次；回到列表如未立即出现可下拉刷新。
 5. 回到 Scriptable，点击 **`Little Days`** 运行。首次是空任务库，可加载示例任务；清除示例只影响带示例标记的任务及日志。
 
 也可以直接下载完整 [LittleDays.js](LittleDays.js) 导入 Scriptable。主程序约 2.17 MB，第 111 行内嵌了整份离线 HTML、CSS、JavaScript、字体、图像及声音，因此非常长。完整 v1.14.1 是 162 行，最后为 `Script.complete();`；第 111 行后还有 WebView 启动和桥接代码。不要复制 GitHub 截断的文件预览。如果出现 `SyntaxError: Unexpected EOF`，先用短安装器重新安装完整文件；EOF 表示解析器提前遇到文件末尾，截断字符串或缺失括号都可能触发。本机完整文件已通过 Node 与 Apple JavaScriptCore 解析，不能由此代替手机验收。
@@ -232,13 +232,14 @@ Little Days 把这类任务的时间周期变成一条连续的进度条：刚�
 
 ### 3. 安装桌面小组件（可选）
 
-1. 在 Scriptable **另外新建**一个脚本，复制 [LittleDays-Widget.js](LittleDays-Widget.js) 的完整代码，命名为 `Little Days Widget`。
-2. 确保代码开头的 `MAIN_SCRIPT` 与主程序脚本名称一致（默认 `Little Days`）。先运行主程序创建数据库，再运行小组件预览。
-3. 在主屏幕长按空白处，添加 Scriptable 小组件，选择小号、中号或大号。
-4. 长按小组件 → 编辑小组件，Script 选择 `Little Days Widget`，Parameter 留空；可将 When Interacting 设为 Run Script。脚本内的 `w.url` 有优先权，点击会尝试打开主程序。
-5. 如果点击只打开 Scriptable，按上面的方式生成主程序的真实启动 URL，然后把小组件中的 `w.url = ...` 那一行替换为 `w.url = '你的完整启动 URL';`（保留引号）。
+1. 使用上面的安装器 v1.2 后，小组件脚本已经安装，无需另外复制。先打开主程序一次，创建数据库并记录启动地址。
+2. 在主屏幕长按空白处，添加 Scriptable 小组件，选择小号、中号或大号。安装器不能替你把组件放到桌面。
+3. 长按小组件 → 编辑小组件，Script 选择 `Little Days Widget`（如改名则选你填写的名称），Parameter 留空。
+4. 若点击未正确启动，先正常运行主程序一次，并确认更新时保留了脚本名称。
 
-小组件与主程序共享同一份本地数据库，不需要单独录入任务。小、中、大号分别最多显示 2、3、7 条任务。它是只读的，点击进入主程序后才能完成或编辑任务。系统决定实际刷新时间，代码请求约每 30 分钟刷新，不能保证即时更新。
+也可手动新建 [LittleDays-Widget.js](LittleDays-Widget.js)，此时须自行确认开头 `MAIN_SCRIPT` 与主程序名称一致。
+
+小组件与主程序共享本地数据库，无需单独录入任务。小、中、大号分别最多显示 2、3、7 条任务。小组件不写数据库；中／大号的完成方框打开主程序校验并完成当前周期，小号打开主程序。系统决定实际刷新时间，代码请求约每 30 分钟刷新，不能保证即时更新。
 
 **请勿直接把主程序选作 Scriptable 小组件**，否则会出现 `Presenting a configured web view is not supported...`：主程序使用 WebView，小组件必须用 ListWidget。
 

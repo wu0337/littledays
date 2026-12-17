@@ -1,5 +1,10 @@
 # Changelog
 
+## Installer v1.2 — 2026-12-17
+- Install/update main and widget together from one pinned revision into the actual script library. Allow separate script names and bind the widget to the selected main name.
+- Validate both downloads before any replacement; back up both existing scripts and attempt pair rollback after write failure, including removing newly created partial files. Preserve task data and inactive documents.
+- Add paired validation, custom-name binding, duplicate-name rejection, second-file failure and clean-install rollback coverage. Home Screen placement remains a manual iOS step.
+
 ## Installer v1.1 — 2026-12-17
 - Fix successful writes to an inactive documents folder: use the running installer's module.filename directory, including the non-iCloud App Group script library. Never select storage from an orphaned same-name file.
 - Open the installed script from the success dialog and reject an unavailable actual library. Regression checks reproduce distinct local documents/App Group folders and retain iCloud, backup, rollback and task-data protection coverage.
