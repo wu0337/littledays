@@ -1,5 +1,9 @@
 # Changelog
 
+## Installer v1.1 — 2026-12-17
+- Fix successful writes to an inactive documents folder: use the running installer's module.filename directory, including the non-iCloud App Group script library. Never select storage from an orphaned same-name file.
+- Open the installed script from the success dialog and reject an unavailable actual library. Regression checks reproduce distinct local documents/App Group folders and retain iCloud, backup, rollback and task-data protection coverage.
+
 ## Scriptable installation fix — 2026-12-17
 - Add a small pinned installer to avoid truncating the 2 MB embedded HTML line during copy/paste. Validate source length, version/header, completion tail and syntax before writing.
 - Detect existing local/iCloud script, retain its name, back up prior source and attempt restoration after a failed write; never modify task data.

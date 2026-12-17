@@ -8,6 +8,8 @@ A lightweight daily maintenance tool: Things-like task management, Tody-like tim
 
 ## Current baseline
 
+- Installer v1.1 fixes a user-reported success dialog with no visible main script: old code inferred a library from local/iCloud documents paths, while non-iCloud scripts may be in App Group. Save beside the running installer using module.filename and select the cloud-aware manager if needed. Success offers direct run; unavailable directories fail before writes. Tests keep /local documents separate from /app-group script library. Actual phone acceptance is still pending.
+
 - Scriptable install follow-up: full v1.14.1 has 162 lines, with a ~2.14M-character embedded HTML literal on line 111. User reported a copy ending there with Unexpected EOF; host Node and Apple JavaScriptCore parse the complete source. Added LittleDays-Installer.js (~3.6 KB), pinned to the committed main source, with length/header/tail/parser checks, local/iCloud detection and script-only backup/rollback. Existing task files are untouched. Regenerate via scripts/build-installer.cjs after committing future main-source changes. Physical phone install still needs acceptance.
 
 - v1.14.1 / native0.14.1 build17: receipt now separates ingress, closing, impact, recovery; actual door getAnimations().finished gates impact, with a fallback timer. A new letter cancels the old phase sequence. Aperture uses the same inner arch as the flap, flag moves two world pixels toward the front. Meal smoke thickened, periodic 32px S ribbon moves upward linearly through a stationary fade mask, respecting motion preferences.
