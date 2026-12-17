@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.14.1 main — 2026-12-17
+- Sequence mailbox receipt after envelope ingress, await the actual flap transition before impact, then recover; invalidate stale callbacks on a new letter and preserve static states.
+- Match the aperture to the arched door and move the flag closer to its front.
+- Thicker periodic S smoke advects upward through a fixed emergence/dissipation mask with a seamless linear loop.
+- Added mailbox phase, real transition completion, overlapping receipt and disabled-motion regressions. Native 0.14.1 build 17 shares the fix.
+
 ## v1.14.0 main — 2026-12-17
 - Weekly three-check-in exercise and daily eight-check-in water examples; one-time guarded upgrade of original examples, preserving real tasks/history and user customizations.
 - Backdrop dismissals retain dirty-draft protection; retained calendar weeks now fit full selected-date borders.

@@ -25,8 +25,8 @@ function deliverTaskEnvelope(origin){
  if(reducedMotion()){if(origin.home)mailboxSaved();return;}
  const target=origin.home?document.querySelector('.banner-scene .mailbox-slot'):null,r=target?.getBoundingClientRect();const x=r?r.left+r.width*.4:window.innerWidth*.55,y=r?r.top+r.height*.4:-40;
  const letter=document.createElement('div');letter.className='task-envelope';letter.setAttribute('aria-hidden','true');letter.innerHTML=envelopeGlyph();Object.assign(letter.style,{left:(origin.x-24)+'px',top:(origin.y-16)+'px'});document.body.appendChild(letter);
- const dx=x-origin.x,dy=y-origin.y;if(target)target.closest('svg').classList.add('mail-receiving');
- const finish=()=>{letter.remove();if(target)mailboxSaved();};
+ const dx=x-origin.x,dy=y-origin.y,receipt=target?beginMailboxReceipt(target.closest('svg')):null;
+ const finish=()=>{letter.remove();if(receipt)mailboxSaved(receipt);};
  if(typeof letter.animate!=='function'){finish();return;}
  letter.animate([{transform:'translate(0,0) scale(1.5)',opacity:0},{transform:'translate(0,-12px) scale(1)',opacity:1,offset:.16},{transform:'translate('+(dx*.55)+'px,'+(dy*.7)+'px) rotate(-8deg) scale(.75)',opacity:1,offset:.65},{transform:'translate('+dx+'px,'+dy+'px) rotate(0deg) scale(.12)',opacity:r?1:0}],{duration:520,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'}).finished.then(finish,finish);
 }

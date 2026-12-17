@@ -87,12 +87,31 @@ function bannerHTML(today=ymd()){
 }
 function mailboxPending(){const today=typeof ymd==='function'?ymd():new Date().toLocaleDateString('en-CA');const own=(db?.tasks||[]).some(t=>!quotaFull(t)&&(t.mode==='quota'?t.start<=today&&t.due>=today:t.due<=today));const foreign=db?.settings?.showReminders&&typeof externalReminders!=='undefined'&&externalReminders.some(r=>!r.due||r.due<=today);return !!(own||foreign);}
 function sceneMealTime(now=new Date()){const d=typeof sceneNow==='function'?sceneNow(now):now,h=d.getHours();return h>=11&&h<14||h>=17&&h<20;}
-function sceneSmokeHTML(now=new Date()){if(sceneMealTime(now)){let d='';for(let y=0;y<43;y++){const x=578+Math.round(Math.sin(y*.23)*2.5),w=y<8?2:y>32?4:3;d+='M'+x+' '+(130-y)+'h'+w+'v1h-'+w+'Z';}return '<g class="meal-smoke scene-wind"><path d="'+d+'" fill="#fbf9ed" opacity=".72"/><path d="'+d+'" transform="translate(2 -2)" fill="#fbf9ed" opacity=".18"/></g>';}let out='';for(let i=0;i<3;i++)out+='<g class="chimney-puff scene-wind" style="animation-delay:-'+(i*1.7)+'s"><path d="M578 130h7v3h-7ZM580 128h4v2h-4Z" fill="#fbf9ed"/></g>';return out;}
-function sceneMailboxHTML(){return '<g class="mailbox-art" transform="translate(477 207)"><defs><clipPath id="mailbox-old-pixels"><path d="M0 3h1V1h4V0h6v-5h7v4h-3v3h3v1h1v10h-7v15H7V12H0Z"/></clipPath></defs><g clip-path="url(#mailbox-old-pixels)"><image href="'+sceneAssetURL('base')+'" x="'+(scenePlate.x+28-477)+'" y="-207" width="'+scenePlate.width+'" height="'+scenePlate.height+'" preserveAspectRatio="none"/></g><g class="mailbox-body"><path d="M7 11h4v14H7Z" fill="#73543e"/><path d="M8 12h2v12H8Z" fill="#ae8254"/><path d="M0 4h1V2h2V1h10v1h3v2h1v8H0Z" fill="#9f7d55"/><path d="M1 4h1V3h2V2h8v1h3v2h1v6H1Z" fill="#e4c590"/><path class="mailbox-slot" d="M1 5h6v6H1Z" fill="#4d443b"/><path d="M8 4h7v1H8ZM9 10h6v1H9Z" fill="#c8a16c"/><g class="mailbox-door"><path d="M0 4h1V2h2V1h3v1h2v2h1v8H0Z" fill="#b8976c"/><path d="M1 4h1V3h1V2h2v1h2v2h1v6H1Z" fill="#f0d7a7"/><path d="M2 5h4v1H2Z" fill="#73543e"/><path d="M1 10h6v1H1Z" fill="#d0ad79"/></g><g class="mailbox-flag"><path d="M13 6V-5h5v3h-3v8Z" fill="#9b5142"/><path d="M14 4v-8h3v1h-2v7Z" fill="#d58a6e"/><path d="M13 6h2v1h-2Z" fill="#73543e"/></g></g><g class="mailbox-quest" aria-hidden="true"><path d="M6 -20h6v2h1v8h-1v2H6v-2H5v-8h1ZM7 -6h4v4H7Z" fill="#795736"/><path d="M7 -19h4v10H7ZM8 -5h2v2H8Z" fill="#f6d882"/></g></g>';}
-let mailboxTimer=null;
-function mailboxSaved(){
- const scenes=document.querySelectorAll('.banner-scene');scenes.forEach(svg=>{svg.classList.remove('mail-receiving');svg.classList.add('mail-delivered');});
- clearTimeout(mailboxTimer);mailboxTimer=setTimeout(()=>scenes.forEach(svg=>svg.classList.remove('mail-delivered')),650);
+function sceneSmokeHTML(now=new Date()){
+ if(sceneMealTime(now)){
+  // A periodic 32px S ribbon advects through a fixed fade, so each loop joins seamlessly.
+  let edge='',core='';for(let y=-32;y<96;y++){const x=578+Math.round(Math.sin(y*Math.PI/16)*3),yy=132-y;edge+='M'+(x-1)+' '+yy+'h8v1h-8Z';core+='M'+x+' '+yy+'h6v1h-6Z';}
+  return '<defs><linearGradient id="meal-smoke-fade" gradientUnits="userSpaceOnUse" x1="0" y1="132" x2="0" y2="78"><stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white" stop-opacity=".75"/><stop offset=".55" stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="meal-smoke-mask" maskUnits="userSpaceOnUse" x="570" y="78" width="24" height="54"><path d="M570 78h24v54h-24Z" fill="url(#meal-smoke-fade)"/></mask></defs><g class="meal-smoke" mask="url(#meal-smoke-mask)"><g class="meal-smoke-stream scene-wind"><path d="'+edge+'" fill="#fbf9ed" opacity=".22"/><path d="'+core+'" fill="#fbf9ed" opacity=".78"/></g></g>';
+ }
+ let out='';for(let i=0;i<3;i++)out+='<g class="chimney-puff scene-wind" style="animation-delay:-'+(i*1.7)+'s"><path d="M578 130h7v3h-7ZM580 128h4v2h-4Z" fill="#fbf9ed"/></g>';return out;
+}
+function sceneMailboxHTML(){return '<g class="mailbox-art" transform="translate(477 207)"><defs><clipPath id="mailbox-old-pixels"><path d="M0 3h1V1h4V0h6v-5h7v4h-3v3h3v1h1v10h-7v15H7V12H0Z"/></clipPath></defs><g clip-path="url(#mailbox-old-pixels)"><image href="'+sceneAssetURL('base')+'" x="'+(scenePlate.x+28-477)+'" y="-207" width="'+scenePlate.width+'" height="'+scenePlate.height+'" preserveAspectRatio="none"/></g><g class="mailbox-body"><path d="M7 11h4v14H7Z" fill="#73543e"/><path d="M8 12h2v12H8Z" fill="#ae8254"/><path d="M0 4h1V2h2V1h10v1h3v2h1v8H0Z" fill="#9f7d55"/><path d="M1 4h1V3h2V2h8v1h3v2h1v6H1Z" fill="#e4c590"/><path class="mailbox-slot" d="M1 4h1V3h1V2h2v1h2v2h1v6H1Z" fill="#4d443b"/><path d="M8 4h7v1H8ZM9 10h6v1H9Z" fill="#c8a16c"/><g class="mailbox-door"><path d="M0 4h1V2h2V1h3v1h2v2h1v8H0Z" fill="#b8976c"/><path d="M1 4h1V3h1V2h2v1h2v2h1v6H1Z" fill="#f0d7a7"/><path d="M2 5h4v1H2Z" fill="#73543e"/><path d="M1 10h6v1H1Z" fill="#d0ad79"/></g><g class="mailbox-flag"><path d="M11 6V-5h5v3h-3v8Z" fill="#9b5142"/><path d="M12 4v-8h3v1h-2v7Z" fill="#d58a6e"/><path d="M11 6h2v1h-2Z" fill="#73543e"/></g></g><g class="mailbox-quest" aria-hidden="true"><path d="M6 -20h6v2h1v8h-1v2H6v-2H5v-8h1ZM7 -6h4v4H7Z" fill="#795736"/><path d="M7 -19h4v10H7ZM8 -5h2v2H8Z" fill="#f6d882"/></g></g>';}
+const mailboxTiming={ingress:80,close:260,impact:360};
+let mailboxSequence=0;
+function beginMailboxReceipt(svg){++mailboxSequence;svg.classList.remove('mail-closing','mail-delivered');svg.classList.add('mail-receiving');return {svg,sequence:mailboxSequence};}
+async function mailboxSaved(receipt=null){
+ if(receipt&&receipt.sequence!==mailboxSequence)return;
+ const scenes=receipt?[receipt.svg]:[...document.querySelectorAll('.banner-scene')],sequence=receipt?receipt.sequence:++mailboxSequence;
+ const clear=()=>scenes.forEach(svg=>svg.classList.remove('mail-receiving','mail-closing','mail-delivered'));
+ if(!sceneMotionAllowed()){clear();return;}
+ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ // This begins only after the travelling envelope has entered the aperture and disappeared.
+ await pause(mailboxTiming.ingress);if(sequence!==mailboxSequence)return;
+ scenes.forEach(svg=>{svg.classList.remove('mail-receiving');svg.classList.add('mail-closing');});
+ const closing=scenes.flatMap(svg=>{const door=svg.querySelector?.('.mailbox-door');door?.getBoundingClientRect?.();return door?.getAnimations?.().map(a=>a.finished.catch(()=>{}))||[];});
+ if(closing.length)await Promise.all(closing);else await pause(mailboxTiming.close);if(sequence!==mailboxSequence)return;
+ scenes.forEach(svg=>svg.classList.add('mail-delivered'));
+ await pause(mailboxTiming.impact);if(sequence===mailboxSequence)clear();
 }
 let sceneClock=null,sceneClockPeriod=0;
 function refreshPixelScene(){

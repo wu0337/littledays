@@ -1,4 +1,4 @@
-// Little Days Widget v1.6.1 — standalone, read-only companion to Little Days v1.14.0
+// Little Days Widget v1.6.1 — standalone, read-only companion to Little Days v1.14.1
 // Set the name below to the exact name of your main Scriptable script.
 const MAIN_SCRIPT = 'Little Days';
 const family = config.widgetFamily || 'medium';
